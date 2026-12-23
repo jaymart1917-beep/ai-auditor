@@ -262,3 +262,19 @@ Sizes are unchanged: 72 tuning and 108 held-out, plus 20 and 40 corrected. Insur
   the change. Held-out: Goosehead, BestGofer, Visium, U.S. Global Investors, BioRestorative, Globaltek. Tuning: Brownie's Marine, Capstone.
   BioRestorative's 10-K/A came one day before its notice, so it is probably a real correction. The others may be reclassifications or unrelated
   corrections. The rule only says "later" than the original, so the list follows it and hasn't been changed. How to report these 8 is to be decided before testing.
+
+**2026-12-23, after the filings download, before any check was run on a Phase 3 filing.**
+- **Decision by the project owner:** the 8 corrected filings whose changes all came before the notice stay in, and their results are reported separately.
+- **Labels for all 60 corrected filings.** These definitions were written before looking at the numbers, and the labels are locked before any check runs:
+
+| Label | Meaning |
+|---|---|
+| Real correction | A later filing says there was an error in the original (restated, revised or amended to fix it), and that error changed net income, total assets, equity or operating cash flow for that year |
+| Not a correction | Something else explains the change: a reclassification, discontinued operations, a new accounting rule, a merger or stock split, or the two numbers measure different things |
+| Unclear | The saved filings don't say why it changed, or the reasons can't be told apart |
+
+  Only the filings' own words and numbers are used. No check result is looked at. Labels are in `phase3/labels.csv`, each with a source link.
+- **Labels locked** (`phase3/labels.csv`, tag `phase3-labels-1`), before any check was run on a Phase 3 filing: 48 real corrections (33 held-out, 15 tuning),
+  7 not corrections and 5 unclear. Only real corrections count toward the catch rate on real errors. The 8 whose changes came before the notice are shown on their own line.
+- **Missing from the download:** three tuning companies (InterGroup, Basanite, QDM) attached no machine-readable data to their earlier 10-K, so check 5 can't
+  be done for them. Two held-out filings (the earlier 10-Ks of eHealth and BioRestorative) hit a temporary SEC error and need the download run again.
