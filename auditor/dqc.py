@@ -121,6 +121,8 @@ def _engine(command: list[str], screen: Path) -> None:
 
 def run(instance: Path, year: int, only: str = "") -> tuple[list[dict], list[str]]:
     """Returns the rules' findings, and any rule that couldn't run. `only` limits it to some rules, by name."""
+    if not (TOOLS / "rules" / f"dqc-us-{year}.zip").exists():
+        raise CouldNotRun(f"This version of the DQC rules has no {year} edition")
     if lost := missing_sec_files(year):
         raise CouldNotRun("These SEC reference files haven't been downloaded: " + ", ".join(lost))
     log = instance.parent / "log.xml"

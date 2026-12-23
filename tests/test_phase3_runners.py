@@ -3,6 +3,7 @@ from datetime import datetime
 
 import pytest
 
+from auditor import dqc
 from phase3 import ai, dqc_tune, turns
 
 
@@ -58,3 +59,8 @@ def test_the_copies_are_40_different_filings_with_a_real_change():
     copies = dqc_tune.chosen_copies()
     assert len({p.accession for p in copies}) == len(copies) == 40
     assert all(p.now for p in copies)
+
+
+def test_a_year_without_rules_is_reported_not_guessed(tmp_path):
+    with pytest.raises(dqc.CouldNotRun, match="no 2022 edition"):
+        dqc.run(tmp_path / "x_htm.xml", 2022)
