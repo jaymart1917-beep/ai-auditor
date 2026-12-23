@@ -227,3 +227,22 @@ The companies that join or leave the corrected set can also change the main list
   (Athene, Genco and Lucky Strike with Vistra). These reports can be many years old.
 - Within tuning, Empire State Realty Trust and its operating partnership are closely related. Finding them shows the check works.
 - Limit: it can't see a tie that never appears in the SEC list, such as a subsidiary named only inside a 10-K. It will be run again on the new list.
+
+**2026-12-23, second list (`phase3-list-2`), after the rerun.** Every change comes from the date fix:
+- With the old rule, today's saved SEC data still gives `phase3-list-1` exactly. With the fixed rule it gives the new list exactly, on two runs. The
+  SEC list is the same file (sha256 `164e2298...`), and the only code difference is the `>` in `notices()`.
+- Code written separately from the selection reproduces both sets, with no disagreements.
+
+| Set | Company | Change | Why |
+|---|---|---|---|
+| Main | TMC | Joins tuning (Energy and mining, Small) | Its notice came the same day as its 10-K, so it no longer rules TMC out |
+| Main | Evolution Petroleum | Tuning to held-out | TMC is earlier in the draw, so Evolution moves from 2nd to 3rd in the group |
+| Main | Altex | Leaves | It moves from 5th to 6th, and a group takes 5 |
+| Corrected | Direct Digital, BLUM, Triller, Quality Industrial | Leave | Their only notice came the same day |
+| Corrected | Evolv, Paragon 28, Compass Diversified, Aerkomm | Join (Evolv and Aerkomm tuning, the other two held-out) | Next four that qualify in the hash order |
+| Corrected | Ispire, Capital City Bank, Genvor | Notice date changes | The same-day notice no longer counts. A later one does |
+| Corrected | Sezzle, ProShares Trust II, DSS, BioRestorative, Unusual Machines, Moatable, Arhaus | Tuning to held-out | They moved up when others left, and every third place goes to tuning |
+| Corrected | Genvor, ABVC, Massimo, Juniata Valley, Capstone | Held-out to tuning | Same reason |
+
+No main-list company joined the corrected set. Triller can now be in the main list but isn't reached: it is 1,387th in the draw, and its group filled at 449th.
+Sizes are unchanged: 72 tuning and 108 held-out, plus 20 and 40 corrected. Insurance, Small is still filled with the same three companies.

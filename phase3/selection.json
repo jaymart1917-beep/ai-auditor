@@ -1,17 +1,17 @@
 {
  "drawn": {
-  "eligible": 3723,
+  "eligible": 3721,
   "no 10-K with inline XBRL filed in the 2024 window": 462,
-  "no size on file": 653,
+  "no size on file": 655,
   "not an operating company, or no industry code": 2901,
-  "already used or excluded": 89,
-  "no 10-K for the year before": 97
+  "already used or excluded": 88,
+  "no 10-K for the year before": 98
  },
  "compared": {
   "used": 180,
   "a key number was reported differently later": 69,
-  "8-K Item 4.02 filed later": 5,
-  "net income or total assets can't be compared": 6
+  "net income or total assets can't be compared": 6,
+  "8-K Item 4.02 filed later": 4
  },
  "notes": [
   "Insurance, Small: filled with F&G Annuities & Life, Inc. (size Accelerated)",

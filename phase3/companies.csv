@@ -39,11 +39,11 @@ tuning,Energy and mining,Accelerated,Accelerated,742278,RES,RPC INC,1389,"Oil & 
 held-out,Energy and mining,Accelerated,Accelerated,1163739,NBR,NABORS INDUSTRIES LTD,1381,Drilling Oil & Gas Wells,2023-12-31,2024-02-12,0001558370-24-000973,0001558370-23-001064
 held-out,Energy and mining,Accelerated,Accelerated,1084991,NGS,NATURAL GAS SERVICES GROUP INC,1389,"Oil & Gas Field Services, NEC",2023-12-31,2024-04-01,0001084991-24-000017,0001084991-23-000032
 held-out,Energy and mining,Accelerated,Accelerated,1001614,REPX,"Riley Exploration Permian, Inc.",1311,Crude Petroleum & Natural Gas,2023-12-31,2024-03-06,0001001614-24-000010,0001001614-23-000011
+tuning,Energy and mining,Small,Small,1798562,TMC,TMC the metals Co Inc.,1000,Metal Mining,2023-12-31,2024-03-25,0001104659-24-038505,0001104659-23-037110
 tuning,Energy and mining,Small,Small,1828377,FTCO,Fortitude Gold Corp,1040,Gold and Silver Ores,2023-12-31,2024-02-27,0001558370-24-001834,0001558370-23-002344
-tuning,Energy and mining,Small,Small,1006655,EPM,EVOLUTION PETROLEUM CORP,1311,Crude Petroleum & Natural Gas,2024-06-30,2024-09-11,0001558370-24-012740,0001558370-23-015706
+held-out,Energy and mining,Small,Small,1006655,EPM,EVOLUTION PETROLEUM CORP,1311,Crude Petroleum & Natural Gas,2024-06-30,2024-09-11,0001558370-24-012740,0001558370-23-015706
 held-out,Energy and mining,Small,Small,793306,BDCO,BLUE DOLPHIN ENERGY CO,1311,Crude Petroleum & Natural Gas,2023-12-31,2024-04-01,0001437749-24-010434,0001654954-23-004195
 held-out,Energy and mining,Small,Small,1408146,SCYYF,SCANDIUM INTERNATIONAL MINING CORP.,1000,Metal Mining,2023-12-31,2024-04-01,0001437749-24-010242,0001654954-23-002495
-held-out,Energy and mining,Small,Small,775057,ALTX,ALTEX INDUSTRIES INC,1311,Crude Petroleum & Natural Gas,2024-09-30,2024-11-29,0001096906-24-002215,0001096906-23-002389
 tuning,Construction and real estate,Large,Large,1541401,ESRT,"Empire State Realty Trust, Inc.",6798,Real Estate Investment Trusts,2023-12-31,2024-02-28,0001628280-24-007642,0001628280-23-005408
 tuning,Construction and real estate,Large,Large,1424182,BNL,"Broadstone Net Lease, Inc.",6798,Real Estate Investment Trusts,2023-12-31,2024-02-22,0000950170-24-018725,0000950170-23-004115
 held-out,Construction and real estate,Large,Large,922864,AIV,APARTMENT INVESTMENT & MANAGEMENT CO,6798,Real Estate Investment Trusts,2023-12-31,2024-02-26,0000950170-24-020232,0000950170-23-004699
