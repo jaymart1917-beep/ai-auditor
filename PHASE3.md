@@ -278,3 +278,10 @@ Sizes are unchanged: 72 tuning and 108 held-out, plus 20 and 40 corrected. Insur
   7 not corrections and 5 unclear. Only real corrections count toward the catch rate on real errors. The 8 whose changes came before the notice are shown on their own line.
 - **Missing from the download:** three tuning companies (InterGroup, Basanite, QDM) attached no machine-readable data to their earlier 10-K, so check 5 can't
   be done for them. Two held-out filings (the earlier 10-Ks of eHealth and BioRestorative) hit a temporary SEC error and need the download run again.
+
+**2026-12-23, details filled in before the first tuning run:**
+- A plant changes one tagged number everywhere the filing uses that same tag. Another printed copy of the number stays right. DQC copies will be changed the same way.
+- An error counts as Couldn't check if every comparison using the line was Couldn't check, or if the line is meant to be covered but no comparison could use it.
+- The tuning plants are saved in `phase3/plants-tuning.csv` on the first run and reused, so every later run is scored on the same errors.
+- Real corrections are grouped by `phase3/groups.py`: it compares how much each total and its parts changed, using only totals made of the same lines in both filings.
+- `phase3/tune.py` stops if anything asks for a filing outside the tuning set.
