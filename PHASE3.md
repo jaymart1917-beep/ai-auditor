@@ -246,3 +246,19 @@ The companies that join or leave the corrected set can also change the main list
 
 No main-list company joined the corrected set. Triller can now be in the main list but isn't reached: it is 1,387th in the draw, and its group filled at 449th.
 Sizes are unchanged: 72 tuning and 108 held-out, plus 20 and 40 corrected. Insurance, Small is still filled with the same three companies.
+
+**Related companies, repeated on the second list** (13,616 pairs):
+- No parent and subsidiary were found across tuning and held-out. No pair across the sets shares a filing, phone, address, tax number or former name.
+- ProShares Trust II and U.S. Global Investors, which share a 2011 passive-stake report, are now both in held-out.
+- New shared people and investors come from TMC (one person each with Scandium International and Jones Soda) and Capstone's move to tuning (the investor BVF,
+  with Rigel and Eledon). The ones listed for the first list through Platinum Equity and Apollo remain.
+- Empire State Realty Trust and its operating partnership are still both in tuning.
+
+**2026-12-23, before downloading any filing.** Details of the filings download (`phase3/filings.py`):
+- It gets 536 filings: 240 10-Ks, 236 from the year before and 60 with corrected numbers. Four corrected companies have no 10-K for the year before
+  (Ispire, Viveon Health, Capstone, Unusual Machines), so check 5 can't be done for them.
+- When several later filings show a changed number, it takes the first one filed on or after the notice. If all came before the notice, it takes the first.
+- **Found while building it:** for 8 of the 60 corrected companies, every filing with a changed number came before the notice, so that notice can't have caused
+  the change. Held-out: Goosehead, BestGofer, Visium, U.S. Global Investors, BioRestorative, Globaltek. Tuning: Brownie's Marine, Capstone.
+  BioRestorative's 10-K/A came one day before its notice, so it is probably a real correction. The others may be reclassifications or unrelated
+  corrections. The rule only says "later" than the original, so the list follows it and hasn't been changed. How to report these 8 is to be decided before testing.
