@@ -90,6 +90,7 @@ to be a mistake in this tool.
 from code, such as tagging quality and that check's measured accuracy on the tuning set, never from the AI's own opinion.
 
 ## Phase 3: accuracy test
+The detailed test plan, with sample sizes, is in PHASE3.md. Where the two differ, PHASE3.md is right.
 
 ### Filings with no known corrections
 - Always say "no known corrections," never "clean." An absence of corrections doesn't prove a filing is right.
