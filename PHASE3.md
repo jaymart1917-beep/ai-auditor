@@ -1,5 +1,9 @@
 # Phase 3 test plan
 
+> **This sample does not represent the average public company.** It takes equal numbers from each industry and size, so
+> large companies and small industries count for far more than their real share. Every result describes these filings
+> only. This sentence goes beside every headline number.
+
 Written 2026-12-23, before any Phase 3 filing was downloaded. The checks are frozen at git tag `checks-v1` (3d55e74).
 Changes to this plan after today are listed at the bottom with a reason.
 
@@ -7,17 +11,26 @@ Changes to this plan after today are listed at the bottom with a reason.
 1. **Start list:** the SEC's list of companies with tickers, as cached on 2026-12-23. One row per company.
 2. **Removed first:** the 10 Phase 2 companies (and Exxon's old registrant) and the 43 FinVerBench companies.
 3. **Order:** sorted by a hash of the frozen commit id and the company's SEC number. Nobody picks it. The result is
-   `phase3/draw_order.csv` (7,925 companies; FinVerBench's 43 are skipped when reached).
+   `phase3/draw_order.csv` (7,925 companies). Everyone in `phase3/excluded.csv` is skipped when reached.
 4. **Eligible:** files 10-Ks as an operating company, filed one between 2024-01-01 and 2024-12-23 with inline XBRL, and
-   filed one the year before. Blank-check companies (SIC 6770) and asset-backed issuers (6189) are out.
-5. **No known corrections:** no 8-K Item 4.02 and no 10-K/A that changed statement numbers for that year. Also out if net
-   income, total assets, equity or operating cash flow for that year was later reported differently.
+   filed one the year before. Blank-check companies (SIC 6770) and asset-backed issuers (6189) are out, and so is any
+   company with no industry code or size on file. If a company filed two 10-Ks in that window, the first one is used.
+5. **No known corrections:** out if there is any 8-K Item 4.02 after that 10-K. The SEC's list doesn't say which year a
+   notice covers, so any later one counts. Also out if net income, total assets, equity or operating cash flow for that
+   year was later reported differently in any filing, beyond rounding. If net income or total assets can't be compared, the
+   company is out too. This uses the SEC's number summaries (`companyfacts`), one file per company, not the filings.
 6. **Groups:** 12 industries x 3 sizes = 36 groups. Go down the order and take the first 5 eligible companies in each.
-   If a group runs out, take the next size in the same industry and record it.
-7. **Split:** in each group, the first 2 go to tuning and the next 3 to held-out. The final list is committed before any
-   filing is opened.
+7. **If a group has fewer than 5**, code fills it. Nobody picks a replacement by hand:
+   - First, every group takes its own companies. Then short groups are topped up, in the order of the table below, with the
+     next unused companies in the draw from the **same industry** and the nearest size, smaller first.
+   - A company keeps its real size in all results, whichever group it filled.
+   - If the whole industry runs out, the group stays short. The sample is smaller, and the shortfall is reported.
+   - A company that fails later (for example, its filing can't be read) isn't replaced. It counts as Couldn't check.
+8. **Split:** in each group the first 2 go to tuning and the next 3 to held-out. In a short group, held-out keeps its 3 places
+   and tuning gets fewer. The final list is committed before any filing is opened.
 
-**Sizes** are the SEC's filer categories: large accelerated, accelerated, non-accelerated.
+**Sizes** are the SEC's filer categories: large accelerated, accelerated, non-accelerated. They are today's sizes, not 2024's,
+because the SEC's list only gives the current one.
 
 **Industries**, by the SEC's SIC code. The first match wins:
 
@@ -48,16 +61,22 @@ share of real corrections that took longer than 24 months will be measured and r
 | Planted errors, prior year (check 5) | 72 | 108 |
 | Real corrected filings (at most) | 20 | 40 |
 
-How sure the held-out results can be (95% range, treating filings as independent):
+### Error margins are calculated by company
+Errors planted in the same filing aren't independent: a filing that hides one error tends to hide others. So:
+- Every 95% range comes from resampling whole companies, with all their planted errors, 10,000 times within their groups. The random
+  seed is the frozen commit id.
+- If everything or nothing is caught, resampling can't give a range. Then the exact range for that many **companies** is used.
+- Comparisons between versions resample the same companies for both, so the difference gets its own range.
 
-| If we see | The true rate is likely |
-|---|---|
-| 0 of 108 filings falsely flagged | 0% to 3.4% |
-| 5 of 108 | 2% to 10% |
-| 80% of 324 errors of one kind caught | 75% to 84% |
-| 50% of 324 | 45% to 55% |
+What to expect. The left range treats every error as independent. The right one is the worst case, where all
+errors in a filing behave alike, so only the 108 companies count. The real range will fall between them:
 
-Errors in the same filing aren't independent, so reported ranges will resample whole companies and be somewhat wider.
+| If we see | If independent | Worst case, by company |
+|---|---|---|
+| 80% of 324 errors of one kind caught | 75% to 84% | 72% to 87% |
+| 50% of 324 | 45% to 55% | 41% to 59% |
+| 0 of 108 filings falsely flagged | one result per company | 0% to 3.4% |
+| 5 of 108 | one result per company | 2% to 10% |
 
 ## 3. Planted errors
 - One change at a time, in a copy. The cached filing is never touched.
@@ -73,12 +92,42 @@ Errors in the same filing aren't independent, so reported ranges will resample w
 
 - If rounding leaves the number unchanged, nothing was planted. Those are counted separately.
 - Separately, one prior-year number per filing is changed by 5%. Only check 5 compares those with last year's filing.
-- **Caught** means a Needs review that the unchanged filing doesn't have. Also reported: how often the flag includes the wrong number.
+
+### What counts as caught
+Fixed before any Phase 3 data was downloaded. Every planted error gets exactly one result:
+
+| Result | Meaning |
+|---|---|
+| **Caught** | A check that covers the changed line says **Needs review**, on a comparison that uses that line and wasn't Needs review in the unchanged filing |
+| **Couldn't check** | Not caught, and every comparison that uses the line came out Couldn't check |
+| **Missed** | Everything else. **This includes an error that was wrongly "Explained"**, with a quote or by math only. Those are also counted on their own line |
+
+- A Needs review somewhere else doesn't count as caught. It is reported separately as "flagged in the wrong place."
+- Couldn't check is always shown as its own number. It is never removed from the total, so it lowers the catch rate.
+
+### Two catch rates
+1. **All lines:** caught, out of every planted error.
+2. **Lines the checks are meant to cover:** caught, out of the errors planted in those lines.
+
+"Meant to cover" is decided from the unchanged filing, before errors are planted, and never from whether a check worked:
+
+| Check | Lines it is meant to cover |
+|---|---|
+| 1 | Total assets, liabilities, temporary equity, noncontrolling interests, total equity, and total liabilities and equity |
+| 2 | Every total or part named in the company's own adding-up rules for that statement, even if the comparison can't be done |
+| 3 | Net income, wherever it is printed on the income and cash flow statements |
+| 4 | Opening and closing cash, the change in cash, and cash and restricted cash on the balance sheet |
+| 5 | Every prior-year number that last year's filing also shows |
+
+A line that none of these covers, such as cash paid for interest, can only be missed. It counts in the first rate and not the second.
 
 ## 4. Real corrected filings
-- 8-K Item 4.02 (and 10-K/As) only find the companies. Corrected numbers come from the later 10-K/A or 10-K.
-- Originals must be filed on or after 2023-07-01, so DQC has rules for them. If more than 60 qualify, the same hash order picks.
-  Companies are split 1 to 2 between tuning and held-out, and none is also in the other groups.
+- 8-K Item 4.02 only finds the companies. Corrected numbers come from the later 10-K/A or 10-K.
+- The original is the newest 10-K filed before the notice, on or after 2023-07-01 (so DQC has rules for it), where net income,
+  total assets, equity or operating cash flow for that year was reported differently in a later 10-K/A or 10-K.
+- Any SEC filer can qualify, including ones no longer listed. They are put in the same kind of hash order, and the first 60 that qualify
+  are used. Every third one goes to tuning, the rest to held-out. These are chosen first, and none is also in the other groups.
+- If fewer than 60 qualify, the sample is smaller and the number is reported.
 - Each correction is put in one group from the original and corrected numbers, before seeing any flags: **within what the checks test**,
   **outside what the checks test**, or **couldn't check**. Only the first counts toward a catch rate.
 - Expect most to be "outside": a wrong number that is carried through every statement still adds up.
@@ -92,6 +141,10 @@ Errors in the same filing aren't independent, so reported ranges will resample w
 | AI only (qwen3-8b) | 108 | 216 (2 per filing, kinds balanced) |
 | Combined (DQC or my checks) | 108 | 756 |
 
+- **Caught means the same for every version:** it must flag the changed line itself, or a total that line feeds, and not do so in the
+  unchanged filing. DQC must name that number in its message. The AI must name that line.
+- Both catch rates are shown for every version. The "meant to cover" rate uses the lines **my** checks cover, which favours my checks. So the
+  all-lines rate is the fair comparison between versions.
 - The AI's 216 are part of DQC's 756, which are part of the 2,268. **The headline comparison uses only the 216 plus 108 that all four ran.**
 - With about 31 errors of each kind there, that comparison is solid overall but rough by kind.
 - DQC is reported twice: all rules, and only rules that compare numbers. In Phase 2 most DQC findings were about tagging,
@@ -101,7 +154,7 @@ Errors in the same filing aren't independent, so reported ranges will resample w
 - In the combined version the AI can't raise or dismiss a flag, so it doesn't change these rates. Explaining is Phase 4.
 
 ## 6. What gets reported
-- Catch rate by kind and by actual size, with counts: caught, missed, Couldn't check.
+- Both catch rates by kind and by actual size, with counts: caught, missed, wrongly Explained, Couldn't check, flagged in the wrong place.
 - False alarms: filings with at least one Needs review out of all filings, and by check. Counted as flagged **before** any hand review;
   a second figure after reading each one is shown beside it.
 - Explained, Explained: Math only, no note found, and Couldn't check are each counted on their own line.
@@ -120,5 +173,17 @@ Errors in the same filing aren't independent, so reported ranges will resample w
 - Planted errors change one number. Real mistakes often change several that still agree with each other.
 - FinVerBench is a separate side test after this one, because DQC can't run on it.
 
+## 9. Disk space
+Before downloading, the program counts the zip, the size of its files if unzipped, and about 17 GB for up to 540 filings and their working
+copies. It stops unless 50 GB would still be free. After the download it repeats this with the zip's exact unzipped size. The zip is read without unzipping it.
+
 ## Changes to this plan
-None.
+**2026-12-23, before any Phase 3 download.** Asked for by the project owner:
+1. "Caught" is defined, a wrongly Explained error is a miss, and Couldn't check is its own number.
+2. Two catch rates: all lines, and lines the checks are meant to cover.
+3. Error margins are calculated by company.
+4. What happens when a group has fewer than 5 eligible companies.
+5. A clear statement that the sample doesn't represent the average public company.
+6. A disk space check that counts the unzipped files.
+
+Details filled in at the same time: how a later correction is recognised, which original 10-K is used for a real correction, and that sizes are today's.
