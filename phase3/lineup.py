@@ -1,4 +1,4 @@
-"""Everything that needs the PC to itself, in order: the AI timing, then DQC on the tuning filings.
+"""Everything that needs the PC to itself, in order: the AI's one retry, then DQC on the tuning filings.
 
     python -m phase3.lineup
 
@@ -10,7 +10,7 @@ from __future__ import annotations
 import sys
 from datetime import datetime
 
-from . import ai, dqc_score, dqc_tune, turns
+from . import ai_retry, dqc_score, dqc_tune, turns
 
 HOURS = 24
 DQC = ("unchanged", "copies", "numbers", "corrected")
@@ -23,7 +23,7 @@ def dqc_step(what: str) -> int:
 
 
 def main() -> int:
-    steps = [("AI timing", ai.measure)] + [(f"DQC {w}", lambda w=w: dqc_step(w)) for w in DQC]
+    steps = [("AI retry", ai_retry.main)] + [(f"DQC {w}", lambda w=w: dqc_step(w)) for w in DQC]
     for name, work in steps:
         print(f"== {name}, waiting since {datetime.now():%a %H:%M}", flush=True)
         if turns.until_done(work, HOURS * 60):

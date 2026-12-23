@@ -399,3 +399,87 @@ for this; v2 and v3 give the same result on all 576.
 
 **Seven of the ten changes affected a single filing.** The rules are worded generally and name no company, but tuning can't show that they help anywhere else.
 Each of the three flags cleared since v2 was cleared for one company, so 11 to 8 is not evidence of a general improvement.
+
+**2026-12-23, fixed before the held-out run, at the project owner's request.** No held-out filing has been opened. Written before the AI's retry was run.
+
+### Two types of real inconsistency, reported separately
+| Type | Meaning | Evidence |
+|---|---|---|
+| Numbers contradict each other | Two numbers printed in the same filing should agree and don't (checks 1 to 4), like Basanite | Stronger: the filing disagrees with itself |
+| Changed with no note found | Last year's number isn't the one printed in last year's filing, and no explanation was found (check 5), like CareView | Weaker: there may be a good reason that isn't stated, or that I missed |
+
+The type follows from the check that raised the flag, so it can't be chosen after seeing a result. If reading a changed number also turns up a contradiction,
+that is written in the reason, but the flag stays in the weaker type.
+
+### How held-out flags are judged
+1. **When:** after the held-out results are saved and their fingerprint is committed. Judging can't change a result, a check or a rule.
+2. **What:** every individual flag from checks-v1, v2 and v3 on the 108 filings with no known corrections. The three lists are merged, a comparison flagged by
+   more than one version is judged once, and the list doesn't say which version raised it.
+3. **Only the filings' own pages count:** the 10-K and last year's 10-K. The company's data tags alone never prove anything.
+4. **Both printed numbers are quoted for every flag,** with the line, the period, where each is printed, the difference and a link. If either number can't be
+   found on a page, the label is can't tell.
+
+| Label | Needed for it |
+|---|---|
+| Real | The two printed numbers disagree by more than rounding, they are for the same item, period and unit, and nothing in the two filings explains it |
+| Our mistake | The pages agree; or a note explains the difference; or the page shows that a line was renamed, split or folded into another and the amounts agree; or the two numbers measure different things; or it is rounding |
+| Can't tell | Anything else, including any doubt between the other two |
+
+5. **Looking for a note:** both filings are searched for the line's name, both numbers, the difference, and the words reclassified, restated, revised, corrected,
+   recast, conform, adopted, accounting standard, discontinued, immaterial and rounding. Every hit is read.
+6. **Amounts that moved between lines that kept their names,** with no note, are real (CareView's expenses). If a line was split, renamed or folded in and the
+   amounts agree, it is our mistake (Fortitude Gold).
+7. **Can't tell counts as a false alarm.** So does any flag left without a label.
+8. The judge is Claude, which also wrote the checks. So every flag is published with its quotes and links, and the project owner can overrule any label. Both the
+   first label and the change are shown.
+
+### False alarms, two ways
+- **By filing:** flagged filings with no real flag, out of all filings. Beside it: filings with a contradiction, filings with only unexplained changes, and filings
+  with at least one false flag.
+- **By flag:** flags that aren't real, out of all flags, and per 1,000 comparisons made. One cause can raise many flags in a filing, so error margins
+  are calculated by company.
+- The count of flagged filings before any judging is still reported first.
+
+Tuning set, judged flag by flag with these rules (`phase3/flags-tuning-each.csv`, `phase3/false-alarms-tuning.txt`):
+
+| | checks-v1 | checks-v2 | checks-v3 |
+|---|---|---|---|
+| Flagged filings, of 72 | 30 | 11 | 8 |
+| With numbers that contradict each other | 2 | 3 | 3 |
+| Only changed with no note found | 5 | 5 | 5 |
+| **False alarms by filing** | 23 (32%) | 3 (4%) | 0 (0%) |
+| Individual flags | 300 | 50 | 40 |
+| Contradict / changed with no note | 3 / 24 | 4 / 24 | 4 / 30 |
+| **False alarms by flag** | 273 (91%) | 22 (44%) | 6 (15%) |
+| False flags per 1,000 comparisons | 21.8 | 1.8 | 0.5 |
+
+- **Correction:** I had reported one remaining mistake in v3, in Lakeland. Judged flag by flag there are 6 of 40, in 3 filings: Lakeland 1, CareView 1 and AltEnergy 4.
+  They are lines that were split or renamed, plus Lakeland's reversed sign. The checks stay as they are.
+- Only v3's 40 flags were judged one by one here. A v1 or v2 flag counts as real only if the same comparison was judged real in v3, so theirs may be slightly too high.
+  In the held-out run all three versions' flags are judged.
+- Contradictions: Lakeland, Basanite and AltEnergy. Only changed: Solitron, CareView, PAMT, Consolidated Water and VitaNova. Two of the changed numbers also
+  disagree with the filing's own notes: PAMT's business purchase (65,797 against 64,317 thousand) and CareView's installation costs (51,833 against 35,440).
+
+### Frozen versions
+- **checks-v3 is the main version. checks-v1 and checks-v2 are scored beside it in the same held-out run.** All results for "my checks" and "combined" use v3.
+- No more changes to the checks before the held-out run, whatever is found. `phase3/frozen.json` holds a fingerprint of each version's files.
+- `phase3/frozen.py` runs each version from its tag, not from the working copy, and stops if a tag was moved. Run this way on the
+  tuning set, each version gives exactly its saved results, planted errors included (92 filings each).
+
+### The AI's one retry
+**Why thinking ran out of room.** From the saved text of its 8 runs:
+- It writes out every sum by hand. About 1,250 of the 4,000 tokens were single digits, because this model reads and writes numbers one digit at a time.
+- It doubts itself and starts again: 9 to 16 times in each run, sometimes copying the same lines again.
+- It also checked last year's totals, which can't contain the error.
+- Nothing made it stop and answer. Athene also ran into the 8,192-token limit for the statements and the answer together.
+
+**What changes, for both modes:** a compact table with only the lines that have numbers, no commas or indents; a one-word answer (a line code or NONE); and instructions to do
+each sum once and leave last year's sums alone. **For thinking:** at most 3,000 tokens, after which it has to answer with what it has.
+
+**How it is scored,** fixed before running it:
+- 14 tuning filings in hash order, two of each kind of error, without the four used in the first try. Each is run unchanged and with its error, in both modes.
+- Caught means it names the changed line, or a total it feeds, and didn't name that line in the unchanged filing. Naming any line in an unchanged filing is a false alarm.
+- **The better setup has the most (errors caught minus false alarms).** A tie goes to fewer false alarms, then to the faster one. It is locked in `phase3/ai-setup.json`,
+  whatever it scores. There is no second retry.
+- 14 filings are few, so this only picks a setup. It isn't an accuracy result.
+

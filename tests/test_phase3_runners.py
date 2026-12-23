@@ -6,7 +6,7 @@ from decimal import Decimal
 import pytest
 
 from auditor import dqc
-from phase3 import ai, dqc_score, dqc_tune, lineup, turns
+from phase3 import ai, ai_retry, dqc_score, dqc_tune, lineup, turns
 
 
 @pytest.mark.parametrize("hour, minute, stop", [(8, 29, False), (8, 30, True), (9, 0, True), (9, 29, True), (9, 30, False)])
@@ -155,10 +155,10 @@ def test_interrupted_work_waits_and_continues(monkeypatch):
     assert len(waits) == len(tries) == 3
 
 
-def test_the_lineup_times_the_ai_first_and_finishes_a_paused_dqc_step(monkeypatch):
+def test_the_lineup_runs_the_ai_first_and_finishes_a_paused_dqc_step(monkeypatch):
     did, paused = [], iter([2, 0, 0, 0, 0])
     monkeypatch.setattr(turns, "wait", lambda minutes: did.append("wait"))
-    monkeypatch.setattr(ai, "measure", lambda: did.append("ai") or 0)
+    monkeypatch.setattr(ai_retry, "main", lambda: did.append("ai") or 0)
     monkeypatch.setattr(dqc_tune, "main", lambda what: did.append(what) or next(paused))
     monkeypatch.setattr(dqc_score, "main", lambda: did.append("score") or 0)
     assert lineup.main() == 0
