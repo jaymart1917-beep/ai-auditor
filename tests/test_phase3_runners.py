@@ -1,0 +1,60 @@
+"""The AI and DQC tuning runners: taking turns, reading answers, marking them, and planting errors in DQC copies."""
+from datetime import datetime
+
+import pytest
+
+from phase3 import ai, dqc_tune, turns
+
+
+@pytest.mark.parametrize("hour, minute, stop", [(8, 29, False), (8, 30, True), (9, 0, True), (9, 29, True), (9, 30, False)])
+def test_nothing_runs_around_the_forecast_start(hour, minute, stop):
+    assert turns.near_nine(datetime(2026, 12, 24, hour, minute)) is stop
+
+
+def test_nothing_starts_while_the_forecast_runs(monkeypatch):
+    monkeypatch.setattr(turns, "near_nine", lambda now=None: False)
+    monkeypatch.setattr(turns, "forecast_running", lambda: True)
+    with pytest.raises(turns.Yield):
+        turns.check()
+
+
+def test_another_programs_model_is_left_alone(monkeypatch):
+    monkeypatch.setattr(turns, "check", lambda: None)
+    monkeypatch.setattr(turns, "loaded", lambda: [{"identifier": "qwen/qwen3-8b"}])
+    monkeypatch.setattr(turns, "lms", lambda *a, **k: pytest.fail("nothing may be loaded or unloaded"))
+    with pytest.raises(turns.Yield):
+        with turns.model():
+            pass
+
+
+@pytest.mark.parametrize("text, line, problem", [
+    ('{"wrong": true, "line": "B12", "reason": "x"}', "B12", False),
+    ('<think>{"wrong": true, "line": "B1"}</think>{"wrong": false, "line": "", "reason": ""}', "", False),
+    ('{"wrong": false, "line": "B12", "reason": "fine"}', "", False),
+    ('{"wrong": true, "line": "", "reason": "x"}', "", True),
+    ("<think>never finished", "", True),
+    ("Looks fine to me", "", True),
+])
+def test_reading_the_answer(text, line, problem):
+    answer = ai.read(text)
+    assert (answer.line, bool(answer.problem)) == (line, problem)
+
+
+XML = b'<x><us-gaap:Assets contextRef="c" id="f-1" unitRef="usd">100</us-gaap:Assets><us-gaap:Cash id="f-10">100</us-gaap:Cash></x>'
+
+
+def test_only_the_chosen_number_changes():
+    changed = dqc_tune.with_error(XML, "f-1", "100", "120")
+    assert changed == XML.replace(b'"usd">100<', b'"usd">120<')
+
+
+@pytest.mark.parametrize("fact_id, was", [("f-2", "100"), ("f-1", "99")])
+def test_a_number_that_cannot_be_found_stops_the_copy(fact_id, was):
+    with pytest.raises(ValueError):
+        dqc_tune.with_error(XML, fact_id, was, "120")
+
+
+def test_the_copies_are_40_different_filings_with_a_real_change():
+    copies = dqc_tune.chosen_copies()
+    assert len({p.accession for p in copies}) == len(copies) == 40
+    assert all(p.now for p in copies)

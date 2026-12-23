@@ -119,8 +119,8 @@ def _engine(command: list[str], screen: Path) -> None:
             raise CouldNotRun(why)
 
 
-def run(instance: Path, year: int) -> tuple[list[dict], list[str]]:
-    """Returns the rules' findings, and any rule that couldn't run."""
+def run(instance: Path, year: int, only: str = "") -> tuple[list[dict], list[str]]:
+    """Returns the rules' findings, and any rule that couldn't run. `only` limits it to some rules, by name."""
     if lost := missing_sec_files(year):
         raise CouldNotRun("These SEC reference files haven't been downloaded: " + ", ".join(lost))
     log = instance.parent / "log.xml"
@@ -128,7 +128,8 @@ def run(instance: Path, year: int) -> tuple[list[dict], list[str]]:
                "--plugins", str(TOOLS / "xule-plugin" / "xule"),
                "--packages", "|".join(str(TOOLS / "packages" / f"{n}-{year}.zip") for n in ("us-gaap", "srt")),
                "--cacheDirectory", str(CACHE), "--internetConnectivity", "offline", "--xule-run",
-               "--xule-rule-set", str(TOOLS / "rules" / f"dqc-us-{year}.zip"), "--logFile", str(log)]
+               "--xule-rule-set", str(TOOLS / "rules" / f"dqc-us-{year}.zip"), "--logFile", str(log),
+               *(["--xule-run-only", only] if only else [])]
     for _ in range(5):
         log.unlink(missing_ok=True)
         _engine(command, instance.parent / "screen.txt")

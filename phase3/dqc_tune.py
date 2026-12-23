@@ -1,0 +1,115 @@
+"""Runs the unmodified DQC rules on TUNING filings only.
+
+    python -m phase3.dqc_tune unchanged    the 72 filings with no known corrections, all rules
+    python -m phase3.dqc_tune corrected    the 20 corrected filings, all rules
+    python -m phase3.dqc_tune copies       40 filings with one planted error each, all rules
+    python -m phase3.dqc_tune numbers      the same 40, only the number-comparing rules, to prove nothing is lost
+
+Each finished filing is saved, so it continues where it stopped. It never runs while the AI model is in use.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shutil
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+from auditor import dqc
+from auditor.edgar import DATA
+
+from . import plant, turns
+from .choose import HERE
+from .tune import TuningOnly, filing, saved_plants, tuning
+
+OUT = DATA / "phase3" / "dqc"
+NUMBER_RULES = HERE / "dqc-number-rules.txt"
+
+
+def with_error(instance: bytes, fact_id: str, was: str, now: str) -> bytes:
+    """The filing's data file with one tagged number changed."""
+    pattern = re.compile(rb'(<[^<>]*\sid="' + re.escape(fact_id.encode()) + rb'"[^<>]*>)([^<]*)(<)')
+    found = pattern.findall(instance)
+    if len(found) != 1 or float(found[0][1]) != float(was):
+        raise ValueError(f"{fact_id} wasn't found exactly once with the expected number")
+    return pattern.sub(lambda m: m[1] + now.encode() + m[3], instance)
+
+
+def chosen_copies() -> list[plant.Plant]:
+    """40 filings in hash order, one error each, taking the 7 kinds in turn."""
+    accessions = sorted((c["10-K"]["accession"] for c in tuning() if c["set"] == "tuning"),
+                        key=lambda a: hashlib.sha256(f"{plant.SEED}:dqc:{a}".encode()).hexdigest())
+    out = []
+    for a in accessions:
+        mine = {p.kind: p for p in saved_plants(a) if p.now}
+        kind = plant.KINDS[len(out) % len(plant.KINDS)]
+        if kind in mine and len(out) < 40:
+            out.append(mine[kind])
+    return out
+
+
+def jobs(what: str) -> list[tuple[str, dict, plant.Plant | None]]:
+    by_accession = {c["10-K"]["accession"]: c for c in tuning()}
+    if what in ("unchanged", "corrected"):
+        wanted = "tuning" if what == "unchanged" else "tuning, corrected"
+        return [(a, c, None) for a, c in by_accession.items() if c["set"] == wanted]
+    return [(p.accession, by_accession[p.accession], p) for p in chosen_copies()]
+
+
+def prepare(company: dict, p: plant.Plant | None) -> tuple[Path, int]:
+    edgar = TuningOnly()  # one per thread, because its index can't be shared
+    instance, year = dqc.unpack(edgar, filing(edgar, company["10-K"]))
+    if p is None:
+        return instance, year
+    folder = instance.parent.with_name(instance.parent.name + "-copy")
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir()
+    for f in instance.parent.iterdir():
+        if f.name.endswith((".xml", ".xsd")) and f.name != "log.xml":
+            shutil.copy(f, folder)
+    copy = folder / instance.name
+    copy.write_bytes(with_error(copy.read_bytes(), p.fact_id, p.was, p.now))
+    return copy, year
+
+
+def one(what: str, company: dict, p: plant.Plant | None, rules: str) -> dict:
+    turns.check()
+    started, out = time.time(), {"company": company["company"], "plant": vars(p) if p else None}
+    try:
+        instance, year = prepare(company, p)
+        findings, failed = dqc.run(instance, year, rules)
+        out |= {"year": year, "findings": findings, "rules_that_failed": failed}
+    except (dqc.CouldNotRun, ValueError) as e:
+        out["could_not_run"] = str(e)
+    return out | {"seconds": round(time.time() - started)}
+
+
+def main(what: str) -> int:
+    folder, rules = OUT / what, ""
+    if what == "numbers":
+        rules = ",".join(NUMBER_RULES.read_text(encoding="utf-8").split())
+    folder.mkdir(parents=True, exist_ok=True)
+    todo = [j for j in jobs(what) if not (folder / f"{j[0]}.json").exists()]
+    if todo:
+        dqc.setup(TuningOnly(), {2023, 2024})
+    print(f"{what}: {len(todo)} to run", flush=True)
+    with ThreadPoolExecutor(2) as pool:  # each run needs about 3 GB
+        running = {pool.submit(one, what, c, p, rules): a for a, c, p in todo}
+        for n, done in enumerate(as_completed(running), 1):
+            try:
+                result = done.result()
+            except turns.Yield as e:
+                pool.shutdown(cancel_futures=True)
+                print(f"Stopped: {e}. Finished filings are saved.", flush=True)
+                return 2
+            (folder / f"{running[done]}.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
+            print(f"{n}/{len(todo)} {result['company'][:32]}: " + (result.get("could_not_run") or f"{len(result['findings'])} findings")
+                  + f", {result['seconds']} s", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1]))
