@@ -1,0 +1,29 @@
+checks-v1, checks at commit 3d55e74
+72 filings with no known corrections, 0 couldn't be read
+  check 1: 72 Pass
+  check 2: 62 Pass, 10 Needs review
+  check 3: 66 Pass, 5 Couldn't check, 1 Needs review
+  check 4: 64 Pass, 6 Needs review, 2 Couldn't check
+  check 5: 27 Needs review, 25 Pass, 12 Explained, 5 Explained: Math only, no note found, 3 Couldn't check
+  flagged: 30 of 72
+planted errors, all lines
+  0.5%            caught  53 of  62 ( 85%), missed   8, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 10
+  1%              caught  55 of  65 ( 85%), missed   9, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 7
+  5%              caught  60 of  68 ( 88%), missed   7, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 4
+  20%             caught  65 of  68 ( 96%), missed   2, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 4
+  swapped digits  caught  60 of  65 ( 92%), missed   4, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 7
+  wrong sign      caught  66 of  69 ( 96%), missed   2, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 3
+  wrong year      caught  62 of  66 ( 94%), missed   3, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 6
+  all 7 kinds     caught 421 of 463 ( 91%), missed  35, couldn't check   7 | explained wrongly  0, wrong place  0, nothing planted 41
+  prior year 5%   caught  65 of  68 ( 96%), missed   2, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 4
+planted errors, lines the checks are meant to cover
+  0.5%            caught  53 of  61 ( 87%), missed   7, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 10
+  1%              caught  55 of  64 ( 86%), missed   8, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 7
+  5%              caught  60 of  67 ( 90%), missed   6, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 4
+  20%             caught  65 of  67 ( 97%), missed   1, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 4
+  swapped digits  caught  60 of  64 ( 94%), missed   3, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 7
+  wrong sign      caught  66 of  68 ( 97%), missed   1, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 3
+  wrong year      caught  62 of  65 ( 95%), missed   2, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 6
+  all 7 kinds     caught 421 of 456 ( 92%), missed  28, couldn't check   7 | explained wrongly  0, wrong place  0, nothing planted 41
+  prior year 5%   caught  59 of  60 ( 98%), missed   1, couldn't check   0 | explained wrongly  0, wrong place  0, nothing planted 1
+full results: data/phase3/tuning/checks-v1.json, sha256 69f1bbee3d8023988c76c09b4d9d049c7cfe7b023c1bf25eb52f4084ffcb4150

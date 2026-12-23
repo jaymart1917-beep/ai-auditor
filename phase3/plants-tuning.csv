@@ -1,0 +1,577 @@
+accession,statement,concept,label,fact_id,kind,was,now,covered_by
+0001682852-24-000015,cashflow,us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired,"Acquisition of business, net of cash acquired",f-343,0.5%,85000000,,2
+0001682852-24-000015,cashflow,us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired,"Acquisition of business, net of cash acquired",f-343,1%,85000000,86000000,2
+0001682852-24-000015,cashflow,us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired,"Acquisition of business, net of cash acquired",f-343,5%,85000000,89000000,2
+0001682852-24-000015,cashflow,us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired,"Acquisition of business, net of cash acquired",f-343,20%,85000000,68000000,2
+0001682852-24-000015,cashflow,us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired,"Acquisition of business, net of cash acquired",f-343,swapped digits,85000000,58000000,2
+0001682852-24-000015,cashflow,us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired,"Acquisition of business, net of cash acquired",f-343,wrong sign,85000000,-85000000,2
+0001682852-24-000015,cashflow,us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired,"Acquisition of business, net of cash acquired",f-343,wrong year,85000000,0,2
+0001682852-24-000015,balance,us-gaap_LiabilitiesCurrent,Total current liabilities,f-73,prior year 5%,4923000000,4677000000,5
+0001297184-24-000009,cashflow,us-gaap_GainLossOnDispositionOfAssets1,Loss (gain) on disposal of assets,Tc_DCjzSHhibU2AZTZiR5UyGA_6_3,0.5%,-475000,-477000,2
+0001297184-24-000009,cashflow,us-gaap_GainLossOnDispositionOfAssets1,Loss (gain) on disposal of assets,Tc_DCjzSHhibU2AZTZiR5UyGA_6_3,1%,-475000,-470000,2
+0001297184-24-000009,cashflow,us-gaap_GainLossOnDispositionOfAssets1,Loss (gain) on disposal of assets,Tc_DCjzSHhibU2AZTZiR5UyGA_6_3,5%,-475000,-499000,2
+0001297184-24-000009,cashflow,us-gaap_GainLossOnDispositionOfAssets1,Loss (gain) on disposal of assets,Tc_DCjzSHhibU2AZTZiR5UyGA_6_3,20%,-475000,-570000,2
+0001297184-24-000009,cashflow,us-gaap_GainLossOnDispositionOfAssets1,Loss (gain) on disposal of assets,Tc_DCjzSHhibU2AZTZiR5UyGA_6_3,swapped digits,-475000,-457000,2
+0001297184-24-000009,cashflow,us-gaap_GainLossOnDispositionOfAssets1,Loss (gain) on disposal of assets,Tc_DCjzSHhibU2AZTZiR5UyGA_6_3,wrong sign,-475000,475000,2
+0001297184-24-000009,cashflow,us-gaap_GainLossOnDispositionOfAssets1,Loss (gain) on disposal of assets,Tc_DCjzSHhibU2AZTZiR5UyGA_6_3,wrong year,-475000,-141000,2
+0001297184-24-000009,income,us-gaap_Revenues,"Total net revenues: Product revenues, net",Tc_BtHa6DkL3kSJxnmvICvoAA_4_6,prior year 5%,498987000,523936000,
+0001425450-24-000013,cashflow,us-gaap_ProceedsFromSaleOfAvailableForSaleSecuritiesDebt,Sale of short-term marketable securities,f-336,0.5%,112904000,112339000,2
+0001425450-24-000013,cashflow,us-gaap_ProceedsFromSaleOfAvailableForSaleSecuritiesDebt,Sale of short-term marketable securities,f-336,1%,112904000,111775000,2
+0001425450-24-000013,cashflow,us-gaap_ProceedsFromSaleOfAvailableForSaleSecuritiesDebt,Sale of short-term marketable securities,f-336,5%,112904000,118549000,2
+0001425450-24-000013,cashflow,us-gaap_ProceedsFromSaleOfAvailableForSaleSecuritiesDebt,Sale of short-term marketable securities,f-336,20%,112904000,90323000,2
+0001425450-24-000013,cashflow,us-gaap_ProceedsFromSaleOfAvailableForSaleSecuritiesDebt,Sale of short-term marketable securities,f-336,swapped digits,112904000,112940000,2
+0001425450-24-000013,cashflow,us-gaap_ProceedsFromSaleOfAvailableForSaleSecuritiesDebt,Sale of short-term marketable securities,f-336,wrong sign,112904000,-112904000,2
+0001425450-24-000013,cashflow,us-gaap_ProceedsFromSaleOfAvailableForSaleSecuritiesDebt,Sale of short-term marketable securities,f-336,wrong year,112904000,46872000,2
+0001425450-24-000013,cashflow,us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired,"Acquisition of MDO, net of cash acquired",f-325,prior year 5%,8360000,7942000,5
+0001654954-24-004465,balance,us-gaap_OperatingLeaseLiabilityCurrent,Current portion of operating lease liability,fid_1209,0.5%,2164000,2175000,2
+0001654954-24-004465,balance,us-gaap_OperatingLeaseLiabilityCurrent,Current portion of operating lease liability,fid_1209,1%,2164000,2186000,2
+0001654954-24-004465,balance,us-gaap_OperatingLeaseLiabilityCurrent,Current portion of operating lease liability,fid_1209,5%,2164000,2056000,2
+0001654954-24-004465,balance,us-gaap_OperatingLeaseLiabilityCurrent,Current portion of operating lease liability,fid_1209,20%,2164000,2597000,2
+0001654954-24-004465,balance,us-gaap_OperatingLeaseLiabilityCurrent,Current portion of operating lease liability,fid_1209,swapped digits,2164000,1264000,2
+0001654954-24-004465,balance,us-gaap_OperatingLeaseLiabilityCurrent,Current portion of operating lease liability,fid_1209,wrong sign,2164000,-2164000,2
+0001654954-24-004465,balance,us-gaap_OperatingLeaseLiabilityCurrent,Current portion of operating lease liability,fid_1209,wrong year,2164000,1253000,2
+0001654954-24-004465,cashflow,us-gaap_IncreaseDecreaseInInventories,Inventories,fid_1389,prior year 5%,9710000,10196000,5
+0001558370-24-003672,income,us-gaap_NetIncomeLoss,Net Income Loss,Tc_JuMSBtDW8kGafPWmVQNBKw_14_3,0.5%,-62723000,-62409000,2 3
+0001558370-24-003672,income,us-gaap_NetIncomeLoss,Net Income Loss,Tc_JuMSBtDW8kGafPWmVQNBKw_14_3,1%,-62723000,-62096000,2 3
+0001558370-24-003672,income,us-gaap_NetIncomeLoss,Net Income Loss,Tc_JuMSBtDW8kGafPWmVQNBKw_14_3,5%,-62723000,-59587000,2 3
+0001558370-24-003672,income,us-gaap_NetIncomeLoss,Net Income Loss,Tc_JuMSBtDW8kGafPWmVQNBKw_14_3,20%,-62723000,-75268000,2 3
+0001558370-24-003672,income,us-gaap_NetIncomeLoss,Net Income Loss,Tc_JuMSBtDW8kGafPWmVQNBKw_14_3,swapped digits,-62723000,-67223000,2 3
+0001558370-24-003672,income,us-gaap_NetIncomeLoss,Net Income Loss,Tc_JuMSBtDW8kGafPWmVQNBKw_14_3,wrong sign,-62723000,62723000,2 3
+0001558370-24-003672,income,us-gaap_NetIncomeLoss,Net Income Loss,Tc_JuMSBtDW8kGafPWmVQNBKw_14_3,wrong year,-62723000,-74733000,2 3
+0001558370-24-003672,balance,us-gaap_AccountsPayableCurrent,Accounts payable,Tc_4vMybjRoqEyinVO9sTm9wg_15_6,prior year 5%,4270000,4484000,5
+0000719135-24-000016,balance,us-gaap_InventoryNet,"Inventories, net of provision for obsolescence of $875 and $457",f-50,0.5%,9923000,9973000,2
+0000719135-24-000016,balance,us-gaap_InventoryNet,"Inventories, net of provision for obsolescence of $875 and $457",f-50,1%,9923000,9824000,2
+0000719135-24-000016,balance,us-gaap_InventoryNet,"Inventories, net of provision for obsolescence of $875 and $457",f-50,5%,9923000,9427000,2
+0000719135-24-000016,balance,us-gaap_InventoryNet,"Inventories, net of provision for obsolescence of $875 and $457",f-50,20%,9923000,7938000,2
+0000719135-24-000016,balance,us-gaap_InventoryNet,"Inventories, net of provision for obsolescence of $875 and $457",f-50,swapped digits,9923000,9932000,2
+0000719135-24-000016,balance,us-gaap_InventoryNet,"Inventories, net of provision for obsolescence of $875 and $457",f-50,wrong sign,9923000,-9923000,2
+0000719135-24-000016,balance,us-gaap_InventoryNet,"Inventories, net of provision for obsolescence of $875 and $457",f-50,wrong year,9923000,11797000,2
+0000719135-24-000016,balance,us-gaap_StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,Total equity,f-119,prior year 5%,37793000,39683000,5
+0000912093-24-000063,balance,us-gaap_PropertyPlantAndEquipmentNet,"Property, plant and equipment, net",f-148,0.5%,228200000,227100000,2
+0000912093-24-000063,balance,us-gaap_PropertyPlantAndEquipmentNet,"Property, plant and equipment, net",f-148,1%,228200000,225900000,2
+0000912093-24-000063,balance,us-gaap_PropertyPlantAndEquipmentNet,"Property, plant and equipment, net",f-148,5%,228200000,216800000,2
+0000912093-24-000063,balance,us-gaap_PropertyPlantAndEquipmentNet,"Property, plant and equipment, net",f-148,20%,228200000,182600000,2
+0000912093-24-000063,balance,us-gaap_PropertyPlantAndEquipmentNet,"Property, plant and equipment, net",f-148,swapped digits,228200000,282200000,2
+0000912093-24-000063,balance,us-gaap_PropertyPlantAndEquipmentNet,"Property, plant and equipment, net",f-148,wrong sign,228200000,-228200000,2
+0000912093-24-000063,balance,us-gaap_PropertyPlantAndEquipmentNet,"Property, plant and equipment, net",f-148,wrong year,228200000,243000000.0,2
+0000912093-24-000063,balance,us-gaap_Goodwill,"Goodwill, net",f-151,prior year 5%,455200000,432400000,5
+0001558370-24-012547,cashflow,us-gaap_ProvisionForDoubtfulAccounts,(Recovery of) Provision for credit losses,Tc_RodvK78ebUCQj_7kL8hIDg_11_3,0.5%,-99000,,2
+0001558370-24-012547,cashflow,us-gaap_ProvisionForDoubtfulAccounts,(Recovery of) Provision for credit losses,Tc_RodvK78ebUCQj_7kL8hIDg_11_3,1%,-99000,-98000,2
+0001558370-24-012547,cashflow,us-gaap_ProvisionForDoubtfulAccounts,(Recovery of) Provision for credit losses,Tc_RodvK78ebUCQj_7kL8hIDg_11_3,5%,-99000,-104000,2
+0001558370-24-012547,cashflow,us-gaap_ProvisionForDoubtfulAccounts,(Recovery of) Provision for credit losses,Tc_RodvK78ebUCQj_7kL8hIDg_11_3,20%,-99000,-119000,2
+0001558370-24-012547,cashflow,us-gaap_ProvisionForDoubtfulAccounts,(Recovery of) Provision for credit losses,Tc_RodvK78ebUCQj_7kL8hIDg_11_3,swapped digits,-99000,,2
+0001558370-24-012547,cashflow,us-gaap_ProvisionForDoubtfulAccounts,(Recovery of) Provision for credit losses,Tc_RodvK78ebUCQj_7kL8hIDg_11_3,wrong sign,-99000,99000,2
+0001558370-24-012547,cashflow,us-gaap_ProvisionForDoubtfulAccounts,(Recovery of) Provision for credit losses,Tc_RodvK78ebUCQj_7kL8hIDg_11_3,wrong year,-99000,-112000,2
+0001558370-24-012547,cashflow,us-gaap_IncreaseDecreaseInAccountsPayableAndAccruedLiabilities,"Accounts payable, accrued expenses, accrued salaries and wages, accrued income taxes",Tc_J_88mm8uuEidGPuoH1E7hA_22_6,prior year 5%,-6581000,-6252000,5
+0000950170-24-030883,balance,us-gaap_IntangibleAssetsNetExcludingGoodwill,"Intangible assets, net",F_db09585c-94b7-4c82-9cd8-e6f43530f9b7,0.5%,1734000,1725000,2
+0000950170-24-030883,balance,us-gaap_IntangibleAssetsNetExcludingGoodwill,"Intangible assets, net",F_db09585c-94b7-4c82-9cd8-e6f43530f9b7,1%,1734000,1751000,2
+0000950170-24-030883,balance,us-gaap_IntangibleAssetsNetExcludingGoodwill,"Intangible assets, net",F_db09585c-94b7-4c82-9cd8-e6f43530f9b7,5%,1734000,1821000,2
+0000950170-24-030883,balance,us-gaap_IntangibleAssetsNetExcludingGoodwill,"Intangible assets, net",F_db09585c-94b7-4c82-9cd8-e6f43530f9b7,20%,1734000,2081000,2
+0000950170-24-030883,balance,us-gaap_IntangibleAssetsNetExcludingGoodwill,"Intangible assets, net",F_db09585c-94b7-4c82-9cd8-e6f43530f9b7,swapped digits,1734000,1374000,2
+0000950170-24-030883,balance,us-gaap_IntangibleAssetsNetExcludingGoodwill,"Intangible assets, net",F_db09585c-94b7-4c82-9cd8-e6f43530f9b7,wrong sign,1734000,-1734000,2
+0000950170-24-030883,balance,us-gaap_IntangibleAssetsNetExcludingGoodwill,"Intangible assets, net",F_db09585c-94b7-4c82-9cd8-e6f43530f9b7,wrong year,1734000,2612000,2
+0000950170-24-030883,income,us-gaap_SellingAndMarketingExpense,Selling and marketing,F_9a8528b2-8012-4396-8d1d-7affa873d0bf,prior year 5%,47090000,44736000,5
+0001454938-24-000024,balance,us-gaap_RetainedEarningsAccumulatedDeficit,Accumulated deficit,f-114,0.5%,-168782000,-167938000,2
+0001454938-24-000024,balance,us-gaap_RetainedEarningsAccumulatedDeficit,Accumulated deficit,f-114,1%,-168782000,-170470000,2
+0001454938-24-000024,balance,us-gaap_RetainedEarningsAccumulatedDeficit,Accumulated deficit,f-114,5%,-168782000,-177221000,2
+0001454938-24-000024,balance,us-gaap_RetainedEarningsAccumulatedDeficit,Accumulated deficit,f-114,20%,-168782000,-202538000,2
+0001454938-24-000024,balance,us-gaap_RetainedEarningsAccumulatedDeficit,Accumulated deficit,f-114,swapped digits,-168782000,-618782000,2
+0001454938-24-000024,balance,us-gaap_RetainedEarningsAccumulatedDeficit,Accumulated deficit,f-114,wrong sign,-168782000,168782000,2
+0001454938-24-000024,balance,us-gaap_RetainedEarningsAccumulatedDeficit,Accumulated deficit,f-114,wrong year,-168782000,-179024000,2
+0001454938-24-000024,cashflow,us-gaap_OtherNoncashIncomeExpense,Other,f-340,prior year 5%,644000,612000,5
+0001654954-24-008904,cashflow,us-gaap_IncreaseDecreaseInAccountsPayable,Accounts payable,fid_454,0.5%,251000,250000,2
+0001654954-24-008904,cashflow,us-gaap_IncreaseDecreaseInAccountsPayable,Accounts payable,fid_454,1%,251000,254000,2
+0001654954-24-008904,cashflow,us-gaap_IncreaseDecreaseInAccountsPayable,Accounts payable,fid_454,5%,251000,264000,2
+0001654954-24-008904,cashflow,us-gaap_IncreaseDecreaseInAccountsPayable,Accounts payable,fid_454,20%,251000,201000,2
+0001654954-24-008904,cashflow,us-gaap_IncreaseDecreaseInAccountsPayable,Accounts payable,fid_454,swapped digits,251000,215000,2
+0001654954-24-008904,cashflow,us-gaap_IncreaseDecreaseInAccountsPayable,Accounts payable,fid_454,wrong sign,251000,-251000,2
+0001654954-24-008904,cashflow,us-gaap_IncreaseDecreaseInAccountsPayable,Accounts payable,fid_454,wrong year,251000,6000,2
+0001654954-24-008904,cashflow,us-gaap_IncreaseDecreaseInAccruedLiabilitiesAndOtherOperatingLiabilities,"Accrued expenses, other current and non-current liabilities",fid_459,prior year 5%,19000,20000,
+0001999371-24-004190,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Loss before taxes,ixv-10306,0.5%,-3877771,-3858382,2
+0001999371-24-004190,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Loss before taxes,ixv-10306,1%,-3877771,-3916549,2
+0001999371-24-004190,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Loss before taxes,ixv-10306,5%,-3877771,-4071660,2
+0001999371-24-004190,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Loss before taxes,ixv-10306,20%,-3877771,-4653325,2
+0001999371-24-004190,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Loss before taxes,ixv-10306,swapped digits,-3877771,-3877717,2
+0001999371-24-004190,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Loss before taxes,ixv-10306,wrong sign,-3877771,3877771,2
+0001999371-24-004190,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Loss before taxes,ixv-10306,wrong year,-3877771,-6042619,2
+0001999371-24-004190,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Loss before taxes,ixv-10307,prior year 5%,-6042619,-6344750,5
+0001104485-24-000045,balance,us-gaap_AdditionalPaidInCapital,Additional Paid-In Capital,f-114,0.5%,2124963000,2114338000,2
+0001104485-24-000045,balance,us-gaap_AdditionalPaidInCapital,Additional Paid-In Capital,f-114,1%,2124963000,2146213000,2
+0001104485-24-000045,balance,us-gaap_AdditionalPaidInCapital,Additional Paid-In Capital,f-114,5%,2124963000,2018715000,2
+0001104485-24-000045,balance,us-gaap_AdditionalPaidInCapital,Additional Paid-In Capital,f-114,20%,2124963000,2549956000,2
+0001104485-24-000045,balance,us-gaap_AdditionalPaidInCapital,Additional Paid-In Capital,f-114,swapped digits,2124963000,2129463000,2
+0001104485-24-000045,balance,us-gaap_AdditionalPaidInCapital,Additional Paid-In Capital,f-114,wrong sign,2124963000,-2124963000,2
+0001104485-24-000045,balance,us-gaap_AdditionalPaidInCapital,Additional Paid-In Capital,f-114,wrong year,2124963000,1745532000,2
+0001104485-24-000045,cashflow,us-gaap_AmortizationOfDebtDiscountPremium,Amortization of Bond Premium on Long-term Debt,f-219,prior year 5%,-2125000,-2019000,5
+0000033213-24-000008,income,us-gaap_CostOfGoodsAndServicesSold,Transportation and processing,f-52,0.5%,2157260000,2168046000,2
+0000033213-24-000008,income,us-gaap_CostOfGoodsAndServicesSold,Transportation and processing,f-52,1%,2157260000,2178833000,2
+0000033213-24-000008,income,us-gaap_CostOfGoodsAndServicesSold,Transportation and processing,f-52,5%,2157260000,2049397000,2
+0000033213-24-000008,income,us-gaap_CostOfGoodsAndServicesSold,Transportation and processing,f-52,20%,2157260000,1725808000,2
+0000033213-24-000008,income,us-gaap_CostOfGoodsAndServicesSold,Transportation and processing,f-52,swapped digits,2157260000,2175260000,2
+0000033213-24-000008,income,us-gaap_CostOfGoodsAndServicesSold,Transportation and processing,f-52,wrong sign,2157260000,-2157260000,2
+0000033213-24-000008,income,us-gaap_CostOfGoodsAndServicesSold,Transportation and processing,f-52,wrong year,2157260000,2116976000,2
+0000033213-24-000008,balance,us-gaap_DerivativeFairValueOfDerivativeAsset,"Derivative instruments, at fair value",f-150,prior year 5%,812371000,771752000,5
+0001273441-24-000006,balance,us-gaap_InventoryNet,Inventory,f-109,0.5%,29039000,29184000,2
+0001273441-24-000006,balance,us-gaap_InventoryNet,Inventory,f-109,1%,29039000,29329000,2
+0001273441-24-000006,balance,us-gaap_InventoryNet,Inventory,f-109,5%,29039000,27587000,2
+0001273441-24-000006,balance,us-gaap_InventoryNet,Inventory,f-109,20%,29039000,34847000,2
+0001273441-24-000006,balance,us-gaap_InventoryNet,Inventory,f-109,swapped digits,29039000,29093000,2
+0001273441-24-000006,balance,us-gaap_InventoryNet,Inventory,f-109,wrong sign,29039000,-29039000,2
+0001273441-24-000006,balance,us-gaap_InventoryNet,Inventory,f-109,wrong year,29039000,20192000,2
+0001273441-24-000006,balance,us-gaap_RetainedEarningsAccumulatedDeficit,Deficit,f-172,prior year 5%,-856743000,-899580000,5
+0001558370-24-001993,income,us-gaap_SellingGeneralAndAdministrativeExpense,"Selling, general and administrative expenses",Tc_80FQvmqlSk2skT68XmURLg_8_3,0.5%,165940000,165110000,2
+0001558370-24-001993,income,us-gaap_SellingGeneralAndAdministrativeExpense,"Selling, general and administrative expenses",Tc_80FQvmqlSk2skT68XmURLg_8_3,1%,165940000,167599000,2
+0001558370-24-001993,income,us-gaap_SellingGeneralAndAdministrativeExpense,"Selling, general and administrative expenses",Tc_80FQvmqlSk2skT68XmURLg_8_3,5%,165940000,157643000,2
+0001558370-24-001993,income,us-gaap_SellingGeneralAndAdministrativeExpense,"Selling, general and administrative expenses",Tc_80FQvmqlSk2skT68XmURLg_8_3,20%,165940000,132752000,2
+0001558370-24-001993,income,us-gaap_SellingGeneralAndAdministrativeExpense,"Selling, general and administrative expenses",Tc_80FQvmqlSk2skT68XmURLg_8_3,swapped digits,165940000,165904000,2
+0001558370-24-001993,income,us-gaap_SellingGeneralAndAdministrativeExpense,"Selling, general and administrative expenses",Tc_80FQvmqlSk2skT68XmURLg_8_3,wrong sign,165940000,-165940000,2
+0001558370-24-001993,income,us-gaap_SellingGeneralAndAdministrativeExpense,"Selling, general and administrative expenses",Tc_80FQvmqlSk2skT68XmURLg_8_3,wrong year,165940000,148573000,2
+0001558370-24-001993,balance,us-gaap_LiabilitiesCurrent,Total current liabilities,Tc_HnMVoAIxZEi-ph0eJXkxsA_29_6,prior year 5%,178603000,187533000,5
+0001104659-24-038505,cashflow,us-gaap_OperatingLeaseExpense,Lease expense,Tc_d4HwiuuGUka2TUb_u0pjlQ_10_5,0.5%,795000,791000,2
+0001104659-24-038505,cashflow,us-gaap_OperatingLeaseExpense,Lease expense,Tc_d4HwiuuGUka2TUb_u0pjlQ_10_5,1%,795000,787000,2
+0001104659-24-038505,cashflow,us-gaap_OperatingLeaseExpense,Lease expense,Tc_d4HwiuuGUka2TUb_u0pjlQ_10_5,5%,795000,835000,2
+0001104659-24-038505,cashflow,us-gaap_OperatingLeaseExpense,Lease expense,Tc_d4HwiuuGUka2TUb_u0pjlQ_10_5,20%,795000,954000,2
+0001104659-24-038505,cashflow,us-gaap_OperatingLeaseExpense,Lease expense,Tc_d4HwiuuGUka2TUb_u0pjlQ_10_5,swapped digits,795000,975000,2
+0001104659-24-038505,cashflow,us-gaap_OperatingLeaseExpense,Lease expense,Tc_d4HwiuuGUka2TUb_u0pjlQ_10_5,wrong sign,795000,-795000,2
+0001104659-24-038505,cashflow,us-gaap_OperatingLeaseExpense,Lease expense,Tc_d4HwiuuGUka2TUb_u0pjlQ_10_5,wrong year,795000,,2
+0001104659-24-038505,balance,us-gaap_CommonStockValue,"Common shares (unlimited shares, no par value - issued: 306,558,710 (December 31, 2022 - 266,812,131))",Tc_Jc5jrzOSfkef3VBAyMwcOg_29_27,prior year 5%,434099000,455804000,
+0001558370-24-001834,income,us-gaap_GeneralAndAdministrativeExpense,General and administrative expenses,Tc_H7WMNVf5zUqYdjBwyGOCag_12_3,0.5%,5003000,4978000,2
+0001558370-24-001834,income,us-gaap_GeneralAndAdministrativeExpense,General and administrative expenses,Tc_H7WMNVf5zUqYdjBwyGOCag_12_3,1%,5003000,5053000,2
+0001558370-24-001834,income,us-gaap_GeneralAndAdministrativeExpense,General and administrative expenses,Tc_H7WMNVf5zUqYdjBwyGOCag_12_3,5%,5003000,4753000,2
+0001558370-24-001834,income,us-gaap_GeneralAndAdministrativeExpense,General and administrative expenses,Tc_H7WMNVf5zUqYdjBwyGOCag_12_3,20%,5003000,4002000,2
+0001558370-24-001834,income,us-gaap_GeneralAndAdministrativeExpense,General and administrative expenses,Tc_H7WMNVf5zUqYdjBwyGOCag_12_3,swapped digits,5003000,5030000,2
+0001558370-24-001834,income,us-gaap_GeneralAndAdministrativeExpense,General and administrative expenses,Tc_H7WMNVf5zUqYdjBwyGOCag_12_3,wrong sign,5003000,-5003000,2
+0001558370-24-001834,income,us-gaap_GeneralAndAdministrativeExpense,General and administrative expenses,Tc_H7WMNVf5zUqYdjBwyGOCag_12_3,wrong year,5003000,5787000,2
+0001558370-24-001834,cashflow,us-gaap_IncreaseDecreaseInAccountsReceivable,Accounts receivable,Tc_wmacWIayJUiZTDxpOX97Lw_14_6,prior year 5%,-238000,-226000,5
+0001628280-24-007642,balance,us-gaap_NotesPayable,"Mortgage notes payable, net",f-81,0.5%,877388000,881775000,2
+0001628280-24-007642,balance,us-gaap_NotesPayable,"Mortgage notes payable, net",f-81,1%,877388000,886162000,2
+0001628280-24-007642,balance,us-gaap_NotesPayable,"Mortgage notes payable, net",f-81,5%,877388000,921257000,2
+0001628280-24-007642,balance,us-gaap_NotesPayable,"Mortgage notes payable, net",f-81,20%,877388000,701910000,2
+0001628280-24-007642,balance,us-gaap_NotesPayable,"Mortgage notes payable, net",f-81,swapped digits,877388000,873788000,2
+0001628280-24-007642,balance,us-gaap_NotesPayable,"Mortgage notes payable, net",f-81,wrong sign,877388000,-877388000,2
+0001628280-24-007642,balance,us-gaap_NotesPayable,"Mortgage notes payable, net",f-81,wrong year,877388000,883705000,2
+0001628280-24-007642,income,us-gaap_IncomeTaxExpenseBenefit,Income tax (expense) benefit,f-228,prior year 5%,1546000,1469000,5
+0000950170-24-018725,cashflow,bnl_PaymentsOfDebtIssuanceAndExtinguishmentCosts,Debt issuance and extinguishment costs paid,F_a136e6bb-9203-4403-90f1-f625abbe292c,0.5%,0,,2
+0000950170-24-018725,cashflow,bnl_PaymentsOfDebtIssuanceAndExtinguishmentCosts,Debt issuance and extinguishment costs paid,F_a136e6bb-9203-4403-90f1-f625abbe292c,1%,0,,2
+0000950170-24-018725,cashflow,bnl_PaymentsOfDebtIssuanceAndExtinguishmentCosts,Debt issuance and extinguishment costs paid,F_a136e6bb-9203-4403-90f1-f625abbe292c,5%,0,,2
+0000950170-24-018725,cashflow,bnl_PaymentsOfDebtIssuanceAndExtinguishmentCosts,Debt issuance and extinguishment costs paid,F_a136e6bb-9203-4403-90f1-f625abbe292c,20%,0,,2
+0000950170-24-018725,cashflow,bnl_PaymentsOfDebtIssuanceAndExtinguishmentCosts,Debt issuance and extinguishment costs paid,F_a136e6bb-9203-4403-90f1-f625abbe292c,swapped digits,0,,2
+0000950170-24-018725,cashflow,bnl_PaymentsOfDebtIssuanceAndExtinguishmentCosts,Debt issuance and extinguishment costs paid,F_a136e6bb-9203-4403-90f1-f625abbe292c,wrong sign,0,,2
+0000950170-24-018725,cashflow,bnl_PaymentsOfDebtIssuanceAndExtinguishmentCosts,Debt issuance and extinguishment costs paid,F_a136e6bb-9203-4403-90f1-f625abbe292c,wrong year,0,7010000,2
+0000950170-24-018725,balance,bnl_TenantAndOtherReceivablesNet,"Tenant and other receivables, net",F_72a93fb2-2033-4590-a590-1d2cdcb0cf19,prior year 5%,1349000,1416000,5
+0001514281-24-000033,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total Liabilities & Stockholders' Equity,f-116,0.5%,6126428000,6157060000,1 2
+0001514281-24-000033,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total Liabilities & Stockholders' Equity,f-116,1%,6126428000,6065164000,1 2
+0001514281-24-000033,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total Liabilities & Stockholders' Equity,f-116,5%,6126428000,5820107000,1 2
+0001514281-24-000033,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total Liabilities & Stockholders' Equity,f-116,20%,6126428000,7351714000,1 2
+0001514281-24-000033,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total Liabilities & Stockholders' Equity,f-116,swapped digits,6126428000,1626428000,1 2
+0001514281-24-000033,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total Liabilities & Stockholders' Equity,f-116,wrong sign,6126428000,-6126428000,1 2
+0001514281-24-000033,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total Liabilities & Stockholders' Equity,f-116,wrong year,6126428000,4369778000,1 2
+0001514281-24-000033,cashflow,us-gaap_EquityMethodInvestmentDividendsOrDistributions,Distributions of income from investments in debt and equity of affiliates,f-230,prior year 5%,2224000,2335000,
+0001628280-24-007675,balance,us-gaap_BelowMarketLeaseNet,"Acquired below-market leases, net",f-96,0.5%,13750000,13681000,2
+0001628280-24-007675,balance,us-gaap_BelowMarketLeaseNet,"Acquired below-market leases, net",f-96,1%,13750000,13613000,2
+0001628280-24-007675,balance,us-gaap_BelowMarketLeaseNet,"Acquired below-market leases, net",f-96,5%,13750000,14438000,2
+0001628280-24-007675,balance,us-gaap_BelowMarketLeaseNet,"Acquired below-market leases, net",f-96,20%,13750000,11000000,2
+0001628280-24-007675,balance,us-gaap_BelowMarketLeaseNet,"Acquired below-market leases, net",f-96,swapped digits,13750000,31750000,2
+0001628280-24-007675,balance,us-gaap_BelowMarketLeaseNet,"Acquired below-market leases, net",f-96,wrong sign,13750000,-13750000,2
+0001628280-24-007675,balance,us-gaap_BelowMarketLeaseNet,"Acquired below-market leases, net",f-96,wrong year,13750000,17849000,2
+0001628280-24-007675,cashflow,us-gaap_IncreaseDecreaseInAccountsReceivable,Tenant and other receivables,f-476,prior year 5%,5306000,5041000,5
+0001493152-24-038852,cashflow,us-gaap_ShareBasedCompensation,Stock compensation expense,Fact000421,0.5%,1309000,1302455,2
+0001493152-24-038852,cashflow,us-gaap_ShareBasedCompensation,Stock compensation expense,Fact000421,1%,1309000,1295910,2
+0001493152-24-038852,cashflow,us-gaap_ShareBasedCompensation,Stock compensation expense,Fact000421,5%,1309000,1374450,2
+0001493152-24-038852,cashflow,us-gaap_ShareBasedCompensation,Stock compensation expense,Fact000421,20%,1309000,1047200,2
+0001493152-24-038852,cashflow,us-gaap_ShareBasedCompensation,Stock compensation expense,Fact000421,swapped digits,1309000,1300900,2
+0001493152-24-038852,cashflow,us-gaap_ShareBasedCompensation,Stock compensation expense,Fact000421,wrong sign,1309000,-1309000,2
+0001493152-24-038852,cashflow,us-gaap_ShareBasedCompensation,Stock compensation expense,Fact000421,wrong year,1309000,,2
+0001493152-24-038852,income,us-gaap_RevenueFromContractWithCustomerExcludingAssessedTax,Total revenues: Real Estate,Fact000179,prior year 5%,15580000,14801000,
+0001140361-24-042226,cashflow,us-gaap_ProceedsFromSaleOfOtherInvestments,Proceeds from sale of investments,Fact_90ffc95eb3a74ee6b50cf3d1d409d5bb,0.5%,10564732,10511908,2
+0001140361-24-042226,cashflow,us-gaap_ProceedsFromSaleOfOtherInvestments,Proceeds from sale of investments,Fact_90ffc95eb3a74ee6b50cf3d1d409d5bb,1%,10564732,10459085,2
+0001140361-24-042226,cashflow,us-gaap_ProceedsFromSaleOfOtherInvestments,Proceeds from sale of investments,Fact_90ffc95eb3a74ee6b50cf3d1d409d5bb,5%,10564732,10036495,2
+0001140361-24-042226,cashflow,us-gaap_ProceedsFromSaleOfOtherInvestments,Proceeds from sale of investments,Fact_90ffc95eb3a74ee6b50cf3d1d409d5bb,20%,10564732,8451786,2
+0001140361-24-042226,cashflow,us-gaap_ProceedsFromSaleOfOtherInvestments,Proceeds from sale of investments,Fact_90ffc95eb3a74ee6b50cf3d1d409d5bb,swapped digits,10564732,10546732,2
+0001140361-24-042226,cashflow,us-gaap_ProceedsFromSaleOfOtherInvestments,Proceeds from sale of investments,Fact_90ffc95eb3a74ee6b50cf3d1d409d5bb,wrong sign,10564732,-10564732,2
+0001140361-24-042226,cashflow,us-gaap_ProceedsFromSaleOfOtherInvestments,Proceeds from sale of investments,Fact_90ffc95eb3a74ee6b50cf3d1d409d5bb,wrong year,10564732,15236124,2
+0001140361-24-042226,cashflow,mrc_IssuanceOperatingPartnershipPreferredUnitsThroughReinvestmentOfDividends,Issuance Operating Partnership Preferred Units through reinvestment of dividends: Series A Preferred Stock,Fact_7f25bc2cd71a405596324d35e6b6d83c,prior year 5%,0,,
+0000057515-24-000020,balance,us-gaap_InventoryNet,Total inventories,f-47,0.5%,173252000,172386000,2
+0000057515-24-000020,balance,us-gaap_InventoryNet,Total inventories,f-47,1%,173252000,171519000,2
+0000057515-24-000020,balance,us-gaap_InventoryNet,Total inventories,f-47,5%,173252000,164589000,2
+0000057515-24-000020,balance,us-gaap_InventoryNet,Total inventories,f-47,20%,173252000,207902000,2
+0000057515-24-000020,balance,us-gaap_InventoryNet,Total inventories,f-47,swapped digits,173252000,172352000,2
+0000057515-24-000020,balance,us-gaap_InventoryNet,Total inventories,f-47,wrong sign,173252000,-173252000,2
+0000057515-24-000020,balance,us-gaap_InventoryNet,Total inventories,f-47,wrong year,173252000,158265000,2
+0000057515-24-000020,cashflow,us-gaap_IncreaseDecreaseInAccountsPayableAndAccruedLiabilities,Accounts payable and accrued liabilities,f-217,prior year 5%,14606000,15336000,5
+0001672013-24-000008,cashflow,us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,"Effect of foreign exchange rate changes on cash, cash equivalents and restricted cash",f-316,0.5%,915000,910000,2
+0001672013-24-000008,cashflow,us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,"Effect of foreign exchange rate changes on cash, cash equivalents and restricted cash",f-316,1%,915000,906000,2
+0001672013-24-000008,cashflow,us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,"Effect of foreign exchange rate changes on cash, cash equivalents and restricted cash",f-316,5%,915000,869000,2
+0001672013-24-000008,cashflow,us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,"Effect of foreign exchange rate changes on cash, cash equivalents and restricted cash",f-316,20%,915000,732000,2
+0001672013-24-000008,cashflow,us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,"Effect of foreign exchange rate changes on cash, cash equivalents and restricted cash",f-316,swapped digits,915000,195000,2
+0001672013-24-000008,cashflow,us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,"Effect of foreign exchange rate changes on cash, cash equivalents and restricted cash",f-316,wrong sign,915000,-915000,2
+0001672013-24-000008,cashflow,us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,"Effect of foreign exchange rate changes on cash, cash equivalents and restricted cash",f-316,wrong year,915000,-6180000,2
+0001672013-24-000008,balance,us-gaap_EmployeeRelatedLiabilitiesCurrent,"Accrued compensation and benefits ($1,233 and $1,651 attributable to the VIE)",f-84,prior year 5%,98245000,93333000,5
+0001628280-24-017645,balance,us-gaap_PreferredStockValue,Preferred stock value: Series A Preferred Stock,f-107,0.5%,0,,2
+0001628280-24-017645,balance,us-gaap_PreferredStockValue,Preferred stock value: Series A Preferred Stock,f-107,1%,0,,2
+0001628280-24-017645,balance,us-gaap_PreferredStockValue,Preferred stock value: Series A Preferred Stock,f-107,5%,0,,2
+0001628280-24-017645,balance,us-gaap_PreferredStockValue,Preferred stock value: Series A Preferred Stock,f-107,20%,0,,2
+0001628280-24-017645,balance,us-gaap_PreferredStockValue,Preferred stock value: Series A Preferred Stock,f-107,swapped digits,0,,2
+0001628280-24-017645,balance,us-gaap_PreferredStockValue,Preferred stock value: Series A Preferred Stock,f-107,wrong sign,0,,2
+0001628280-24-017645,balance,us-gaap_PreferredStockValue,Preferred stock value: Series A Preferred Stock,f-107,wrong year,0,,2
+0001628280-24-017645,cashflow,us-gaap_InterestPaidNet,Interest,f-333,prior year 5%,634000,666000,5
+0000075288-24-000003,income,us-gaap_OperatingIncomeLoss,Operating income,Tc_AXHfU_oU00S5CFaObuu71w_9_3,0.5%,80982000,81387000,2
+0000075288-24-000003,income,us-gaap_OperatingIncomeLoss,Operating income,Tc_AXHfU_oU00S5CFaObuu71w_9_3,1%,80982000,81792000,2
+0000075288-24-000003,income,us-gaap_OperatingIncomeLoss,Operating income,Tc_AXHfU_oU00S5CFaObuu71w_9_3,5%,80982000,76933000,2
+0000075288-24-000003,income,us-gaap_OperatingIncomeLoss,Operating income,Tc_AXHfU_oU00S5CFaObuu71w_9_3,20%,80982000,97178000,2
+0000075288-24-000003,income,us-gaap_OperatingIncomeLoss,Operating income,Tc_AXHfU_oU00S5CFaObuu71w_9_3,swapped digits,80982000,89082000,2
+0000075288-24-000003,income,us-gaap_OperatingIncomeLoss,Operating income,Tc_AXHfU_oU00S5CFaObuu71w_9_3,wrong sign,80982000,-80982000,2
+0000075288-24-000003,income,us-gaap_OperatingIncomeLoss,Operating income,Tc_AXHfU_oU00S5CFaObuu71w_9_3,wrong year,80982000,218774000,2
+0000075288-24-000003,cashflow,us-gaap_NetCashProvidedByUsedInInvestingActivities,Cash used in investing activities,Tc_tegbkyKkgE6upLEaMHMpNg_32_6,prior year 5%,-151747000,-144160000,5
+0001437749-24-007658,balance,us-gaap_StockholdersEquity,Total stockholders’ equity,c108484127,0.5%,13412619,13345556,1 2
+0001437749-24-007658,balance,us-gaap_StockholdersEquity,Total stockholders’ equity,c108484127,1%,13412619,13546745,1 2
+0001437749-24-007658,balance,us-gaap_StockholdersEquity,Total stockholders’ equity,c108484127,5%,13412619,14083250,1 2
+0001437749-24-007658,balance,us-gaap_StockholdersEquity,Total stockholders’ equity,c108484127,20%,13412619,16095143,1 2
+0001437749-24-007658,balance,us-gaap_StockholdersEquity,Total stockholders’ equity,c108484127,swapped digits,13412619,13412169,1 2
+0001437749-24-007658,balance,us-gaap_StockholdersEquity,Total stockholders’ equity,c108484127,wrong sign,13412619,-13412619,1 2
+0001437749-24-007658,balance,us-gaap_StockholdersEquity,Total stockholders’ equity,c108484127,wrong year,13412619,22511012,1 2
+0001437749-24-007658,cashflow,us-gaap_NetIncomeLoss,Net loss,c108484296,prior year 5%,-40337318,-42354184,5
+0001079973-24-000548,cashflow,us-gaap_Depreciation,Depreciation,Fact000351,0.5%,127967,127327,2
+0001079973-24-000548,cashflow,us-gaap_Depreciation,Depreciation,Fact000351,1%,127967,129247,2
+0001079973-24-000548,cashflow,us-gaap_Depreciation,Depreciation,Fact000351,5%,127967,121569,2
+0001079973-24-000548,cashflow,us-gaap_Depreciation,Depreciation,Fact000351,20%,127967,102374,2
+0001079973-24-000548,cashflow,us-gaap_Depreciation,Depreciation,Fact000351,swapped digits,127967,127697,2
+0001079973-24-000548,cashflow,us-gaap_Depreciation,Depreciation,Fact000351,wrong sign,127967,-127967,2
+0001079973-24-000548,cashflow,us-gaap_Depreciation,Depreciation,Fact000351,wrong year,127967,100670,2
+0001079973-24-000548,balance,basa_NotesPayableRelatedPartyClassifiedCurrent,"Notes payable - convertible - related party, net",Fact000102,prior year 5%,2144357,2037139,
+0000868780-24-000011,balance,us-gaap_OtherAccruedLiabilitiesCurrent,Other accrued liabilities,f-120,0.5%,33636000,33468000,2
+0000868780-24-000011,balance,us-gaap_OtherAccruedLiabilitiesCurrent,Other accrued liabilities,f-120,1%,33636000,33300000,2
+0000868780-24-000011,balance,us-gaap_OtherAccruedLiabilitiesCurrent,Other accrued liabilities,f-120,5%,33636000,31954000,2
+0000868780-24-000011,balance,us-gaap_OtherAccruedLiabilitiesCurrent,Other accrued liabilities,f-120,20%,33636000,26909000,2
+0000868780-24-000011,balance,us-gaap_OtherAccruedLiabilitiesCurrent,Other accrued liabilities,f-120,swapped digits,33636000,33663000,2
+0000868780-24-000011,balance,us-gaap_OtherAccruedLiabilitiesCurrent,Other accrued liabilities,f-120,wrong sign,33636000,-33636000,2
+0000868780-24-000011,balance,us-gaap_OtherAccruedLiabilitiesCurrent,Other accrued liabilities,f-120,wrong year,33636000,35007000,2
+0000868780-24-000011,cashflow,us-gaap_ProceedsFromLinesOfCredit,Proceeds of revolving credit line,f-297,prior year 5%,10000000,9500000,5
+0000313616-24-000052,income,us-gaap_PreferredStockDividendsIncomeStatementImpact,Mandatory convertible preferred stock dividends,f-193,0.5%,21000000,,2
+0000313616-24-000052,income,us-gaap_PreferredStockDividendsIncomeStatementImpact,Mandatory convertible preferred stock dividends,f-193,1%,21000000,,2
+0000313616-24-000052,income,us-gaap_PreferredStockDividendsIncomeStatementImpact,Mandatory convertible preferred stock dividends,f-193,5%,21000000,22000000,2
+0000313616-24-000052,income,us-gaap_PreferredStockDividendsIncomeStatementImpact,Mandatory convertible preferred stock dividends,f-193,20%,21000000,25000000,2
+0000313616-24-000052,income,us-gaap_PreferredStockDividendsIncomeStatementImpact,Mandatory convertible preferred stock dividends,f-193,swapped digits,21000000,12000000,2
+0000313616-24-000052,income,us-gaap_PreferredStockDividendsIncomeStatementImpact,Mandatory convertible preferred stock dividends,f-193,wrong sign,21000000,-21000000,2
+0000313616-24-000052,income,us-gaap_PreferredStockDividendsIncomeStatementImpact,Mandatory convertible preferred stock dividends,f-193,wrong year,21000000,106000000,2
+0000313616-24-000052,cashflow,dhr_ProceedsFromDistributionFromDiscontinuedOperationsSeparation,Distribution from discontinued operations,f-425,prior year 5%,0,,
+0001481792-24-000007,income,us-gaap_DefinedBenefitPlanNetPeriodicBenefitCost,Net pension income,f-66,0.5%,-1700000,,2
+0001481792-24-000007,income,us-gaap_DefinedBenefitPlanNetPeriodicBenefitCost,Net pension income,f-66,1%,-1700000,,2
+0001481792-24-000007,income,us-gaap_DefinedBenefitPlanNetPeriodicBenefitCost,Net pension income,f-66,5%,-1700000,-1800000,2
+0001481792-24-000007,income,us-gaap_DefinedBenefitPlanNetPeriodicBenefitCost,Net pension income,f-66,20%,-1700000,-1400000,2
+0001481792-24-000007,income,us-gaap_DefinedBenefitPlanNetPeriodicBenefitCost,Net pension income,f-66,swapped digits,-1700000,-7100000,2
+0001481792-24-000007,income,us-gaap_DefinedBenefitPlanNetPeriodicBenefitCost,Net pension income,f-66,wrong sign,-1700000,1700000,2
+0001481792-24-000007,income,us-gaap_DefinedBenefitPlanNetPeriodicBenefitCost,Net pension income,f-66,wrong year,-1700000,-12600000,2
+0001481792-24-000007,income,us-gaap_RevenueFromContractWithCustomerExcludingAssessedTax,Net sales: Product,f-43,prior year 5%,2528300000,2654700000,5
+0001558370-24-002625,balance,us-gaap_AccountsNotesAndLoansReceivableNetCurrent,"Accounts receivable, net of allowance for credit losses of $1,527 and $1,319 at December 31, 2023 and December 31, 2022, respectively",Tc_ljHzd0OXiUCIExZDgJLSZA_5_2,0.5%,286138000,287569000,2
+0001558370-24-002625,balance,us-gaap_AccountsNotesAndLoansReceivableNetCurrent,"Accounts receivable, net of allowance for credit losses of $1,527 and $1,319 at December 31, 2023 and December 31, 2022, respectively",Tc_ljHzd0OXiUCIExZDgJLSZA_5_2,1%,286138000,288999000,2
+0001558370-24-002625,balance,us-gaap_AccountsNotesAndLoansReceivableNetCurrent,"Accounts receivable, net of allowance for credit losses of $1,527 and $1,319 at December 31, 2023 and December 31, 2022, respectively",Tc_ljHzd0OXiUCIExZDgJLSZA_5_2,5%,286138000,300445000,2
+0001558370-24-002625,balance,us-gaap_AccountsNotesAndLoansReceivableNetCurrent,"Accounts receivable, net of allowance for credit losses of $1,527 and $1,319 at December 31, 2023 and December 31, 2022, respectively",Tc_ljHzd0OXiUCIExZDgJLSZA_5_2,20%,286138000,343366000,2
+0001558370-24-002625,balance,us-gaap_AccountsNotesAndLoansReceivableNetCurrent,"Accounts receivable, net of allowance for credit losses of $1,527 and $1,319 at December 31, 2023 and December 31, 2022, respectively",Tc_ljHzd0OXiUCIExZDgJLSZA_5_2,swapped digits,286138000,286318000,2
+0001558370-24-002625,balance,us-gaap_AccountsNotesAndLoansReceivableNetCurrent,"Accounts receivable, net of allowance for credit losses of $1,527 and $1,319 at December 31, 2023 and December 31, 2022, respectively",Tc_ljHzd0OXiUCIExZDgJLSZA_5_2,wrong sign,286138000,-286138000,2
+0001558370-24-002625,balance,us-gaap_AccountsNotesAndLoansReceivableNetCurrent,"Accounts receivable, net of allowance for credit losses of $1,527 and $1,319 at December 31, 2023 and December 31, 2022, respectively",Tc_ljHzd0OXiUCIExZDgJLSZA_5_2,wrong year,286138000,177663000,2
+0001558370-24-002625,cashflow,us-gaap_IncreaseDecreaseInPrepaidExpense,Prepaid expenses,Tc_Lp9uLUyOyU2pJwu9yYH22A_15_5,prior year 5%,-1130000,-1187000,5
+0001193125-24-097784,balance,aeae_DeferredUnderwritingCommission,Deferred underwriting commission,ixv-9696,0.5%,8050000,8009750,2
+0001193125-24-097784,balance,aeae_DeferredUnderwritingCommission,Deferred underwriting commission,ixv-9696,1%,8050000,8130500,2
+0001193125-24-097784,balance,aeae_DeferredUnderwritingCommission,Deferred underwriting commission,ixv-9696,5%,8050000,8452500,2
+0001193125-24-097784,balance,aeae_DeferredUnderwritingCommission,Deferred underwriting commission,ixv-9696,20%,8050000,6440000,2
+0001193125-24-097784,balance,aeae_DeferredUnderwritingCommission,Deferred underwriting commission,ixv-9696,swapped digits,8050000,8500000,2
+0001193125-24-097784,balance,aeae_DeferredUnderwritingCommission,Deferred underwriting commission,ixv-9696,wrong sign,8050000,-8050000,2
+0001193125-24-097784,balance,aeae_DeferredUnderwritingCommission,Deferred underwriting commission,ixv-9696,wrong year,8050000,,2
+0001193125-24-097784,income,us-gaap_NonoperatingIncomeExpense,"TOTAL OTHER INCOME, NET",ixv-9767,prior year 5%,15016684,14265850,5
+0001493152-24-042939,income,us-gaap_ImpairmentOfLongLivedAssetsToBeDisposedOf,Impairment of fixed assets,Fact000191,0.5%,60000,59700,2
+0001493152-24-042939,income,us-gaap_ImpairmentOfLongLivedAssetsToBeDisposedOf,Impairment of fixed assets,Fact000191,1%,60000,59400,2
+0001493152-24-042939,income,us-gaap_ImpairmentOfLongLivedAssetsToBeDisposedOf,Impairment of fixed assets,Fact000191,5%,60000,57000,2
+0001493152-24-042939,income,us-gaap_ImpairmentOfLongLivedAssetsToBeDisposedOf,Impairment of fixed assets,Fact000191,20%,60000,48000,2
+0001493152-24-042939,income,us-gaap_ImpairmentOfLongLivedAssetsToBeDisposedOf,Impairment of fixed assets,Fact000191,swapped digits,60000,,2
+0001493152-24-042939,income,us-gaap_ImpairmentOfLongLivedAssetsToBeDisposedOf,Impairment of fixed assets,Fact000191,wrong sign,60000,-60000,2
+0001493152-24-042939,income,us-gaap_ImpairmentOfLongLivedAssetsToBeDisposedOf,Impairment of fixed assets,Fact000191,wrong year,60000,315000,2
+0001493152-24-042939,cashflow,us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,"Total cash, cash equivalents and restricted cash",Fact000377,prior year 5%,1170000,1228500,5
+0000950170-24-023271,balance,us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax,Accumulated other comprehensive loss,F_7b2b6967-50d3-4038-bfc5-c08430bf9e94,0.5%,-10176000,-10227000,2
+0000950170-24-023271,balance,us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax,Accumulated other comprehensive loss,F_7b2b6967-50d3-4038-bfc5-c08430bf9e94,1%,-10176000,-10074000,2
+0000950170-24-023271,balance,us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax,Accumulated other comprehensive loss,F_7b2b6967-50d3-4038-bfc5-c08430bf9e94,5%,-10176000,-9667000,2
+0000950170-24-023271,balance,us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax,Accumulated other comprehensive loss,F_7b2b6967-50d3-4038-bfc5-c08430bf9e94,20%,-10176000,-8141000,2
+0000950170-24-023271,balance,us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax,Accumulated other comprehensive loss,F_7b2b6967-50d3-4038-bfc5-c08430bf9e94,swapped digits,-10176000,-10167000,2
+0000950170-24-023271,balance,us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax,Accumulated other comprehensive loss,F_7b2b6967-50d3-4038-bfc5-c08430bf9e94,wrong sign,-10176000,10176000,2
+0000950170-24-023271,balance,us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax,Accumulated other comprehensive loss,F_7b2b6967-50d3-4038-bfc5-c08430bf9e94,wrong year,-10176000,-12865000,2
+0000950170-24-023271,income,us-gaap_InterestExpense,"Interest expense, net",F_01b208c9-6da5-4752-b627-493d85e850d1,prior year 5%,69372000,72841000,5
+0001628280-24-036123,balance,us-gaap_CommonStockValueOutstanding,Common stock: Common Class A,f-146,0.5%,2000000,,2
+0001628280-24-036123,balance,us-gaap_CommonStockValueOutstanding,Common stock: Common Class A,f-146,1%,2000000,,2
+0001628280-24-036123,balance,us-gaap_CommonStockValueOutstanding,Common stock: Common Class A,f-146,5%,2000000,,2
+0001628280-24-036123,balance,us-gaap_CommonStockValueOutstanding,Common stock: Common Class A,f-146,20%,2000000,,2
+0001628280-24-036123,balance,us-gaap_CommonStockValueOutstanding,Common stock: Common Class A,f-146,swapped digits,2000000,,2
+0001628280-24-036123,balance,us-gaap_CommonStockValueOutstanding,Common stock: Common Class A,f-146,wrong sign,2000000,-2000000,2
+0001628280-24-036123,balance,us-gaap_CommonStockValueOutstanding,Common stock: Common Class A,f-146,wrong year,2000000,3000000,2
+0001628280-24-036123,balance,us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents,Cash and cash equivalents,f-111,prior year 5%,4272000000,4486000000,5
+0001437749-24-007638,income,us-gaap_DeferredIncomeTaxExpenseBenefit,Deferred,c108493563,0.5%,2886000,2900000,2
+0001437749-24-007638,income,us-gaap_DeferredIncomeTaxExpenseBenefit,Deferred,c108493563,1%,2886000,2857000,2
+0001437749-24-007638,income,us-gaap_DeferredIncomeTaxExpenseBenefit,Deferred,c108493563,5%,2886000,3030000,2
+0001437749-24-007638,income,us-gaap_DeferredIncomeTaxExpenseBenefit,Deferred,c108493563,20%,2886000,3463000,2
+0001437749-24-007638,income,us-gaap_DeferredIncomeTaxExpenseBenefit,Deferred,c108493563,swapped digits,2886000,2868000,2
+0001437749-24-007638,income,us-gaap_DeferredIncomeTaxExpenseBenefit,Deferred,c108493563,wrong sign,2886000,-2886000,2
+0001437749-24-007638,income,us-gaap_DeferredIncomeTaxExpenseBenefit,Deferred,c108493563,wrong year,2886000,14541000,2
+0001437749-24-007638,cashflow,us-gaap_NetCashProvidedByUsedInInvestingActivities,Net cash (used in) provided by investing activities,c108493774,prior year 5%,-113527000,-119203000,5
+0001558370-24-001857,income,us-gaap_OperatingIncomeLoss,Operating (loss) income,Tc_XRDHViruSEWwvdwE3eTAAQ_21_3,0.5%,-5847000,-5876000,2
+0001558370-24-001857,income,us-gaap_OperatingIncomeLoss,Operating (loss) income,Tc_XRDHViruSEWwvdwE3eTAAQ_21_3,1%,-5847000,-5789000,2
+0001558370-24-001857,income,us-gaap_OperatingIncomeLoss,Operating (loss) income,Tc_XRDHViruSEWwvdwE3eTAAQ_21_3,5%,-5847000,-5555000,2
+0001558370-24-001857,income,us-gaap_OperatingIncomeLoss,Operating (loss) income,Tc_XRDHViruSEWwvdwE3eTAAQ_21_3,20%,-5847000,-7016000,2
+0001558370-24-001857,income,us-gaap_OperatingIncomeLoss,Operating (loss) income,Tc_XRDHViruSEWwvdwE3eTAAQ_21_3,swapped digits,-5847000,-8547000,2
+0001558370-24-001857,income,us-gaap_OperatingIncomeLoss,Operating (loss) income,Tc_XRDHViruSEWwvdwE3eTAAQ_21_3,wrong sign,-5847000,5847000,2
+0001558370-24-001857,income,us-gaap_OperatingIncomeLoss,Operating (loss) income,Tc_XRDHViruSEWwvdwE3eTAAQ_21_3,wrong year,-5847000,167238000,2
+0001558370-24-001857,income,us-gaap_NetIncomeLoss,Net (loss) income attributable to Genco Shipping & Trading Limited,Tc_TFA5BXf-eE6B369uc2zWew_33_6,prior year 5%,158576000,150647000,5
+0001193125-24-141624,income,us-gaap_IncomeTaxExpenseBenefit,Income tax benefit,ixv-55278,0.5%,0,,2
+0001193125-24-141624,income,us-gaap_IncomeTaxExpenseBenefit,Income tax benefit,ixv-55278,1%,0,,2
+0001193125-24-141624,income,us-gaap_IncomeTaxExpenseBenefit,Income tax benefit,ixv-55278,5%,0,,2
+0001193125-24-141624,income,us-gaap_IncomeTaxExpenseBenefit,Income tax benefit,ixv-55278,20%,0,,2
+0001193125-24-141624,income,us-gaap_IncomeTaxExpenseBenefit,Income tax benefit,ixv-55278,swapped digits,0,,2
+0001193125-24-141624,income,us-gaap_IncomeTaxExpenseBenefit,Income tax benefit,ixv-55278,wrong sign,0,,2
+0001193125-24-141624,income,us-gaap_IncomeTaxExpenseBenefit,Income tax benefit,ixv-55278,wrong year,0,,2
+0001193125-24-141624,cashflow,us-gaap_ProceedsFromSaleOfPropertyPlantAndEquipment,Proceeds from sale of equipment,ixv-55420,prior year 5%,0,,5
+0001515971-24-000035,income,us-gaap_InterestExpense,Interest Expense,ixv-9966,0.5%,820254,816153,2
+0001515971-24-000035,income,us-gaap_InterestExpense,Interest Expense,ixv-9966,1%,820254,828457,2
+0001515971-24-000035,income,us-gaap_InterestExpense,Interest Expense,ixv-9966,5%,820254,779241,2
+0001515971-24-000035,income,us-gaap_InterestExpense,Interest Expense,ixv-9966,20%,820254,984305,2
+0001515971-24-000035,income,us-gaap_InterestExpense,Interest Expense,ixv-9966,swapped digits,820254,820245,2
+0001515971-24-000035,income,us-gaap_InterestExpense,Interest Expense,ixv-9966,wrong sign,820254,-820254,2
+0001515971-24-000035,income,us-gaap_InterestExpense,Interest Expense,ixv-9966,wrong year,820254,399031,2
+0001515971-24-000035,cashflow,ktel_ChangeInRightOfUseAsset,Change in Right of Use Asset,ixv-10033,prior year 5%,83612,87793,5
+0001692787-24-000011,income,apa_AdValoremTaxes,Ad valorem taxes,f-62,0.5%,21622000,21730000,2
+0001692787-24-000011,income,apa_AdValoremTaxes,Ad valorem taxes,f-62,1%,21622000,21406000,2
+0001692787-24-000011,income,apa_AdValoremTaxes,Ad valorem taxes,f-62,5%,21622000,22703000,2
+0001692787-24-000011,income,apa_AdValoremTaxes,Ad valorem taxes,f-62,20%,21622000,25946000,2
+0001692787-24-000011,income,apa_AdValoremTaxes,Ad valorem taxes,f-62,swapped digits,21622000,26122000,2
+0001692787-24-000011,income,apa_AdValoremTaxes,Ad valorem taxes,f-62,wrong sign,21622000,-21622000,2
+0001692787-24-000011,income,apa_AdValoremTaxes,Ad valorem taxes,f-62,wrong year,21622000,16970000,2
+0001692787-24-000011,income,us-gaap_DepreciationDepletionAndAmortization,Depreciation and amortization expenses,f-69,prior year 5%,260345000,247328000,5
+0000092122-24-000009,balance,us-gaap_LongTermDebtAndCapitalLeaseObligations,Long-Term Debt,f-577,0.5%,57210000000,57496000000,2
+0000092122-24-000009,balance,us-gaap_LongTermDebtAndCapitalLeaseObligations,Long-Term Debt,f-577,1%,57210000000,57782000000,2
+0000092122-24-000009,balance,us-gaap_LongTermDebtAndCapitalLeaseObligations,Long-Term Debt,f-577,5%,57210000000,54350000000,2
+0000092122-24-000009,balance,us-gaap_LongTermDebtAndCapitalLeaseObligations,Long-Term Debt,f-577,20%,57210000000,68652000000,2
+0000092122-24-000009,balance,us-gaap_LongTermDebtAndCapitalLeaseObligations,Long-Term Debt,f-577,swapped digits,57210000000,57201000000,2
+0000092122-24-000009,balance,us-gaap_LongTermDebtAndCapitalLeaseObligations,Long-Term Debt,f-577,wrong sign,57210000000,-57210000000,2
+0000092122-24-000009,balance,us-gaap_LongTermDebtAndCapitalLeaseObligations,Long-Term Debt,f-577,wrong year,57210000000,50656000000,2
+0000092122-24-000009,cashflow,us-gaap_NetCashProvidedByUsedInFinancingActivities,Net cash provided from financing activities,f-435,prior year 5%,2336000000,2453000000,5
+0001558370-24-004095,income,cwco_ProfitLossFromSubsidiaries,Profit-sharing income from OC-BVI,Tc_rqZ6mtX1l0K-joWLGImD2w_13_3,0.5%,46575,46342,2
+0001558370-24-004095,income,cwco_ProfitLossFromSubsidiaries,Profit-sharing income from OC-BVI,Tc_rqZ6mtX1l0K-joWLGImD2w_13_3,1%,46575,46109,2
+0001558370-24-004095,income,cwco_ProfitLossFromSubsidiaries,Profit-sharing income from OC-BVI,Tc_rqZ6mtX1l0K-joWLGImD2w_13_3,5%,46575,44246,2
+0001558370-24-004095,income,cwco_ProfitLossFromSubsidiaries,Profit-sharing income from OC-BVI,Tc_rqZ6mtX1l0K-joWLGImD2w_13_3,20%,46575,37260,2
+0001558370-24-004095,income,cwco_ProfitLossFromSubsidiaries,Profit-sharing income from OC-BVI,Tc_rqZ6mtX1l0K-joWLGImD2w_13_3,swapped digits,46575,64575,2
+0001558370-24-004095,income,cwco_ProfitLossFromSubsidiaries,Profit-sharing income from OC-BVI,Tc_rqZ6mtX1l0K-joWLGImD2w_13_3,wrong sign,46575,-46575,2
+0001558370-24-004095,income,cwco_ProfitLossFromSubsidiaries,Profit-sharing income from OC-BVI,Tc_rqZ6mtX1l0K-joWLGImD2w_13_3,wrong year,46575,26325,2
+0001558370-24-004095,cashflow,us-gaap_ShareBasedCompensation,Compensation expense relating to stock and stock option grants,Tc_DkveOrYdXEu-76oFO5n3Kg_15_6,prior year 5%,1417172,1488031,5
+0001558370-24-002174,balance,us-gaap_OperatingLeaseLiabilityCurrent,Current portion of operating lease obligations,Tc__VhnZp_-LEKALW7eHN65GQ_23_6,0.5%,6687000,6654000,2
+0001558370-24-002174,balance,us-gaap_OperatingLeaseLiabilityCurrent,Current portion of operating lease obligations,Tc__VhnZp_-LEKALW7eHN65GQ_23_6,1%,6687000,6620000,2
+0001558370-24-002174,balance,us-gaap_OperatingLeaseLiabilityCurrent,Current portion of operating lease obligations,Tc__VhnZp_-LEKALW7eHN65GQ_23_6,5%,6687000,6353000,2
+0001558370-24-002174,balance,us-gaap_OperatingLeaseLiabilityCurrent,Current portion of operating lease obligations,Tc__VhnZp_-LEKALW7eHN65GQ_23_6,20%,6687000,8024000,2
+0001558370-24-002174,balance,us-gaap_OperatingLeaseLiabilityCurrent,Current portion of operating lease obligations,Tc__VhnZp_-LEKALW7eHN65GQ_23_6,swapped digits,6687000,6678000,2
+0001558370-24-002174,balance,us-gaap_OperatingLeaseLiabilityCurrent,Current portion of operating lease obligations,Tc__VhnZp_-LEKALW7eHN65GQ_23_6,wrong sign,6687000,-6687000,2
+0001558370-24-002174,balance,us-gaap_OperatingLeaseLiabilityCurrent,Current portion of operating lease obligations,Tc__VhnZp_-LEKALW7eHN65GQ_23_6,wrong year,6687000,4206000,2
+0001558370-24-002174,balance,us-gaap_LongTermDebtCurrent,Current portion of debt,Tc_SIy2NruSekGNLsyQqWSTAw_21_3,prior year 5%,93000,88000,5
+0001434728-24-000087,balance,us-gaap_OtherAssetsNoncurrent,Total other assets,f-75,0.5%,26050000,25920000,2
+0001434728-24-000087,balance,us-gaap_OtherAssetsNoncurrent,Total other assets,f-75,1%,26050000,26311000,2
+0001434728-24-000087,balance,us-gaap_OtherAssetsNoncurrent,Total other assets,f-75,5%,26050000,27353000,2
+0001434728-24-000087,balance,us-gaap_OtherAssetsNoncurrent,Total other assets,f-75,20%,26050000,31260000,2
+0001434728-24-000087,balance,us-gaap_OtherAssetsNoncurrent,Total other assets,f-75,swapped digits,26050000,26005000,2
+0001434728-24-000087,balance,us-gaap_OtherAssetsNoncurrent,Total other assets,f-75,wrong sign,26050000,-26050000,2
+0001434728-24-000087,balance,us-gaap_OtherAssetsNoncurrent,Total other assets,f-75,wrong year,26050000,21191000,2
+0001434728-24-000087,balance,us-gaap_PublicUtilitiesPropertyPlantAndEquipmentCommon,"Depreciable property, plant and equipment",f-42,prior year 5%,344043000,326841000,5
+0001062993-24-010319,income,us-gaap_ComprehensiveIncomeNetOfTax,Comprehensive loss,Fxbrl_20220331163855586_xbrl_20220331163318059_xbrl_20220331163039997,0.5%,-8652853,-8696117,2
+0001062993-24-010319,income,us-gaap_ComprehensiveIncomeNetOfTax,Comprehensive loss,Fxbrl_20220331163855586_xbrl_20220331163318059_xbrl_20220331163039997,1%,-8652853,-8739382,2
+0001062993-24-010319,income,us-gaap_ComprehensiveIncomeNetOfTax,Comprehensive loss,Fxbrl_20220331163855586_xbrl_20220331163318059_xbrl_20220331163039997,5%,-8652853,-8220210,2
+0001062993-24-010319,income,us-gaap_ComprehensiveIncomeNetOfTax,Comprehensive loss,Fxbrl_20220331163855586_xbrl_20220331163318059_xbrl_20220331163039997,20%,-8652853,-6922282,2
+0001062993-24-010319,income,us-gaap_ComprehensiveIncomeNetOfTax,Comprehensive loss,Fxbrl_20220331163855586_xbrl_20220331163318059_xbrl_20220331163039997,swapped digits,-8652853,-8562853,2
+0001062993-24-010319,income,us-gaap_ComprehensiveIncomeNetOfTax,Comprehensive loss,Fxbrl_20220331163855586_xbrl_20220331163318059_xbrl_20220331163039997,wrong sign,-8652853,8652853,2
+0001062993-24-010319,income,us-gaap_ComprehensiveIncomeNetOfTax,Comprehensive loss,Fxbrl_20220331163855586_xbrl_20220331163318059_xbrl_20220331163039997,wrong year,-8652853,-11296735,2
+0001062993-24-010319,cashflow,us-gaap_IncreaseDecreaseInPrepaidExpense,Prepaid expenses and deposits,Fxbrl_20210330105906077_235,prior year 5%,186876,196220,5
+0000916365-24-000046,income,us-gaap_Revenues,Net Sales,f-41,0.5%,14555741000,14628520000,2
+0000916365-24-000046,income,us-gaap_Revenues,Net Sales,f-41,1%,14555741000,14701298000,2
+0000916365-24-000046,income,us-gaap_Revenues,Net Sales,f-41,5%,14555741000,15283528000,2
+0000916365-24-000046,income,us-gaap_Revenues,Net Sales,f-41,20%,14555741000,11644593000,2
+0000916365-24-000046,income,us-gaap_Revenues,Net Sales,f-41,swapped digits,14555741000,14557541000,2
+0000916365-24-000046,income,us-gaap_Revenues,Net Sales,f-41,wrong sign,14555741000,-14555741000,2
+0000916365-24-000046,income,us-gaap_Revenues,Net Sales,f-41,wrong year,14555741000,14204717000,2
+0000916365-24-000046,balance,us-gaap_RetainedEarningsAccumulatedDeficit,Retained earnings,f-155,prior year 5%,5624352000,5343134000,5
+0001031203-24-000013,income,us-gaap_CostOfGoodsAndServicesSold,COST OF SALES: New Vehicles - Retail,f-152,0.5%,8007600000,7967600000,2
+0001031203-24-000013,income,us-gaap_CostOfGoodsAndServicesSold,COST OF SALES: New Vehicles - Retail,f-152,1%,8007600000,8087700000,2
+0001031203-24-000013,income,us-gaap_CostOfGoodsAndServicesSold,COST OF SALES: New Vehicles - Retail,f-152,5%,8007600000,7607200000,2
+0001031203-24-000013,income,us-gaap_CostOfGoodsAndServicesSold,COST OF SALES: New Vehicles - Retail,f-152,20%,8007600000,6406100000,2
+0001031203-24-000013,income,us-gaap_CostOfGoodsAndServicesSold,COST OF SALES: New Vehicles - Retail,f-152,swapped digits,8007600000,8006700000,2
+0001031203-24-000013,income,us-gaap_CostOfGoodsAndServicesSold,COST OF SALES: New Vehicles - Retail,f-152,wrong sign,8007600000,-8007600000,2
+0001031203-24-000013,income,us-gaap_CostOfGoodsAndServicesSold,COST OF SALES: New Vehicles - Retail,f-152,wrong year,8007600000,6627000000,2
+0001031203-24-000013,balance,us-gaap_Assets,TOTAL ASSETS,f-71,prior year 5%,6717500000,6381600000,5
+0001437749-24-012440,cashflow,us-gaap_CashEquivalentsAtCarryingValue,Cash and cash equivalents,c110315906,0.5%,43934000,43714000,
+0001437749-24-012440,cashflow,us-gaap_CashEquivalentsAtCarryingValue,Cash and cash equivalents,c110315906,1%,43934000,44373000,
+0001437749-24-012440,cashflow,us-gaap_CashEquivalentsAtCarryingValue,Cash and cash equivalents,c110315906,5%,43934000,41737000,
+0001437749-24-012440,cashflow,us-gaap_CashEquivalentsAtCarryingValue,Cash and cash equivalents,c110315906,20%,43934000,35147000,
+0001437749-24-012440,cashflow,us-gaap_CashEquivalentsAtCarryingValue,Cash and cash equivalents,c110315906,swapped digits,43934000,49334000,
+0001437749-24-012440,cashflow,us-gaap_CashEquivalentsAtCarryingValue,Cash and cash equivalents,c110315906,wrong sign,43934000,-43934000,
+0001437749-24-012440,cashflow,us-gaap_CashEquivalentsAtCarryingValue,Cash and cash equivalents,c110315906,wrong year,43934000,41748000,
+0001437749-24-012440,cashflow,bbw_IncreaseDecreaseInLeaseRelatedLiabilities,Operating leases,c110315879,prior year 5%,-5899000,-5604000,5
+0001803914-24-000022,cashflow,us-gaap_ShareBasedCompensation,Stock-based compensation,f-277,0.5%,9597000,9549000,2
+0001803914-24-000022,cashflow,us-gaap_ShareBasedCompensation,Stock-based compensation,f-277,1%,9597000,9693000,2
+0001803914-24-000022,cashflow,us-gaap_ShareBasedCompensation,Stock-based compensation,f-277,5%,9597000,9117000,2
+0001803914-24-000022,cashflow,us-gaap_ShareBasedCompensation,Stock-based compensation,f-277,20%,9597000,7678000,2
+0001803914-24-000022,cashflow,us-gaap_ShareBasedCompensation,Stock-based compensation,f-277,swapped digits,9597000,9957000,2
+0001803914-24-000022,cashflow,us-gaap_ShareBasedCompensation,Stock-based compensation,f-277,wrong sign,9597000,-9597000,2
+0001803914-24-000022,cashflow,us-gaap_ShareBasedCompensation,Stock-based compensation,f-277,wrong year,9597000,20540000,2
+0001803914-24-000022,income,us-gaap_AssetImpairmentCharges,Impairments,f-47,prior year 5%,283500000,297675000,5
+0001437749-24-005850,income,us-gaap_OperatingIncomeLoss,Loss from operations,c107470685,0.5%,-1671000,-1663000,2
+0001437749-24-005850,income,us-gaap_OperatingIncomeLoss,Loss from operations,c107470685,1%,-1671000,-1654000,2
+0001437749-24-005850,income,us-gaap_OperatingIncomeLoss,Loss from operations,c107470685,5%,-1671000,-1755000,2
+0001437749-24-005850,income,us-gaap_OperatingIncomeLoss,Loss from operations,c107470685,20%,-1671000,-1337000,2
+0001437749-24-005850,income,us-gaap_OperatingIncomeLoss,Loss from operations,c107470685,swapped digits,-1671000,-6171000,2
+0001437749-24-005850,income,us-gaap_OperatingIncomeLoss,Loss from operations,c107470685,wrong sign,-1671000,1671000,2
+0001437749-24-005850,income,us-gaap_OperatingIncomeLoss,Loss from operations,c107470685,wrong year,-1671000,-270000,2
+0001437749-24-005850,balance,us-gaap_AssetsCurrent,Total current assets,c107470591,prior year 5%,77551000,81429000,5
+0001683168-24-005110,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Income (loss) before income tax,Fact000184,0.5%,205734,204705,2
+0001683168-24-005110,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Income (loss) before income tax,Fact000184,1%,205734,207791,2
+0001683168-24-005110,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Income (loss) before income tax,Fact000184,5%,205734,195447,2
+0001683168-24-005110,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Income (loss) before income tax,Fact000184,20%,205734,246881,2
+0001683168-24-005110,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Income (loss) before income tax,Fact000184,swapped digits,205734,207534,2
+0001683168-24-005110,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Income (loss) before income tax,Fact000184,wrong sign,205734,-205734,2
+0001683168-24-005110,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Income (loss) before income tax,Fact000184,wrong year,205734,-24227,2
+0001683168-24-005110,cashflow,us-gaap_NetCashProvidedByUsedInOperatingActivities,Net cash used in operating activities,Fact000299,prior year 5%,-18375,-17456,5
+0001784535-24-000019,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total liabilities and stockholders’ equity (deficit),f-113,0.5%,899393000,903890000,1 2
+0001784535-24-000019,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total liabilities and stockholders’ equity (deficit),f-113,1%,899393000,908387000,1 2
+0001784535-24-000019,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total liabilities and stockholders’ equity (deficit),f-113,5%,899393000,854423000,1 2
+0001784535-24-000019,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total liabilities and stockholders’ equity (deficit),f-113,20%,899393000,1079272000,1 2
+0001784535-24-000019,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total liabilities and stockholders’ equity (deficit),f-113,swapped digits,899393000,989393000,1 2
+0001784535-24-000019,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total liabilities and stockholders’ equity (deficit),f-113,wrong sign,899393000,-899393000,1 2
+0001784535-24-000019,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total liabilities and stockholders’ equity (deficit),f-113,wrong year,899393000,1049057000,1 2
+0001784535-24-000019,cashflow,prch_ProceedsFromAdvanceFunding,Proceeds from advance funding,f-378,prior year 5%,18643000,19575000,
+0000950170-24-021657,cashflow,us-gaap_AdjustmentForAmortization,Amortization,F_7f62d5f9-828c-43b0-bf39-e53c0bdf2805,0.5%,106799000,106265000,2
+0000950170-24-021657,cashflow,us-gaap_AdjustmentForAmortization,Amortization,F_7f62d5f9-828c-43b0-bf39-e53c0bdf2805,1%,106799000,105731000,2
+0000950170-24-021657,cashflow,us-gaap_AdjustmentForAmortization,Amortization,F_7f62d5f9-828c-43b0-bf39-e53c0bdf2805,5%,106799000,112139000,2
+0000950170-24-021657,cashflow,us-gaap_AdjustmentForAmortization,Amortization,F_7f62d5f9-828c-43b0-bf39-e53c0bdf2805,20%,106799000,128159000,2
+0000950170-24-021657,cashflow,us-gaap_AdjustmentForAmortization,Amortization,F_7f62d5f9-828c-43b0-bf39-e53c0bdf2805,swapped digits,106799000,160799000,2
+0000950170-24-021657,cashflow,us-gaap_AdjustmentForAmortization,Amortization,F_7f62d5f9-828c-43b0-bf39-e53c0bdf2805,wrong sign,106799000,-106799000,2
+0000950170-24-021657,cashflow,us-gaap_AdjustmentForAmortization,Amortization,F_7f62d5f9-828c-43b0-bf39-e53c0bdf2805,wrong year,106799000,103601000,2
+0000950170-24-021657,cashflow,ryan_AmortizationOfInterestRateCapPremium,Amortization of interest rate cap premium,F_5dce36aa-d73e-45ed-a837-06430b3ba730,prior year 5%,4636000,4868000,5
+0000950170-24-031980,income,us-gaap_IncurredClaimsPropertyCasualtyAndLiability,Net losses and loss adjustment expenses,F_1b69e63f-30ab-4efc-832b-3bca2a6128a5,0.5%,289153000,287707000,2
+0000950170-24-031980,income,us-gaap_IncurredClaimsPropertyCasualtyAndLiability,Net losses and loss adjustment expenses,F_1b69e63f-30ab-4efc-832b-3bca2a6128a5,1%,289153000,286261000,2
+0000950170-24-031980,income,us-gaap_IncurredClaimsPropertyCasualtyAndLiability,Net losses and loss adjustment expenses,F_1b69e63f-30ab-4efc-832b-3bca2a6128a5,5%,289153000,274695000,2
+0000950170-24-031980,income,us-gaap_IncurredClaimsPropertyCasualtyAndLiability,Net losses and loss adjustment expenses,F_1b69e63f-30ab-4efc-832b-3bca2a6128a5,20%,289153000,346984000,2
+0000950170-24-031980,income,us-gaap_IncurredClaimsPropertyCasualtyAndLiability,Net losses and loss adjustment expenses,F_1b69e63f-30ab-4efc-832b-3bca2a6128a5,swapped digits,289153000,281953000,2
+0000950170-24-031980,income,us-gaap_IncurredClaimsPropertyCasualtyAndLiability,Net losses and loss adjustment expenses,F_1b69e63f-30ab-4efc-832b-3bca2a6128a5,wrong sign,289153000,-289153000,2
+0000950170-24-031980,income,us-gaap_IncurredClaimsPropertyCasualtyAndLiability,Net losses and loss adjustment expenses,F_1b69e63f-30ab-4efc-832b-3bca2a6128a5,wrong year,289153000,359228000,2
+0000950170-24-031980,cashflow,us-gaap_IncreaseDecreaseInPropertyAndCasualtyInsuranceLiabilities,Unpaid losses and loss adjustment expenses,F_03e1fcd7-3234-4776-a5fd-e007e19d0590,prior year 5%,72500000,68875000,5
+0001437749-24-006644,income,kfs_GainLossOnChangeInFairValueOfLimitedLiabilityInvestmentsAtFairValue,"Gain (loss) on change in fair value of limited liability investments, at fair value",c107913064,0.5%,78000,,2
+0001437749-24-006644,income,kfs_GainLossOnChangeInFairValueOfLimitedLiabilityInvestmentsAtFairValue,"Gain (loss) on change in fair value of limited liability investments, at fair value",c107913064,1%,78000,79000,2
+0001437749-24-006644,income,kfs_GainLossOnChangeInFairValueOfLimitedLiabilityInvestmentsAtFairValue,"Gain (loss) on change in fair value of limited liability investments, at fair value",c107913064,5%,78000,74000,2
+0001437749-24-006644,income,kfs_GainLossOnChangeInFairValueOfLimitedLiabilityInvestmentsAtFairValue,"Gain (loss) on change in fair value of limited liability investments, at fair value",c107913064,20%,78000,62000,2
+0001437749-24-006644,income,kfs_GainLossOnChangeInFairValueOfLimitedLiabilityInvestmentsAtFairValue,"Gain (loss) on change in fair value of limited liability investments, at fair value",c107913064,swapped digits,78000,87000,2
+0001437749-24-006644,income,kfs_GainLossOnChangeInFairValueOfLimitedLiabilityInvestmentsAtFairValue,"Gain (loss) on change in fair value of limited liability investments, at fair value",c107913064,wrong sign,78000,-78000,2
+0001437749-24-006644,income,kfs_GainLossOnChangeInFairValueOfLimitedLiabilityInvestmentsAtFairValue,"Gain (loss) on change in fair value of limited liability investments, at fair value",c107913064,wrong year,78000,-1754000,2
+0001437749-24-006644,balance,us-gaap_IncomeTaxReceivable,Income taxes receivable,c107912953,prior year 5%,0,,
+0001527469-24-000021,balance,us-gaap_MortgageLoansOnRealEstateCommercialAndConsumerNet,"Mortgage loans: Consolidated Entity, Affiliated Entity and VIE Primary Beneficiary",f-135,0.5%,358000000,356000000,2
+0001527469-24-000021,balance,us-gaap_MortgageLoansOnRealEstateCommercialAndConsumerNet,"Mortgage loans: Consolidated Entity, Affiliated Entity and VIE Primary Beneficiary",f-135,1%,358000000,362000000,2
+0001527469-24-000021,balance,us-gaap_MortgageLoansOnRealEstateCommercialAndConsumerNet,"Mortgage loans: Consolidated Entity, Affiliated Entity and VIE Primary Beneficiary",f-135,5%,358000000,376000000,2
+0001527469-24-000021,balance,us-gaap_MortgageLoansOnRealEstateCommercialAndConsumerNet,"Mortgage loans: Consolidated Entity, Affiliated Entity and VIE Primary Beneficiary",f-135,20%,358000000,430000000,2
+0001527469-24-000021,balance,us-gaap_MortgageLoansOnRealEstateCommercialAndConsumerNet,"Mortgage loans: Consolidated Entity, Affiliated Entity and VIE Primary Beneficiary",f-135,swapped digits,358000000,538000000,2
+0001527469-24-000021,balance,us-gaap_MortgageLoansOnRealEstateCommercialAndConsumerNet,"Mortgage loans: Consolidated Entity, Affiliated Entity and VIE Primary Beneficiary",f-135,wrong sign,358000000,-358000000,2
+0001527469-24-000021,balance,us-gaap_MortgageLoansOnRealEstateCommercialAndConsumerNet,"Mortgage loans: Consolidated Entity, Affiliated Entity and VIE Primary Beneficiary",f-135,wrong year,358000000,342000000,2
+0001527469-24-000021,cashflow,us-gaap_PaymentsToAcquireTradingSecuritiesHeldforinvestment,Payments to Acquire Trading Securities Held-for-investment: Affiliated Entity,f-652,prior year 5%,156000000,164000000,5
+0001213900-24-057975,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total liabilities and stockholders’ equity,ixv-10740,0.5%,5776289,5805170,1 2
+0001213900-24-057975,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total liabilities and stockholders’ equity,ixv-10740,1%,5776289,5834052,1 2
+0001213900-24-057975,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total liabilities and stockholders’ equity,ixv-10740,5%,5776289,5487475,1 2
+0001213900-24-057975,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total liabilities and stockholders’ equity,ixv-10740,20%,5776289,6931547,1 2
+0001213900-24-057975,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total liabilities and stockholders’ equity,ixv-10740,swapped digits,5776289,7576289,1 2
+0001213900-24-057975,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total liabilities and stockholders’ equity,ixv-10740,wrong sign,5776289,-5776289,1 2
+0001213900-24-057975,balance,us-gaap_LiabilitiesAndStockholdersEquity,Total liabilities and stockholders’ equity,ixv-10740,wrong year,5776289,3150034,1 2
+0001213900-24-057975,cashflow,us-gaap_ShareBasedCompensation,Share-based payment expense,ixv-10836,prior year 5%,36000,34200,
+0000950170-24-024969,cashflow,us-gaap_ProceedsFromLinesOfCredit,Proceeds from revolving line of credit,F_96324dbc-739d-4874-b420-0354f4b99b46,0.5%,15000000,15075000,2
+0000950170-24-024969,cashflow,us-gaap_ProceedsFromLinesOfCredit,Proceeds from revolving line of credit,F_96324dbc-739d-4874-b420-0354f4b99b46,1%,15000000,15150000,2
+0000950170-24-024969,cashflow,us-gaap_ProceedsFromLinesOfCredit,Proceeds from revolving line of credit,F_96324dbc-739d-4874-b420-0354f4b99b46,5%,15000000,14250000,2
+0000950170-24-024969,cashflow,us-gaap_ProceedsFromLinesOfCredit,Proceeds from revolving line of credit,F_96324dbc-739d-4874-b420-0354f4b99b46,20%,15000000,12000000,2
+0000950170-24-024969,cashflow,us-gaap_ProceedsFromLinesOfCredit,Proceeds from revolving line of credit,F_96324dbc-739d-4874-b420-0354f4b99b46,swapped digits,15000000,51000000,2
+0000950170-24-024969,cashflow,us-gaap_ProceedsFromLinesOfCredit,Proceeds from revolving line of credit,F_96324dbc-739d-4874-b420-0354f4b99b46,wrong sign,15000000,-15000000,2
+0000950170-24-024969,cashflow,us-gaap_ProceedsFromLinesOfCredit,Proceeds from revolving line of credit,F_96324dbc-739d-4874-b420-0354f4b99b46,wrong year,15000000,0,2
+0000950170-24-024969,income,by_LoanAndLeaseRelatedExpenses,Loan and lease related expenses,F_c9dcc24f-358c-4080-933b-2198410bc2da,prior year 5%,1707000,1792000,5
+0000700564-24-000012,cashflow,us-gaap_IncreaseDecreaseInEmployeeRelatedLiabilities,Net change in accrued salaries and benefits,f-441,0.5%,-5868000,-5839000,2
+0000700564-24-000012,cashflow,us-gaap_IncreaseDecreaseInEmployeeRelatedLiabilities,Net change in accrued salaries and benefits,f-441,1%,-5868000,-5809000,2
+0000700564-24-000012,cashflow,us-gaap_IncreaseDecreaseInEmployeeRelatedLiabilities,Net change in accrued salaries and benefits,f-441,5%,-5868000,-6161000,2
+0000700564-24-000012,cashflow,us-gaap_IncreaseDecreaseInEmployeeRelatedLiabilities,Net change in accrued salaries and benefits,f-441,20%,-5868000,-7042000,2
+0000700564-24-000012,cashflow,us-gaap_IncreaseDecreaseInEmployeeRelatedLiabilities,Net change in accrued salaries and benefits,f-441,swapped digits,-5868000,-5688000,2
+0000700564-24-000012,cashflow,us-gaap_IncreaseDecreaseInEmployeeRelatedLiabilities,Net change in accrued salaries and benefits,f-441,wrong sign,-5868000,5868000,2
+0000700564-24-000012,cashflow,us-gaap_IncreaseDecreaseInEmployeeRelatedLiabilities,Net change in accrued salaries and benefits,f-441,wrong year,-5868000,12826000,2
+0000700564-24-000012,income,us-gaap_NoninterestIncome,Total Non-Interest Income,f-183,prior year 5%,227130000,238487000,5
+0000715579-24-000028,cashflow,acnb_ProceedsFromSaleOfForeclosedRealEstateAndAssetsHeldForSale,Proceeds from sales of assets held for sale,f-381,0.5%,3730000,3749000,2
+0000715579-24-000028,cashflow,acnb_ProceedsFromSaleOfForeclosedRealEstateAndAssetsHeldForSale,Proceeds from sales of assets held for sale,f-381,1%,3730000,3693000,2
+0000715579-24-000028,cashflow,acnb_ProceedsFromSaleOfForeclosedRealEstateAndAssetsHeldForSale,Proceeds from sales of assets held for sale,f-381,5%,3730000,3544000,2
+0000715579-24-000028,cashflow,acnb_ProceedsFromSaleOfForeclosedRealEstateAndAssetsHeldForSale,Proceeds from sales of assets held for sale,f-381,20%,3730000,2984000,2
+0000715579-24-000028,cashflow,acnb_ProceedsFromSaleOfForeclosedRealEstateAndAssetsHeldForSale,Proceeds from sales of assets held for sale,f-381,swapped digits,3730000,3703000,2
+0000715579-24-000028,cashflow,acnb_ProceedsFromSaleOfForeclosedRealEstateAndAssetsHeldForSale,Proceeds from sales of assets held for sale,f-381,wrong sign,3730000,-3730000,2
+0000715579-24-000028,cashflow,acnb_ProceedsFromSaleOfForeclosedRealEstateAndAssetsHeldForSale,Proceeds from sales of assets held for sale,f-381,wrong year,3730000,0,2
+0000715579-24-000028,income,us-gaap_InterestAndDividendIncomeOperating,Total Interest and Dividend Income,f-146,prior year 5%,87049000,91401000,5
+0001521951-24-000020,cashflow,fbiz_DistributionFromTaxCreditInvestments,Distribution from tax credit investments,f-442,0.5%,101000,100000,2
+0001521951-24-000020,cashflow,fbiz_DistributionFromTaxCreditInvestments,Distribution from tax credit investments,f-442,1%,101000,100000,2
+0001521951-24-000020,cashflow,fbiz_DistributionFromTaxCreditInvestments,Distribution from tax credit investments,f-442,5%,101000,96000,2
+0001521951-24-000020,cashflow,fbiz_DistributionFromTaxCreditInvestments,Distribution from tax credit investments,f-442,20%,101000,81000,2
+0001521951-24-000020,cashflow,fbiz_DistributionFromTaxCreditInvestments,Distribution from tax credit investments,f-442,swapped digits,101000,110000,2
+0001521951-24-000020,cashflow,fbiz_DistributionFromTaxCreditInvestments,Distribution from tax credit investments,f-442,wrong sign,101000,-101000,2
+0001521951-24-000020,cashflow,fbiz_DistributionFromTaxCreditInvestments,Distribution from tax credit investments,f-442,wrong year,101000,474000,2
+0001521951-24-000020,cashflow,us-gaap_TransferToOtherRealEstate,Transfer of loans to foreclosed properties,f-524,prior year 5%,50000,53000,5
+0001171843-24-001694,income,us-gaap_CostOfGoodsAndServicesSold,Cost of sales,c126,0.5%,634796,631622,2
+0001171843-24-001694,income,us-gaap_CostOfGoodsAndServicesSold,Cost of sales,c126,1%,634796,641144,2
+0001171843-24-001694,income,us-gaap_CostOfGoodsAndServicesSold,Cost of sales,c126,5%,634796,603056,2
+0001171843-24-001694,income,us-gaap_CostOfGoodsAndServicesSold,Cost of sales,c126,20%,634796,507837,2
+0001171843-24-001694,income,us-gaap_CostOfGoodsAndServicesSold,Cost of sales,c126,swapped digits,634796,643796,2
+0001171843-24-001694,income,us-gaap_CostOfGoodsAndServicesSold,Cost of sales,c126,wrong sign,634796,-634796,2
+0001171843-24-001694,income,us-gaap_CostOfGoodsAndServicesSold,Cost of sales,c126,wrong year,634796,505107,2
+0001171843-24-001694,cashflow,us-gaap_NetCashProvidedByUsedInInvestingActivities,Net cash used in investing activities,c338,prior year 5%,-475697,-451912,5
+0001410578-24-000218,balance,us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax,Accumulated other comprehensive income,Tc_L-weR3kJIE2zANtYpXR5zQ_31_3,0.5%,106000,105000,2
+0001410578-24-000218,balance,us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax,Accumulated other comprehensive income,Tc_L-weR3kJIE2zANtYpXR5zQ_31_3,1%,106000,105000,2
+0001410578-24-000218,balance,us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax,Accumulated other comprehensive income,Tc_L-weR3kJIE2zANtYpXR5zQ_31_3,5%,106000,111000,2
+0001410578-24-000218,balance,us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax,Accumulated other comprehensive income,Tc_L-weR3kJIE2zANtYpXR5zQ_31_3,20%,106000,85000,2
+0001410578-24-000218,balance,us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax,Accumulated other comprehensive income,Tc_L-weR3kJIE2zANtYpXR5zQ_31_3,swapped digits,106000,160000,2
+0001410578-24-000218,balance,us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax,Accumulated other comprehensive income,Tc_L-weR3kJIE2zANtYpXR5zQ_31_3,wrong sign,106000,-106000,2
+0001410578-24-000218,balance,us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax,Accumulated other comprehensive income,Tc_L-weR3kJIE2zANtYpXR5zQ_31_3,wrong year,106000,128000,2
+0001410578-24-000218,balance,us-gaap_AssetsCurrent,Total current assets,Tc_A1yl44KV9USF_d8tkZZR1Q_8_6,prior year 5%,67950000,71348000,5
+0001410578-24-002030,balance,us-gaap_StockholdersEquity,TOTAL AECOM STOCKHOLDERS' EQUITY,Tc_6s9r7xp0mkSDkS6lhwfckQ_47_3,0.5%,2184205000,2173284000,1 2
+0001410578-24-002030,balance,us-gaap_StockholdersEquity,TOTAL AECOM STOCKHOLDERS' EQUITY,Tc_6s9r7xp0mkSDkS6lhwfckQ_47_3,1%,2184205000,2162363000,1 2
+0001410578-24-002030,balance,us-gaap_StockholdersEquity,TOTAL AECOM STOCKHOLDERS' EQUITY,Tc_6s9r7xp0mkSDkS6lhwfckQ_47_3,5%,2184205000,2293415000,1 2
+0001410578-24-002030,balance,us-gaap_StockholdersEquity,TOTAL AECOM STOCKHOLDERS' EQUITY,Tc_6s9r7xp0mkSDkS6lhwfckQ_47_3,20%,2184205000,1747364000,1 2
+0001410578-24-002030,balance,us-gaap_StockholdersEquity,TOTAL AECOM STOCKHOLDERS' EQUITY,Tc_6s9r7xp0mkSDkS6lhwfckQ_47_3,swapped digits,2184205000,2182405000,1 2
+0001410578-24-002030,balance,us-gaap_StockholdersEquity,TOTAL AECOM STOCKHOLDERS' EQUITY,Tc_6s9r7xp0mkSDkS6lhwfckQ_47_3,wrong sign,2184205000,-2184205000,1 2
+0001410578-24-002030,balance,us-gaap_StockholdersEquity,TOTAL AECOM STOCKHOLDERS' EQUITY,Tc_6s9r7xp0mkSDkS6lhwfckQ_47_3,wrong year,2184205000,2212332000,1 2
+0001410578-24-002030,balance,us-gaap_DeferredIncomeTaxAssetsNet,DEFERRED TAX ASSETS-NET,Tc_fp2C6WkJo0O6VChb3NKDng_15_6,prior year 5%,439604000,461584000,5
+0001300514-24-000048,cashflow,us-gaap_DepreciationAndAmortization,Depreciation and amortization,f-358,0.5%,1208000000,1214000000,2
+0001300514-24-000048,cashflow,us-gaap_DepreciationAndAmortization,Depreciation and amortization,f-358,1%,1208000000,1196000000,2
+0001300514-24-000048,cashflow,us-gaap_DepreciationAndAmortization,Depreciation and amortization,f-358,5%,1208000000,1148000000,2
+0001300514-24-000048,cashflow,us-gaap_DepreciationAndAmortization,Depreciation and amortization,f-358,20%,1208000000,1450000000,2
+0001300514-24-000048,cashflow,us-gaap_DepreciationAndAmortization,Depreciation and amortization,f-358,swapped digits,1208000000,1028000000,2
+0001300514-24-000048,cashflow,us-gaap_DepreciationAndAmortization,Depreciation and amortization,f-358,wrong sign,1208000000,-1208000000,2
+0001300514-24-000048,cashflow,us-gaap_DepreciationAndAmortization,Depreciation and amortization,f-358,wrong year,1208000000,1036000000,2
+0001300514-24-000048,balance,us-gaap_InventoryNet,Inventories,f-46,prior year 5%,28000000,27000000,5
+0001677703-24-000037,balance,us-gaap_TemporaryEquityCarryingAmountAttributableToParent,Series A convertible preferred stock,f-161,0.5%,142000000,143000000,1 2
+0001677703-24-000037,balance,us-gaap_TemporaryEquityCarryingAmountAttributableToParent,Series A convertible preferred stock,f-161,1%,142000000,143000000,1 2
+0001677703-24-000037,balance,us-gaap_TemporaryEquityCarryingAmountAttributableToParent,Series A convertible preferred stock,f-161,5%,142000000,135000000,1 2
+0001677703-24-000037,balance,us-gaap_TemporaryEquityCarryingAmountAttributableToParent,Series A convertible preferred stock,f-161,20%,142000000,170000000,1 2
+0001677703-24-000037,balance,us-gaap_TemporaryEquityCarryingAmountAttributableToParent,Series A convertible preferred stock,f-161,swapped digits,142000000,412000000,1 2
+0001677703-24-000037,balance,us-gaap_TemporaryEquityCarryingAmountAttributableToParent,Series A convertible preferred stock,f-161,wrong sign,142000000,-142000000,1 2
+0001677703-24-000037,balance,us-gaap_TemporaryEquityCarryingAmountAttributableToParent,Series A convertible preferred stock,f-161,wrong year,142000000,,1 2
+0001677703-24-000037,balance,us-gaap_StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest,Total Equity,f-178,prior year 5%,917000000,871000000,5
+0001628280-24-039546,balance,us-gaap_Assets,Total assets,f-67,0.5%,3114035000,3129605000,1 2
+0001628280-24-039546,balance,us-gaap_Assets,Total assets,f-67,1%,3114035000,3145175000,1 2
+0001628280-24-039546,balance,us-gaap_Assets,Total assets,f-67,5%,3114035000,3269737000,1 2
+0001628280-24-039546,balance,us-gaap_Assets,Total assets,f-67,20%,3114035000,3736842000,1 2
+0001628280-24-039546,balance,us-gaap_Assets,Total assets,f-67,swapped digits,3114035000,3141035000,1 2
+0001628280-24-039546,balance,us-gaap_Assets,Total assets,f-67,wrong sign,3114035000,-3114035000,1 2
+0001628280-24-039546,balance,us-gaap_Assets,Total assets,f-67,wrong year,3114035000,2841274000,1 2
+0001628280-24-039546,cashflow,us-gaap_RepaymentsOfLongTermDebt,Payment of long-term debt,f-566,prior year 5%,4861000,4618000,5
+0001493152-24-012365,income,us-gaap_CostOfRevenue,Total cost of revenue: Product,Fact000208,0.5%,9974890,10024764,2
+0001493152-24-012365,income,us-gaap_CostOfRevenue,Total cost of revenue: Product,Fact000208,1%,9974890,9875141,2
+0001493152-24-012365,income,us-gaap_CostOfRevenue,Total cost of revenue: Product,Fact000208,5%,9974890,10473635,2
+0001493152-24-012365,income,us-gaap_CostOfRevenue,Total cost of revenue: Product,Fact000208,20%,9974890,11969868,2
+0001493152-24-012365,income,us-gaap_CostOfRevenue,Total cost of revenue: Product,Fact000208,swapped digits,9974890,9974809,2
+0001493152-24-012365,income,us-gaap_CostOfRevenue,Total cost of revenue: Product,Fact000208,wrong sign,9974890,-9974890,2
+0001493152-24-012365,income,us-gaap_CostOfRevenue,Total cost of revenue: Product,Fact000208,wrong year,9974890,14372115,2
+0001493152-24-012365,income,us-gaap_RevenueFromContractWithCustomerExcludingAssessedTax,Total revenue,Fact000203,prior year 5%,37009895,35159400,5
+0001185185-24-000318,income,us-gaap_OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentNetOfTax,Foreign currency translation gain,ixv-17400,0.5%,44000,,2
+0001185185-24-000318,income,us-gaap_OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentNetOfTax,Foreign currency translation gain,ixv-17400,1%,44000,,2
+0001185185-24-000318,income,us-gaap_OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentNetOfTax,Foreign currency translation gain,ixv-17400,5%,44000,42000,2
+0001185185-24-000318,income,us-gaap_OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentNetOfTax,Foreign currency translation gain,ixv-17400,20%,44000,35000,2
+0001185185-24-000318,income,us-gaap_OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentNetOfTax,Foreign currency translation gain,ixv-17400,swapped digits,44000,,2
+0001185185-24-000318,income,us-gaap_OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentNetOfTax,Foreign currency translation gain,ixv-17400,wrong sign,44000,-44000,2
+0001185185-24-000318,income,us-gaap_OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentNetOfTax,Foreign currency translation gain,ixv-17400,wrong year,44000,357000,2
+0001185185-24-000318,income,us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,Loss before provision for income taxes,ixv-17393,prior year 5%,-49244000,-46782000,5
