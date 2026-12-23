@@ -327,7 +327,7 @@ in a single year, and letting an entity's line borrow its total's proof.
 These are tuning scores. The checks were adjusted on these same filings, so the held-out score will probably be lower.
 
 **2026-12-23, DQC details, before any DQC result on a Phase 3 filing.**
-- The number-comparing rules are in `phase3/dqc-number-rules.csv`: 36 of the 172 rule groups, chosen from the rules' own wording. A rule is in if it compares
+- The number-comparing rules are in `phase3/dqc-number-rules.csv`: 36 of the 174 rule groups, chosen from the rules' own wording. A rule is in if it compares
   a reported number with another number, a sum, or a limit such as "can't be negative". Rules about tags, labels, dates or missing items are out.
-- A DQC finding counts as catching a planted error only if it isn't in the unchanged filing, and its message names the changed number or a total it feeds.
+- A DQC finding counts as catching a planted error only if it isn't in the unchanged filing, and its message names the changed line, or a total it feeds, together with that line's number.
 - The DQC rules have no 2022 edition, so one corrected tuning filing that uses 2022 tags can't be run.

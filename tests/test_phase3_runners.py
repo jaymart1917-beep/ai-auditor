@@ -1,11 +1,12 @@
 """The AI and DQC tuning runners: taking turns, reading answers, marking them, and planting errors in DQC copies."""
 import re
 from datetime import datetime
+from decimal import Decimal
 
 import pytest
 
 from auditor import dqc
-from phase3 import ai, dqc_tune, turns
+from phase3 import ai, dqc_score, dqc_tune, turns
 
 
 @pytest.mark.parametrize("hour, minute, stop", [(8, 29, False), (8, 30, True), (9, 0, True), (9, 29, True), (9, 30, False)])
@@ -71,3 +72,19 @@ def test_a_year_without_rules_is_reported_not_guessed(tmp_path):
                                           ("DQC.US.0234.10930", False), ("DQC.US.0041.73", False)])
 def test_only_number_comparing_rules_are_picked(name, wanted):
     assert bool(re.match(dqc_tune.number_pattern(), name)) is wanted
+
+
+MESSAGE = "The value of the concept Assets with a value of 1,200 should be the sum. The sum is 1,100."
+
+
+@pytest.mark.parametrize("concept, value, found", [("us-gaap_Assets", 1200, True), ("us-gaap_Assets", 1201, False),
+                                                   ("us-gaap_AssetsNet", 1200, False), ("us-gaap_Assets", -1200, False)])
+def test_a_dqc_message_must_name_the_line_and_its_number(concept, value, found):
+    assert dqc_score.names(MESSAGE, concept, Decimal(value)) is found
+
+
+def test_findings_already_in_the_unchanged_filing_do_not_count():
+    old = {"rule": "DQC.US.0118.1", "message": "Assets 5 - a_htm.xml 12"}
+    again = {"rule": "DQC.US.0118.1", "message": "Assets 5 - a_htm.xml 99"}
+    new = {"rule": "DQC.US.0118.1", "message": "Assets 6 - a_htm.xml 12"}
+    assert dqc_score.new_findings([old], [again, new]) == [new]
