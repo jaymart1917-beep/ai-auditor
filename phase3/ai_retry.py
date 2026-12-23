@@ -66,7 +66,7 @@ def read(text: str) -> Answer:
 
 
 def complete(name: str, prompt: str, limit: int, stop: list[str]) -> tuple[str, dict]:
-    r = requests.post(URL, json={"model": name, "prompt": prompt, "max_tokens": limit, "temperature": 0, "seed": 1, "stop": stop}, timeout=1200)
+    r = requests.post(URL, json={"model": name, "prompt": prompt, "max_tokens": limit, "temperature": 0, "seed": 1, "stop": stop}, timeout=3600)
     r.raise_for_status()
     d = r.json()
     return d["choices"][0]["text"], d["usage"]

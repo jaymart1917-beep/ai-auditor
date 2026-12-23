@@ -483,3 +483,6 @@ each sum once and leave last year's sums alone. **For thinking:** at most 3,000 
   whatever it scores. There is no second retry.
 - 14 filings are few, so this only picks a setup. It isn't an accuracy result.
 
+
+**2026-12-23, during the AI's retry.** The time limit for one answer went from 20 to 60 minutes, because the model had slowed to 2.4 tokens a second (6 to 9 earlier
+that day) when part of it no longer fit on the graphics card. The prompt, the 3,000-token limit, the filings and the rule are unchanged. Quick mode's 14 filings were already finished.
