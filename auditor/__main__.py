@@ -31,7 +31,7 @@ def main() -> int:
         ask_for_contact()
     try:
         edgar = Edgar(offline=args.offline)
-        report = load(edgar, args.ticker)
+        report = load(edgar, edgar.latest_10k(args.ticker))
     except EdgarError as e:
         print(e, file=sys.stderr)
         return 1
@@ -55,4 +55,5 @@ def main() -> int:
     return 0
 
 
-sys.exit(main())
+if __name__ == "__main__":
+    sys.exit(main())

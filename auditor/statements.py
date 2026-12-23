@@ -46,6 +46,12 @@ class Report:
     filing: Filing
     cover: dict[str, str]
     statements: list[Statement]
+    package: "Package | None" = None
+    pages: dict[str, str] = field(default_factory=dict)  # fact id -> address of the page it is printed on
+
+    def link(self, fact: Fact) -> str:
+        page = self.pages.get(fact.fact_id, self.filing.doc_url)
+        return f"{page}#{fact.fact_id}" if fact.fact_id else page
 
 
 def pick_roles(roles: dict[str, Role]) -> dict[str, Role]:
@@ -149,6 +155,12 @@ def fact_positions(document: bytes) -> dict[str, int]:
             if isinstance(el.tag, str) and el.tag.lower() == "ix:nonfraction" and el.get("id")}
 
 
+def tagged_documents(summary: bytes, primary: str) -> list[str]:
+    """The filed pages that hold tagged numbers. Some companies file their statements as an exhibit."""
+    names = [f.get("original") for f in xbrl.parse_xml(summary).iter("File") if f.get("original")]
+    return [n for n in dict.fromkeys(names) if n.endswith(".htm")] or [primary]
+
+
 def use_own_copies(st: Statement, facts, positions: dict[str, int]) -> None:
     """A number such as net income appears on several statements. Use the copy printed on this one."""
     def copies(fact):
@@ -186,8 +198,20 @@ def sec_views(summary: bytes) -> dict[str, str]:
     return out
 
 
-def load(edgar: Edgar, ticker: str) -> Report:
-    filing = edgar.latest_10k(ticker)
+@dataclass
+class Package:
+    """Everything the checks need from one filing."""
+    filing: Filing
+    facts: dict
+    cover: dict[str, str]
+    labels: dict
+    roles: dict[str, Role]
+    calculations: bytes
+    documents: dict[str, bytes]
+    views: dict[str, str]
+
+
+def fetch_package(edgar: Edgar, filing: Filing) -> Package:
     names = edgar.filing_files(filing)
 
     def pick(suffix):
@@ -207,21 +231,32 @@ def load(edgar: Edgar, ticker: str) -> Report:
     # Some filers put the layout, labels and subtotal rules inside the schema file.
     xbrl.parse_presentation(fetch(pick("_pre.xml") or schema), roles)
     labels = xbrl.parse_labels(fetch(pick("_lab.xml") or schema))
-    fetch(pick("_cal.xml") or schema)  # cached now, used by the subtotal check in Phase 2
     facts, cover = xbrl.parse_instance(fetch(instance))
-    views = sec_views(fetch("FilingSummary.xml")) if "FilingSummary.xml" in names else {}
-    positions = fact_positions(fetch(filing.primary_doc))
+    views, documents = {}, [filing.primary_doc]
+    if "FilingSummary.xml" in names:
+        summary = fetch("FilingSummary.xml")
+        views, documents = sec_views(summary), tagged_documents(summary, filing.primary_doc)
+    return Package(filing, facts, cover, labels, roles, fetch(pick("_cal.xml") or schema),
+                   {n: fetch(n) for n in documents if n in names}, views)
 
-    chosen = pick_roles(roles)
+
+def load(edgar: Edgar, filing: Filing) -> Report:
+    pack = fetch_package(edgar, filing)
+    where = {}
+    for name, body in pack.documents.items():
+        for fact_id, n in fact_positions(body).items():
+            where.setdefault(fact_id, (name, n))
+    positions = {}
+    for k, (fact_id, _) in enumerate(sorted(where.items(), key=lambda x: (list(pack.documents).index(x[1][0]), x[1][1]))):
+        positions[fact_id] = k
+    chosen = pick_roles(pack.roles)
     statements = []
     for kind in NAMES:
         if kind not in chosen:
             continue
-        st = build(kind, chosen[kind], facts, labels)
-        use_own_copies(st, facts, positions)
-        page = views.get(chosen[kind].uri)
-        if page:
-            fetch(page)
-            st.sec_view = filing.base_url + page
+        st = build(kind, chosen[kind], pack.facts, pack.labels)
+        use_own_copies(st, pack.facts, positions)
+        page = pack.views.get(chosen[kind].uri)
+        st.sec_view = filing.base_url + page if page else None
         statements.append(st)
-    return Report(filing, cover, statements)
+    return Report(filing, pack.cover, statements, pack, {i: filing.base_url + d for i, (d, _) in where.items()})

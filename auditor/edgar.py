@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 import time
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Iterator
 from urllib.parse import urlsplit
 
 import requests
@@ -14,7 +16,7 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CONFIG = ROOT / "config.local.json"
-ALLOWED_HOSTS = {"www.sec.gov", "data.sec.gov"}
+ALLOWED_HOSTS = {"www.sec.gov", "data.sec.gov", "xbrl.sec.gov"}
 MIN_INTERVAL = 0.2  # 5 requests/second; the SEC's published maximum is 10
 DAY = 86400
 
@@ -124,19 +126,59 @@ class Edgar:
     def json(self, url: str, max_age: float | None = None):
         return json.loads(self.get(url, max_age))
 
-    def latest_10k(self, ticker: str) -> Filing:
-        ticker = ticker.upper().replace(".", "-")
+    def company_cik(self, ticker: str) -> int:
         companies = self.json("https://www.sec.gov/files/company_tickers.json", 7 * DAY)
-        cik = next((c["cik_str"] for c in companies.values() if c["ticker"] == ticker), None)
-        if cik is None:
-            raise EdgarError(f"No SEC-registered company found for ticker {ticker}")
-        subs = self.json(f"https://data.sec.gov/submissions/CIK{cik:010d}.json", DAY)
-        recent = subs["filings"]["recent"]
-        for i, form in enumerate(recent["form"]):
-            if form == "10-K":
-                return Filing(ticker, subs["name"], cik, recent["accessionNumber"][i], form,
-                              recent["filingDate"][i], recent["reportDate"][i], recent["primaryDocument"][i])
-        raise EdgarError(f"No recent 10-K found for {ticker}")
+        for c in companies.values():
+            if c["ticker"] == ticker.upper().replace(".", "-"):
+                return c["cik_str"]
+        raise EdgarError(f"No SEC-registered company found for ticker {ticker}")
+
+    def filings(self, ticker: str, cik: int, form: str, since: str = "") -> Iterator[Filing]:
+        """A registrant's filings of one form, newest first. Busy filers need several list files."""
+        base = "https://data.sec.gov/submissions/"
+        subs = self.json(f"{base}CIK{cik:010d}.json", DAY)
+
+        def matches(part):
+            for i, kind in enumerate(part["form"]):
+                if kind == form and part["filingDate"][i] >= since:
+                    yield Filing(ticker.upper(), subs["name"], cik, part["accessionNumber"][i], form,
+                                 part["filingDate"][i], part["reportDate"][i], part["primaryDocument"][i])
+
+        yield from matches(subs["filings"]["recent"])
+        for older in sorted(subs["filings"]["files"], key=lambda f: f["filingTo"], reverse=True):
+            if older["filingTo"] < since:
+                return
+            yield from matches(self.json(base + older["name"], DAY))
+
+    def annual_reports(self, ticker: str, count: int) -> list[Filing]:
+        """The newest 10-Ks, one per fiscal year. Follows a reorganized company back to its old registrant."""
+        cik = self.company_cik(ticker)
+        found: dict[str, Filing] = {}
+        while cik:
+            for filing in self.filings(ticker, cik, "10-K"):
+                found.setdefault(filing.period, filing)
+                if len(found) == count:
+                    return list(found.values())
+            cik = self.predecessor(cik)
+        if not found:
+            raise EdgarError(f"No 10-K found for {ticker}")
+        return list(found.values())
+
+    def predecessor(self, cik: int) -> int | None:
+        """The registrant a successor replaced, accepted only if the cited SEC filing names it."""
+        entry = json.loads((Path(__file__).parent / "successors.json").read_text()).get(str(cik))
+        if entry is None:
+            return None
+        old = entry["predecessor_cik"]
+        name = self.json(f"https://data.sec.gov/submissions/CIK{old:010d}.json", DAY)["name"]
+        text = re.sub(r"<[^>]+>|&#?\w+;", " ", self.get(entry["source"]).decode("utf-8", "replace"))
+        words = re.sub(r"\W+", " ", name).lower().removesuffix(" corp").removesuffix(" inc")
+        if words not in re.sub(r"\W+", " ", text).lower():
+            raise EdgarError(f"{entry['source']} doesn't mention {name}, so it can't be used as the predecessor")
+        return old
+
+    def latest_10k(self, ticker: str) -> Filing:
+        return self.annual_reports(ticker, 1)[0]
 
     def filing_files(self, filing: Filing) -> list[str]:
         listing = self.json(filing.base_url + "index.json")

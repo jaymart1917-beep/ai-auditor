@@ -45,31 +45,31 @@ def number(value: Decimal, unit: str, exp: int) -> str:
     return f"({text})" if value < 0 else text
 
 
-def _row(row: Row, exp: int, doc_url: str) -> str:
+def _row(row: Row, exp: int, link) -> str:
     cells = []
     for i, fact in enumerate(row.cells):
         if fact is None:
             cells.append('<td class="n"></td>')
             continue
-        url = doc_url + (f"#{fact.fact_id}" if fact.fact_id else "")
+        url = link(fact)
         cells.append(f'<td class="n"><a href="{escape(url)}" target="_blank" rel="noopener" '
                      f'title="Open this number in the filing">{number(row.shown(i), fact.unit, exp)}</a></td>')
     first = next((f for f in row.cells if f), None)
     source = ""
     if first:
-        url = doc_url + (f"#{first.fact_id}" if first.fact_id else "")
+        url = link(first)
         source = (f'<a href="{escape(url)}" target="_blank" rel="noopener">Filing</a> · '
                   f'{escape(row.concept.replace("_", ":", 1))}')
     return (f'<tr{" class=h" if row.is_heading else ""}><td style="padding-left:{8 + 14 * row.depth}px">'
             f'{escape(row.label)}</td>{"".join(cells)}<td class="src">{source}</td></tr>')
 
 
-def _section(st: Statement, doc_url: str) -> str:
+def _section(st: Statement, link) -> str:
     exp, unit = scale(st)
     head = "".join(f'<th class="n">{c.end:%b %d, %Y}</th>' for c in st.columns)
     view = (f' · <a href="{escape(st.sec_view)}" target="_blank" rel="noopener">SEC\'s own view</a>'
             if st.sec_view else "")
-    body = "\n".join(_row(r, exp, doc_url) for r in st.rows)
+    body = "\n".join(_row(r, exp, link) for r in st.rows)
     return (f'<section><h2>{NAMES[st.kind]}</h2><p>{escape(st.title)} · {unit}{view}</p>'
             f'<table><thead><tr><th>Line item</th>{head}<th>Source and tag</th></tr></thead>'
             f'<tbody>{body}</tbody></table></section>')
@@ -87,6 +87,6 @@ def page(report: Report) -> str:
 <a href="{escape(f.doc_url)}" target="_blank" rel="noopener">Full filing</a> ·
 <a href="{escape(f.index_url)}" target="_blank" rel="noopener">Filing index</a></p>
 <p>Click any number to open it in the filing. A blank means the filing gives no number there.</p>{note}
-{"".join(_section(s, f.doc_url) for s in report.statements)}
+{"".join(_section(s, report.link) for s in report.statements)}
 <p style="margin-top:24px">Not an audit opinion or investment advice.</p>
 </main></body></html>"""
