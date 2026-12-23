@@ -20,6 +20,8 @@ def tools(tmp_path, monkeypatch):
     (tmp_path / "packages").mkdir()
     with zipfile.ZipFile(tmp_path / "packages" / "us-gaap-2026.zip", "w") as z:
         z.writestr("elts/us-gaap-2026.xsd", '<a schemaLocation="https://xbrl.sec.gov/stpr/2026/stpr-2026.xsd"/>')
+    (tmp_path / "rules").mkdir(exist_ok=True)
+    (tmp_path / "rules" / "dqc-us-2026.zip").write_bytes(b"")
     return tmp_path
 
 
