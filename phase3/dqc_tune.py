@@ -9,6 +9,7 @@ Each finished filing is saved, so it continues where it stopped. It never runs w
 """
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import re
@@ -26,7 +27,16 @@ from .choose import HERE
 from .tune import TuningOnly, filing, saved_plants, tuning
 
 OUT = DATA / "phase3" / "dqc"
-NUMBER_RULES = HERE / "dqc-number-rules.txt"
+NUMBER_RULES = HERE / "dqc-number-rules.csv"  # chosen from the rules' own wording, before any result on these filings
+
+
+def number_rules() -> set[str]:
+    with open(NUMBER_RULES, encoding="utf-8") as f:
+        return {r["rule"] for r in csv.DictReader(f)}
+
+
+def number_pattern() -> str:
+    return r"DQC\.US\.0?(" + "|".join(sorted(number_rules())) + r")(\.|$)"  # one rule's name has an extra zero
 
 
 def with_error(instance: bytes, fact_id: str, was: str, now: str) -> bytes:
@@ -88,9 +98,7 @@ def one(what: str, company: dict, p: plant.Plant | None, rules: str) -> dict:
 
 
 def main(what: str) -> int:
-    folder, rules = OUT / what, ""
-    if what == "numbers":
-        rules = ",".join(NUMBER_RULES.read_text(encoding="utf-8").split())
+    folder, rules = OUT / what, number_pattern() if what == "numbers" else ""
     folder.mkdir(parents=True, exist_ok=True)
     todo = [j for j in jobs(what) if not (folder / f"{j[0]}.json").exists()]
     if todo:

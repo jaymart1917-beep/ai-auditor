@@ -120,7 +120,7 @@ def _engine(command: list[str], screen: Path) -> None:
 
 
 def run(instance: Path, year: int, only: str = "") -> tuple[list[dict], list[str]]:
-    """Returns the rules' findings, and any rule that couldn't run. `only` limits it to some rules, by name."""
+    """Returns the rules' findings, and any rule that couldn't run. `only` limits it to rules whose name matches."""
     if not (TOOLS / "rules" / f"dqc-us-{year}.zip").exists():
         raise CouldNotRun(f"This version of the DQC rules has no {year} edition")
     if lost := missing_sec_files(year):
@@ -131,7 +131,7 @@ def run(instance: Path, year: int, only: str = "") -> tuple[list[dict], list[str
                "--packages", "|".join(str(TOOLS / "packages" / f"{n}-{year}.zip") for n in ("us-gaap", "srt")),
                "--cacheDirectory", str(CACHE), "--internetConnectivity", "offline", "--xule-run",
                "--xule-rule-set", str(TOOLS / "rules" / f"dqc-us-{year}.zip"), "--logFile", str(log),
-               *(["--xule-run-only", only] if only else [])]
+               *(["--xule-run-only-pattern", only] if only else [])]
     for _ in range(5):
         log.unlink(missing_ok=True)
         _engine(command, instance.parent / "screen.txt")

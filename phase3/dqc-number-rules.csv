@@ -1,0 +1,37 @@
+rule,what it compares
+0004,"Assets, liabilities and equity with the sums of their parts"
+0009,One number with another that must be at least as large
+0011,The same number reported in two places
+0013,A tax rate item's sign with pretax income
+0014,Numbers that can't be negative
+0015,Numbers that can't be negative
+0070,Plan assets with the total of their categories
+0084,A balance's change over the year with the lines that explain it
+0090,Lease liabilities with their undiscounted payments
+0091,Percentages over 1000%
+0095,Share counts that differ by more than 100 times
+0098,Revenue recognized with the opening contract liability
+0108,A shorter period with a longer one that contains it
+0114,An acquisition's goodwill with the rest of its assets and liabilities
+0117,Revenue with its breakdown
+0118,A total on a statement with the sum of its parts
+0125,Numbers that can't be negative
+0126,A total in a note with the sum of its parts
+0128,A total with its breakdown
+0131,A part with the statement line it belongs to
+0139,Ratios outside their possible range
+0140,Fair value of debt securities with cost plus gains and losses
+0147,Eliminations with the total they reverse
+0150,A total with its consolidation columns
+0157,Bank ratios under 1%
+0174,Numbers that can't be negative
+0177,Pay adjustments with their total
+0178,The sign of dividends
+0182,The same number reported in two places
+0184,Three numbers that must have the same sign
+0187,Property and equipment with its breakdown
+0192,Amounts too small for the size of the company
+0194,Share amounts that can't be negative
+0222,Public float with the wrong scale
+0227,Earnings per share with income divided by shares
+0228,A total with a part that must be smaller

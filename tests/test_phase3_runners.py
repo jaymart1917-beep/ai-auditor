@@ -1,4 +1,5 @@
 """The AI and DQC tuning runners: taking turns, reading answers, marking them, and planting errors in DQC copies."""
+import re
 from datetime import datetime
 
 import pytest
@@ -64,3 +65,9 @@ def test_the_copies_are_40_different_filings_with_a_real_change():
 def test_a_year_without_rules_is_reported_not_guessed(tmp_path):
     with pytest.raises(dqc.CouldNotRun, match="no 2022 edition"):
         dqc.run(tmp_path / "x_htm.xml", 2022)
+
+
+@pytest.mark.parametrize("name, wanted", [("DQC.US.0015", True), ("DQC.US.0004.16", True), ("DQC.US.00184.10164", True),
+                                          ("DQC.US.0234.10930", False), ("DQC.US.0041.73", False)])
+def test_only_number_comparing_rules_are_picked(name, wanted):
+    assert bool(re.match(dqc_tune.number_pattern(), name)) is wanted
