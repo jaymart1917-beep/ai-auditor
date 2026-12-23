@@ -169,3 +169,14 @@ def test_incomplete_download_is_never_kept(tmp_path, sec):
     assert not target.exists() and not target.with_suffix(".part").exists()
     filing_list.download(target, lambda *_: None, sec(Response(body)), plenty)
     assert target.read_bytes() == body and filing_list.unzipped_size(target) == 4096
+
+
+@pytest.mark.parametrize("notice_filed, counts", [("2024-02-19", False), ("2024-02-20", False), ("2024-02-21", True)])
+def test_a_notice_counts_only_if_filed_after_the_10k(tmp_path, notice_filed, counts):
+    """The 10-K here was filed 2024-02-20: the day before, the same day, the day after. Both sets use the same rule."""
+    path = listing(tmp_path, {1: record(rows(("8-K", "N", notice_filed, notice_filed, "4.02", 0)))})
+    source = choose.FilingList(path)
+    assert ("4.02" in corrected_later(source.company(1), lambda _: numbers())) == counts
+    # Real corrections: the changed 10-K qualifies only if the notice came after it.
+    found = choose.find_corrected(source, [1], lambda _: numbers(80_000_000), lambda *_: None)
+    assert [k.accession for _, k, _, _ in found] == (["A"] if counts else [])

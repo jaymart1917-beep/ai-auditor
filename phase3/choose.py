@@ -139,7 +139,8 @@ def year_before(c: Company, tenk: Row) -> Row | None:
 
 
 def notices(c: Company, after: str) -> list[Row]:
-    return [r for r in c.rows if r.form.startswith("8-K") and "4.02" in r.items and r.filed >= after]
+    """Item 4.02 notices filed after that day. One filed the same day isn't after it."""
+    return [r for r in c.rows if r.form.startswith("8-K") and "4.02" in r.items and r.filed > after]
 
 
 def rounding(facts: dict) -> dict[str, int]:

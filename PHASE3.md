@@ -198,3 +198,32 @@ gives identical files. Found when checking it:
   scale. That follows the rule ("in any filing"), but those aren't corrections.
 - 573 companies had no filer size, only "emerging growth company", so newer companies are underrepresented.
 - Some shell companies remain under other industry codes, and Empire State Realty Trust and its operating partnership are both in tuning.
+
+**2026-12-23, date mistake fixed. No rule changed, and no company was picked or swapped by hand.**
+- **Mistake:** `notices()` in `phase3/choose.py` counted a non-reliance notice filed on or after the 10-K's date. The plan says after.
+- **Fix:** it now counts only notices filed on a later day (`>` instead of `>=`). Both sets use this one function.
+- **Tests:** a notice from the day before, the same day and the day after, for both sets. The same-day test fails on the old code.
+- **Old list:** kept in git at tag `phase3-list-1` (99c2069).
+
+What changes, worked out from the saved files before the rerun:
+
+| Set | Company | Change |
+|---|---|---|
+| Corrected | Direct Digital, BLUM, Triller, Quality Industrial | Leave. Their only notice came the same day as the 10-K |
+| Corrected | Ispire, Capital City Bank, Genvor | Stay with the same 10-K. A later notice (2024-09-18, 2024-05-13, 2024-01-18) now qualifies them |
+| Corrected | At least 4 more companies | Join, next in the hash order. Known after the rerun, because their number summaries aren't saved yet |
+| Corrected | Companies after the first one that leaves | May move between tuning and held-out, because every third one goes to tuning |
+| Energy and mining, Small | TMC | Joins tuning |
+| Energy and mining, Small | Evolution Petroleum | Moves from tuning to held-out |
+| Energy and mining, Small | Altex | Leaves |
+
+The companies that join or leave the corrected set can also change the main list. The complete list of changes will be added here after the rerun.
+
+**Related companies.** `phase3/related.py` compares every tuning company with every held-out one, using the saved SEC list. On the first list
+(13,616 pairs):
+- No parent and subsidiary were found across the two sets. No pair shares a joint filing, phone, address, tax number or former name.
+- One pair shares an ownership filing: a 2011 passive-stake report (SC 13G) with ProShares Trust II (tuning) and U.S. Global Investors (held-out).
+- Some share a director, officer or investment firm. The firms with stakes on both sides include Platinum Equity (Verra Mobility and Ryerson) and Apollo
+  (Athene, Genco and Lucky Strike with Vistra). These reports can be many years old.
+- Within tuning, Empire State Realty Trust and its operating partnership are closely related. Finding them shows the check works.
+- Limit: it can't see a tie that never appears in the SEC list, such as a subsidiary named only inside a 10-K. It will be run again on the new list.
