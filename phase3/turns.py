@@ -89,6 +89,19 @@ def wait(minutes: int) -> None:
         time.sleep(40)
 
 
+def until_done(work, minutes: int = 300) -> int:
+    """Wait for a free PC and do the work. If another program needs it back, wait again and continue."""
+    end = time.time() + minutes * 60
+    while (left := int((end - time.time()) / 60)) > 0:
+        wait(left)
+        print("Model free at", datetime.now().strftime("%H:%M"), flush=True)
+        try:
+            return work()
+        except Yield as e:
+            print(f"Paused: {e}", flush=True)
+    raise Yield(f"Not finished after {minutes} minutes")
+
+
 def server_on() -> bool:
     try:
         return requests.get("http://localhost:1234/v1/models", timeout=5).ok

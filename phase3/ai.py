@@ -145,22 +145,28 @@ def measure() -> int:
     found.sort(key=lambda x: x[:2])
     picks = [found[round(q * (len(found) - 1))] for q in (0.1, 0.5, 0.9, 1)]
     OUT.mkdir(parents=True, exist_ok=True)
-    rows, engine = [], turns.engine()
-    print("engine:", engine, flush=True)
+    engine, file = turns.engine(), OUT / "timing.json"
+    old = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+    rows = old["rows"] if (old.get("engine"), old.get("context")) == (engine, turns.CONTEXT) else []  # other settings, other speeds
+    done = {(r["company"], r["mode"]) for r in rows}
+    print("engine:", engine, "| already timed:", len(done), flush=True)
     with turns.model() as name:
         ask(name, "BALANCE SHEET\nB1 | Assets | 1 | 1", "quick")  # the first call also warms up the model
         for n, (size, company, report) in enumerate(picks):
             p = next(p for p in saved_plants(report.filing.accession)[n % 7:] if p.now)
             for mode in MODES:
+                if (company, mode) in done:
+                    continue
                 turns.check()
                 text, codes = as_text(report)
                 before = ask(name, text, mode)
                 with plant.planted(report, p):
                     after = ask(name, as_text(report)[0], mode)
+                turns.check()  # another program may have slowed these two down, so they aren't kept
                 rows.append({"company": company, "characters": size, "mode": mode, "kind": p.kind, "changed": p.label,
                              "unchanged": before, "planted": after, "result": judge(report, p, codes, before, after)})
                 print(f"{company[:28]:28} {mode:8} {before['seconds']:6}s {after['seconds']:6}s  {p.kind}: {rows[-1]['result']}", flush=True)
-                (OUT / "timing.json").write_text(json.dumps({"engine": engine, "tuning_characters": [f[0] for f in found], "rows": rows}, indent=1), encoding="utf-8")
+                file.write_text(json.dumps({"engine": engine, "context": turns.CONTEXT, "tuning_characters": [f[0] for f in found], "rows": rows}, indent=1), encoding="utf-8")
     report_time([f[0] for f in found], rows)
     return 0
 
@@ -178,6 +184,6 @@ def report_time(sizes: list[int], rows: list[dict]) -> None:
 
 if __name__ == "__main__":
     try:
-        sys.exit(measure() if sys.argv[1:] == ["time"] else "Use: python -m phase3.ai time")
+        sys.exit(turns.until_done(measure) if sys.argv[1:] == ["time"] else "Use: python -m phase3.ai time")
     except turns.Yield as e:
         sys.exit(f"Stopped: {e}")

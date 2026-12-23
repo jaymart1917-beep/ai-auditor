@@ -131,3 +131,17 @@ def test_the_server_is_only_stopped_if_this_started_it(monkeypatch, already_on, 
     with turns.server():
         assert on[0]
     assert seen == commands
+
+
+def test_interrupted_work_waits_and_continues(monkeypatch):
+    waits, tries = [], []
+    monkeypatch.setattr(turns, "wait", waits.append)
+
+    def work():
+        tries.append(1)
+        if len(tries) < 3:
+            raise turns.Yield("busy")
+        return 0
+
+    assert turns.until_done(work) == 0
+    assert len(waits) == len(tries) == 3
