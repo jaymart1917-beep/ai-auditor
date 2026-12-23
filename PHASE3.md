@@ -285,3 +285,43 @@ Sizes are unchanged: 72 tuning and 108 held-out, plus 20 and 40 corrected. Insur
 - The tuning plants are saved in `phase3/plants-tuning.csv` on the first run and reused, so every later run is scored on the same errors.
 - Real corrections are grouped by `phase3/groups.py`: it compares how much each total and its parts changed, using only totals made of the same lines in both filings.
 - `phase3/tune.py` stops if anything asks for a filing outside the tuning set.
+
+**2026-12-23, `checks-v2`, after tuning.** The starting score of `checks-v1` was saved first (tag `phase3-tuning-start`). It flagged 30 of the 72 tuning
+filings with no known corrections. Every flag was treated as our mistake until the filing's own pages showed otherwise. No rule names a company.
+The first 10 companies give the same results under both versions. Each change has a test, most with a case where a real error must still be caught.
+
+| Check | General cause fixed |
+|---|---|
+| 2 | Lines printed for a controlled entity are added, a line listed twice is counted once, and a part that isn't printed is left out |
+| 2 | A sign reversed in the company's own rule is read as printed, but only if the plain reading fails in every year |
+| 2 | A rule borrowed from another section that never fits is Couldn't check, not a flag |
+| All | Rounding allowance: four standard deviations when that is less than the worst case, which let errors hide in long lists |
+| 1, 2, 5 | A restated quarter in the balance sheet data is no longer read as a year end |
+| 3 | A second tag for noncontrolling interests, and one printed net income line is compared even if the two statements tag it differently |
+| 4 | Exchange rate lines and cash of discontinued operations printed outside the change in cash, closing cash printed once, cash of controlled entities |
+| 4 | New comparisons: cash lines listed again under the cash flow statement |
+| 5 | Reverse splits and splits stated in words, the first filing to round to thousands, last year's data missing its thousands, opposite tag signs |
+| 5 | New subtotals are looked through, a dropped line folded into another is recognized, both sides of the balance sheet grossed up equally |
+| 5 | Restatements, new accounting rules and discontinued operations the filing describes. A quote isn't enough: every subtotal using the line must add up in both filings |
+| 5 | A new line whose tag last year's notes used for a very different amount (off by more than half) is Couldn't check |
+
+Tried and removed because they hid real differences or planted errors: matching a changed line to any dropped line with the same amount, reading signs as printed
+in a single year, and letting an entity's line borrow its total's proof.
+
+**11 of 72 are still flagged.** Ten show a difference in the filing itself. "No known corrections" doesn't mean no inconsistencies.
+
+| Company | What the filing shows |
+|---|---|
+| Basanite | 2022 net loss is 4,971,799 on the income statement and 7,971,799 in the cash flow and equity statements |
+| AltEnergy | 2022 financing lines add up to 163,257, but the total printed is 162,257. 2022 net income also changed from last year's filing, with no reason found |
+| Lakeland | 2024 operating cash flow is 10 thousand off its lines. Two tags have a sign that doesn't match the page |
+| Solitron | 9 thousand moved from financing to operating cash flow with no reason given. The tax benefit's tag has the wrong sign |
+| CareView | 2022 operating expenses moved between lines, and other lines changed, with no reason given |
+| PAMT | 1.48 million moved from equipment to a business purchase, and taxes paid changed, with no reason given |
+| American Ocean Minerals | A 403,007 director pay line for 2022 is now blank |
+| Consolidated Water | Shares issued for services in 2022 changed from 521,016 to 877,298 |
+| Fortitude Gold | Other current liabilities for 2022 changed by 3 thousand with no reason given |
+| VitaNova | Taxes paid for the earlier year changed from none to 3,880 |
+| Athene | Ours: its balance sheet mixes entity lines in ways the checks can't fully read, so its disclosed accounting change isn't confirmed |
+
+These are tuning scores. The checks were adjusted on these same filings, so the held-out score will probably be lower.

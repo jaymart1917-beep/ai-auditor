@@ -96,6 +96,10 @@ def pick_columns(role: Role, facts, instant: bool) -> list[Context]:
                      if concept in concepts and not ctx.dims and (ctx.days == 0 if instant else _is_year(ctx)))
     if not counts:
         return []
+    if instant:  # a restated quarter can fill as much of the balance sheet as a year end does
+        years = {c for _, c in facts if not c.dims and _is_year(c)}
+        ends = {c.end for c in years} | {xbrl.opening_context(c).end for c in years} | {max(c.end for c in counts)}
+        counts = Counter({c: n for c, n in counts.items() if c.end in ends}) or counts
     floor = max(counts.values()) * 0.4
     return sorted((c for c, n in counts.items() if n >= floor), key=lambda c: c.end, reverse=True)
 

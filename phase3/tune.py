@@ -120,6 +120,26 @@ def score(rows: list[dict]) -> list[str]:
             lines.append(f"  {kind:15} caught {c['Caught']:3} of {real:3} ({c['Caught'] / max(real, 1):4.0%}), missed {c['Missed']:3}, "
                          f"couldn't check {c[plant.CANT]:3} | explained wrongly {sum(bool(p['wrongly_explained']) for p in mine):2}, "
                          f"wrong place {sum(bool(p['wrong_place']) for p in mine):2}, nothing planted {c[plant.NOTHING]}")
+    return lines + corrected(rows)
+
+
+def corrected(rows: list[dict]) -> list[str]:
+    """Corrected filings, in groups fixed before any check ran: phase3/labels.csv and phase3/groups-tuning.csv."""
+    with open(HERE / "groups-tuning.csv", encoding="utf-8") as f:
+        groups = {g["company"]: g for g in csv.DictReader(f)}
+    mine = [(groups[r["company"]], r) for r in rows if r["set"] != "tuning"]
+    lines = [f"corrected filings: {len(mine)}"]
+    early = [(g, r) for g, r in mine if g["changed_only_before_notice"] == "yes"]
+    rest = [(g, r) for g, r in mine if g["changed_only_before_notice"] != "yes"]
+    parts = [(f"{label}{' (' + group + ' what the checks test)' if group else ''}",
+              [r for g, r in rest if (g["label"], g["group"]) == (label, group)])
+             for label, group in sorted({(g["label"], g["group"]) for g, _ in rest})]
+    for name, found in [*parts, ("changed only before the notice, any label", [r for _, r in early])]:
+        for r in found:
+            flags = [str(x["check"]) for x in r.get("results", []) if x["label"] == "Needs review"]
+            r["flags"] = f"check {' and '.join(flags)}" if flags else ""
+        lines.append(f"  {name}: {sum(bool(r['flags']) for r in found)} of {len(found)} flagged"
+                     + "".join(f"\n      {r['company']}: {r['flags']}" for r in found if r["flags"]))
     return lines
 
 
