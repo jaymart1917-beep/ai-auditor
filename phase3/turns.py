@@ -62,6 +62,16 @@ def lms(*args: str, limit: int = 180) -> str:
     return _run([tool, *args], limit)
 
 
+def model_server_running() -> bool:
+    """A model can also be served without LM Studio's list showing it."""
+    return any("llama-server" in (p.info["name"] or "").lower() for p in psutil.process_iter(["name"]))
+
+
+def engine() -> str:
+    """The engine LM Studio uses, because speed depends on it."""
+    return " ".join(w.split()[0] for w in lms("runtime", "ls").splitlines() if "✓" in w) or "unknown"
+
+
 def loaded() -> list[dict]:
     text = lms("ps", "--json")
     return json.loads(text[text.index("["):]) if "[" in text else []
@@ -74,7 +84,7 @@ def wait(minutes: int) -> None:
     while quiet < 3:  # quiet for three checks in a row, so a short gap in the forecast isn't mistaken for its end
         if time.time() > end:
             raise Yield(f"Still busy after {minutes} minutes")
-        quiet = quiet + 1 if not near_nine() and not forecast_running() and not forecaster_in_use() and not loaded() else 0
+        quiet = quiet + 1 if not near_nine() and not forecast_running() and not forecaster_in_use() and not model_server_running() and not loaded() else 0
         time.sleep(40)
 
 

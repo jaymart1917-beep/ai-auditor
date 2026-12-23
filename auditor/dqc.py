@@ -80,6 +80,10 @@ class CouldNotRun(Exception):
     pass
 
 
+class LowMemory(CouldNotRun):
+    """Other programs left too little memory. That says nothing about the filing, so it can be run again."""
+
+
 def missing_sec_files(year: int) -> list[str]:
     """SEC files the FASB taxonomy needs that aren't downloaded. Without them, Arelle reloads everything for
     every rule until memory runs out."""
@@ -98,7 +102,7 @@ def _engine(command: list[str], screen: Path) -> None:
         # Some rules import helpers that ship beside the plug-in.
         env = os.environ | {"PYTHONPATH": str(TOOLS / "xule-plugin")}
         process = psutil.Popen(command, stdout=out, stderr=subprocess.STDOUT, env=env)
-    why = ""
+    why, kind = "", CouldNotRun
     while process.poll() is None:
         time.sleep(1)
         try:
@@ -108,6 +112,7 @@ def _engine(command: list[str], screen: Path) -> None:
             continue
         if used > MAX_MEMORY or psutil.virtual_memory().available < KEEP_FREE:
             why = f"Stopped at {used / 2**30:.1f} GB to protect the computer's memory"
+            kind = CouldNotRun if used > MAX_MEMORY else LowMemory
         elif time.time() - started > MAX_SECONDS:
             why = f"Stopped after {MAX_SECONDS} seconds"
         if why:
@@ -116,7 +121,7 @@ def _engine(command: list[str], screen: Path) -> None:
                     p.kill()
                 except psutil.NoSuchProcess:
                     pass
-            raise CouldNotRun(why)
+            raise kind(why)
 
 
 def run(instance: Path, year: int, only: str = "") -> tuple[list[dict], list[str]]:

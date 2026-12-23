@@ -97,3 +97,27 @@ def test_any_program_of_the_forecaster_counts(monkeypatch, command, busy):
     program = type("P", (), {"info": {"exe": command[0], "cmdline": command}})()
     monkeypatch.setattr(turns.psutil, "process_iter", lambda fields: [program])
     assert turns.forecaster_in_use() is busy
+
+
+def test_a_run_stopped_by_other_programs_is_tried_again(monkeypatch):
+    monkeypatch.setattr(turns, "check", lambda: None)
+    monkeypatch.setattr(dqc_tune, "ROOM", 0)
+    monkeypatch.setattr(dqc_tune, "SETTLE", 0)
+    tries = []
+
+    def run(works_on):
+        tries.append(1)
+        if len(tries) < works_on:
+            raise dqc.LowMemory("low")
+        return "done"
+
+    assert dqc_tune.when_there_is_room(lambda: run(2)) == "done"
+    tries.clear()
+    with pytest.raises(turns.Yield):  # stops the batch and saves nothing for this filing
+        dqc_tune.when_there_is_room(lambda: run(9))
+    assert len(tries) == 3
+
+
+def test_the_engine_in_use_is_recorded(monkeypatch):
+    monkeypatch.setattr(turns, "lms", lambda *a: "LLM ENGINE  SELECTED\nvulkan@2.90.0   ✓   GGUF\nvulkan@2.89.0       GGUF")
+    assert turns.engine() == "vulkan@2.90.0"

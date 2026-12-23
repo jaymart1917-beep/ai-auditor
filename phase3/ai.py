@@ -144,7 +144,8 @@ def measure() -> int:
     found.sort(key=lambda x: x[:2])
     picks = [found[round(q * (len(found) - 1))] for q in (0.1, 0.5, 0.9, 1)]
     OUT.mkdir(parents=True, exist_ok=True)
-    rows = []
+    rows, engine = [], turns.engine()
+    print("engine:", engine, flush=True)
     with turns.model() as name:
         ask(name, "BALANCE SHEET\nB1 | Assets | 1 | 1", "quick")  # the first call also warms up the model
         for n, (size, company, report) in enumerate(picks):
@@ -158,7 +159,7 @@ def measure() -> int:
                 rows.append({"company": company, "characters": size, "mode": mode, "kind": p.kind, "changed": p.label,
                              "unchanged": before, "planted": after, "result": judge(report, p, codes, before, after)})
                 print(f"{company[:28]:28} {mode:8} {before['seconds']:6}s {after['seconds']:6}s  {p.kind}: {rows[-1]['result']}", flush=True)
-                (OUT / "timing.json").write_text(json.dumps({"tuning_characters": [f[0] for f in found], "rows": rows}, indent=1), encoding="utf-8")
+                (OUT / "timing.json").write_text(json.dumps({"engine": engine, "tuning_characters": [f[0] for f in found], "rows": rows}, indent=1), encoding="utf-8")
     report_time([f[0] for f in found], rows)
     return 0
 

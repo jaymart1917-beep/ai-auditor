@@ -15,9 +15,12 @@ import json
 import re
 import shutil
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+
+import psutil
 
 from auditor import dqc
 from auditor.edgar import DATA
@@ -27,6 +30,9 @@ from .choose import HERE
 from .tune import TuningOnly, filing, saved_plants, tuning
 
 OUT = DATA / "phase3" / "dqc"
+ROOM = dqc.KEEP_FREE + int(3.5 * 2**30)  # a run needs about 3 GB
+SETTLE = 40  # seconds for a new run to reach most of its size
+STARTING, POOL = threading.Lock(), ThreadPoolExecutor(2)
 NUMBER_RULES = HERE / "dqc-number-rules.csv"  # chosen from the rules' own wording, before any result on these filings
 
 
@@ -85,12 +91,31 @@ def prepare(company: dict, p: plant.Plant | None) -> tuple[Path, int]:
     return copy, year
 
 
+def when_there_is_room(run, tries: int = 3):
+    """Start only with enough free memory, and try again if other programs then take it."""
+    for left in reversed(range(tries)):
+        end = time.time() + 1800
+        with STARTING:  # one at a time, so two runs don't count the same free memory
+            while psutil.virtual_memory().available < ROOM:
+                if time.time() > end:
+                    raise turns.Yield("Too little free memory for 30 minutes")
+                time.sleep(10)
+            turns.check()
+            running = POOL.submit(run)
+            time.sleep(SETTLE)
+        try:
+            return running.result()
+        except dqc.LowMemory as e:
+            if not left:
+                raise turns.Yield(f"{e}, {tries} times") from None
+
+
 def one(what: str, company: dict, p: plant.Plant | None, rules: str) -> dict:
     turns.check()
     started, out = time.time(), {"company": company["company"], "plant": vars(p) if p else None}
     try:
         instance, year = prepare(company, p)
-        findings, failed = dqc.run(instance, year, rules)
+        findings, failed = when_there_is_room(lambda: dqc.run(instance, year, rules))
         out |= {"year": year, "findings": findings, "rules_that_failed": failed}
     except (dqc.CouldNotRun, ValueError) as e:
         out["could_not_run"] = str(e)
@@ -104,7 +129,7 @@ def main(what: str) -> int:
     if todo:
         dqc.setup(TuningOnly(), {2023, 2024})
     print(f"{what}: {len(todo)} to run", flush=True)
-    with ThreadPoolExecutor(2) as pool:  # each run needs about 3 GB
+    with ThreadPoolExecutor(2) as pool:
         running = {pool.submit(one, what, c, p, rules): a for a, c, p in todo}
         for n, done in enumerate(as_completed(running), 1):
             try:
