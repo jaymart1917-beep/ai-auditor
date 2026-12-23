@@ -62,6 +62,17 @@ Code decides this. The AI plays no part.
 flagged 802 of 858. Of the 56 misses, 42 were about the size of rounding. These are the same filings the checks were
 built on, so expect lower numbers in Phase 3.
 
+### What the DQC rules added
+Rules v31.0.9 ran in full on 9 of the 10 filings. Apple uses the 2026 rules, which need SEC reference files not yet downloaded.
+- 38 findings. 35 are about how data was tagged, not about numbers that don't add up.
+- 3 compare numbers. Two are Prologis's partnership earnings per unit: the rule used income before Class A's share. With the
+  common-unit income the filing reports, both match (3.30 and 4.02). One is Duke Energy: a 4M total made of a single
+  4M part, which the rule expects to be larger. None is an inconsistency.
+- So DQC isn't automatically right. Its findings get the same "assume it's a mistake first" review, and tagging findings
+  should be shown apart from number inconsistencies.
+- Overlap: DQC_0004 covers check 1, and DQC_0118/0126 cover check 2 for the current year only. On changed copies of CVR's data they
+  caught all three planted errors. My checks add prior years to check 2, plus checks 3, 4 and 5. Phase 3 will measure the difference.
+
 ### What "passes" means
 All five checks run on all 10 companies, every flag has been checked by hand against the filing, and no flag turned out
 to be a mistake in this tool.

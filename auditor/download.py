@@ -1,6 +1,7 @@
 """Downloads this year's and last year's 10-K for the Phase 2 companies. Safe to run again: it only fetches what is missing."""
 from __future__ import annotations
 
+import re
 import sys
 import time
 from urllib.parse import urljoin, urlsplit
@@ -17,6 +18,11 @@ def taxonomy_seeds(year: int) -> list[str]:
     """SEC reference files the DQC rules open, besides those each filing names itself."""
     parts = ("cyd", "ecd", "exch", "naics", "sic", "stpr", "currency", "country", "dei")
     return [f"https://{SEC_TAXONOMY}/{p}/{year}/{p}-{kind}{year}.xsd" for p in parts for kind in ("", "entire-")]
+
+
+def reference_years(urls: set[str]) -> set[int]:
+    """The rule years the filings themselves use, so a new year is never missed."""
+    return {int(y) for u in urls for y in re.findall(r"/(20\d\d)/", u)}
 
 
 def references(url: str, body: bytes) -> set[str]:
@@ -90,7 +96,7 @@ def main() -> int:
                 break
     log("Shared SEC reference files")
     try:
-        for year in (2024, 2025):
+        for year in reference_years(taxonomies):
             taxonomies |= set(taxonomy_seeds(year))
         log(f"    {fetch_taxonomies(edgar, taxonomies, log)} files")
     except Exception as e:

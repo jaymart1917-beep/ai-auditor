@@ -1,4 +1,9 @@
+aniso8601==10.0.1
 arelle-release==2.49.0
+ijson==3.6.0
 lxml==6.2.1
+numpy==2.4.6
+psutil==7.2.2
+pyparsing==3.3.4
 pytest==9.2.0
 requests==2.34.2
