@@ -174,8 +174,8 @@ A line that none of these covers, such as cash paid for interest, can only be mi
 - FinVerBench is a separate side test after this one, because DQC can't run on it.
 
 ## 9. Disk space
-Before downloading, the program counts the zip, the size of its files if unzipped, and about 17 GB for up to 540 filings and their working
-copies. It stops unless 50 GB would still be free. After the download it repeats this with the zip's exact unzipped size. The zip is read without unzipping it.
+Before downloading, the program counts the zip, the size of its files if unzipped, and about 20 GB for up to 540 filings, their working
+copies and the number summaries. It stops unless 50 GB would still be free. After the download it repeats this with the zip's exact unzipped size. The zip is read without unzipping it.
 
 ## Changes to this plan
 **2026-12-23, before any Phase 3 download.** Asked for by the project owner:
