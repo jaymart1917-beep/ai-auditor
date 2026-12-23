@@ -1,0 +1,181 @@
+set,industry,size,filled_group,cik,ticker,company,sic,sic_name,period,filed,accession,prior_accession
+tuning,Health,Large,Large,1682852,MRNA,"Moderna, Inc.",2836,"Biological Products, (No Diagnostic Substances)",2023-12-31,2024-02-23,0001682852-24-000015,0001682852-23-000011
+tuning,Health,Large,Large,1297184,AMPH,"Amphastar Pharmaceuticals, Inc.",2834,Pharmaceutical Preparations,2023-12-31,2024-02-29,0001297184-24-000009,0001297184-23-000019
+held-out,Health,Large,Large,1816736,IRON,"Disc Medicine, Inc.",2834,Pharmaceutical Preparations,2023-12-31,2024-03-21,0000950170-24-034432,0000950170-23-011139
+held-out,Health,Large,Large,899460,MNKD,MANNKIND CORP,2834,Pharmaceutical Preparations,2023-12-31,2024-02-27,0000950170-24-021423,0001564590-23-002309
+held-out,Health,Large,Large,1438133,TNDM,TANDEM DIABETES CARE INC,3841,Surgical & Medical Instruments & Apparatus,2023-12-31,2024-02-21,0001438133-24-000028,0001438133-23-000031
+tuning,Health,Accelerated,Accelerated,1425450,KIDS,ORTHOPEDIATRICS CORP,3841,Surgical & Medical Instruments & Apparatus,2023-12-31,2024-03-08,0001425450-24-000013,0001425450-23-000024
+tuning,Health,Accelerated,Accelerated,798081,LAKE,LAKELAND INDUSTRIES INC,3842,"Orthopedic, Prosthetic & Surgical Appliances & Supplies",2024-01-31,2024-04-11,0001654954-24-004465,0001654954-23-004860
+held-out,Health,Accelerated,Accelerated,1034842,RIGL,RIGEL PHARMACEUTICALS INC,2834,Pharmaceutical Preparations,2023-12-31,2024-03-05,0001558370-24-002475,0001558370-23-003035
+held-out,Health,Accelerated,Accelerated,1819253,BTMD,biote Corp.,2833,Medicinal Chemicals & Botanical Products,2023-12-31,2024-03-15,0000950170-24-032101,0000950170-23-010664
+held-out,Health,Accelerated,Accelerated,1347178,VNDA,Vanda Pharmaceuticals Inc.,2834,Pharmaceutical Preparations,2023-12-31,2024-02-08,0001628280-24-003785,0001628280-23-002857
+tuning,Health,Small,Small,1661059,AVRX,"Avere Therapeutics, Inc.",2834,Pharmaceutical Preparations,2023-12-31,2024-03-21,0001558370-24-003672,0001558370-23-002698
+tuning,Health,Small,Small,719135,APYX,Apyx Medical Corp,3841,Surgical & Medical Instruments & Apparatus,2023-12-31,2024-03-21,0000719135-24-000016,0000719135-23-000018
+held-out,Health,Small,Small,1623526,STOK,"Stoke Therapeutics, Inc.",2834,Pharmaceutical Preparations,2023-12-31,2024-03-25,0000950170-24-035912,0001564590-23-003175
+held-out,Health,Small,Small,1799448,ALGS,"Aligos Therapeutics, Inc.",2836,"Biological Products, (No Diagnostic Substances)",2023-12-31,2024-03-12,0000950170-24-029953,0000950170-23-007033
+held-out,Health,Small,Small,1590877,RGNX,REGENXBIO Inc.,2836,"Biological Products, (No Diagnostic Substances)",2023-12-31,2024-02-27,0000950170-24-021161,0000950170-23-005085
+tuning,Technology,Large,Large,912093,VIAV,VIAVI SOLUTIONS INC.,3674,Semiconductors & Related Devices,2024-06-29,2024-08-16,0000912093-24-000063,0000912093-23-000037
+tuning,Technology,Large,Large,69633,NSSC,"NAPCO SECURITY TECHNOLOGIES, INC",3669,"Communications Equipment, NEC",2024-06-30,2024-08-29,0001558370-24-012547,0001558370-23-015591
+held-out,Technology,Large,Large,1582961,DOCN,"DigitalOcean Holdings, Inc.",7370,"Services-Computer Programming, Data Processing, Etc.",2023-12-31,2024-02-21,0001582961-24-000031,0001582961-23-000009
+held-out,Technology,Large,Large,6951,AMAT,APPLIED MATERIALS INC /DE,3674,Semiconductors & Related Devices,2024-10-27,2024-12-13,0000006951-24-000044,0000006951-23-000041
+held-out,Technology,Large,Large,1116942,TTMI,TTM TECHNOLOGIES INC,3672,Printed Circuit Boards,2024-01-01,2024-02-27,0000950170-24-021098,0000950170-23-005994
+tuning,Technology,Accelerated,Accelerated,1493761,TBCH,Turtle Beach Corp,3669,"Communications Equipment, NEC",2023-12-31,2024-03-13,0000950170-24-030883,0000950170-23-010660
+tuning,Technology,Accelerated,Accelerated,1454938,TEAD,Teads Holding Co.,7370,"Services-Computer Programming, Data Processing, Etc.",2023-12-31,2024-03-08,0001454938-24-000024,0001454938-23-000029
+held-out,Technology,Accelerated,Accelerated,1823878,MYPS,"PLAYSTUDIOS, Inc.",7372,Services-Prepackaged Software,2023-12-31,2024-03-12,0001823878-24-000005,0001823878-23-000015
+held-out,Technology,Accelerated,Accelerated,1606757,KE,"Kimball Electronics, Inc.",3672,Printed Circuit Boards,2024-06-30,2024-08-23,0001606757-24-000024,0001606757-23-000033
+held-out,Technology,Accelerated,Accelerated,1044777,OSPN,OneSpan Inc.,7373,Services-Computer Integrated Systems Design,2023-12-31,2024-03-06,0001628280-24-009466,0001628280-23-005639
+tuning,Technology,Small,Small,91668,SODI,SOLITRON DEVICES INC,3674,Semiconductors & Related Devices,2024-02-29,2024-07-12,0001654954-24-008904,0001654954-23-008351
+tuning,Technology,Small,Small,1377149,CRVW,CareView Communications Inc,3663,Radio & Tv Broadcasting & Communications Equipment,2023-12-31,2024-03-29,0001999371-24-004190,0001839882-23-013128
+held-out,Technology,Small,Small,1801602,SBIG,"SBIG Holdings, Inc.",7371,Services-Computer Programming Services,2023-12-31,2024-04-01,0001628280-24-013998,0001801602-23-000028
+held-out,Technology,Small,Small,802257,MITI,"Mitesco, Inc.",7370,"Services-Computer Programming, Data Processing, Etc.",2023-12-31,2024-04-16,0001185185-24-000401,0001185185-23-000727
+held-out,Technology,Small,Small,1630212,CHGA,Change Agents Corporation.,7371,Services-Computer Programming Services,2023-12-31,2024-04-15,0001213900-24-033023,0001213900-23-024687
+tuning,Energy and mining,Large,Large,1104485,NOG,"NORTHERN OIL & GAS, INC.",1311,Crude Petroleum & Natural Gas,2023-12-31,2024-02-23,0001104485-24-000045,0001104485-23-000041
+tuning,Energy and mining,Large,Large,33213,EQT,EQT Corp,1311,Crude Petroleum & Natural Gas,2023-12-31,2024-02-14,0000033213-24-000008,0000033213-23-000008
+held-out,Energy and mining,Large,Large,1694028,LBRT,Liberty Energy Inc.,1389,"Oil & Gas Field Services, NEC",2023-12-31,2024-02-09,0001694028-24-000006,0001694028-23-000010
+held-out,Energy and mining,Large,Large,1172358,DMLP,"DORCHESTER MINERALS, L.P.",1311,Crude Petroleum & Natural Gas,2023-12-31,2024-02-22,0001437749-24-005193,0001437749-23-004361
+held-out,Energy and mining,Large,Large,1001838,SCCO,SOUTHERN COPPER CORP/,1000,Metal Mining,2023-12-31,2024-02-29,0001558370-24-002119,0001558370-23-002328
+tuning,Energy and mining,Accelerated,Accelerated,1273441,GTE,GRAN TIERRA ENERGY INC.,1311,Crude Petroleum & Natural Gas,2023-12-31,2024-02-20,0001273441-24-000006,0001273441-23-000005
+tuning,Energy and mining,Accelerated,Accelerated,742278,RES,RPC INC,1389,"Oil & Gas Field Services, NEC",2023-12-31,2024-02-28,0001558370-24-001993,0001558370-23-002171
+held-out,Energy and mining,Accelerated,Accelerated,1163739,NBR,NABORS INDUSTRIES LTD,1381,Drilling Oil & Gas Wells,2023-12-31,2024-02-12,0001558370-24-000973,0001558370-23-001064
+held-out,Energy and mining,Accelerated,Accelerated,1084991,NGS,NATURAL GAS SERVICES GROUP INC,1389,"Oil & Gas Field Services, NEC",2023-12-31,2024-04-01,0001084991-24-000017,0001084991-23-000032
+held-out,Energy and mining,Accelerated,Accelerated,1001614,REPX,"Riley Exploration Permian, Inc.",1311,Crude Petroleum & Natural Gas,2023-12-31,2024-03-06,0001001614-24-000010,0001001614-23-000011
+tuning,Energy and mining,Small,Small,1828377,FTCO,Fortitude Gold Corp,1040,Gold and Silver Ores,2023-12-31,2024-02-27,0001558370-24-001834,0001558370-23-002344
+tuning,Energy and mining,Small,Small,1006655,EPM,EVOLUTION PETROLEUM CORP,1311,Crude Petroleum & Natural Gas,2024-06-30,2024-09-11,0001558370-24-012740,0001558370-23-015706
+held-out,Energy and mining,Small,Small,793306,BDCO,BLUE DOLPHIN ENERGY CO,1311,Crude Petroleum & Natural Gas,2023-12-31,2024-04-01,0001437749-24-010434,0001654954-23-004195
+held-out,Energy and mining,Small,Small,1408146,SCYYF,SCANDIUM INTERNATIONAL MINING CORP.,1000,Metal Mining,2023-12-31,2024-04-01,0001437749-24-010242,0001654954-23-002495
+held-out,Energy and mining,Small,Small,775057,ALTX,ALTEX INDUSTRIES INC,1311,Crude Petroleum & Natural Gas,2024-09-30,2024-11-29,0001096906-24-002215,0001096906-23-002389
+tuning,Construction and real estate,Large,Large,1541401,ESRT,"Empire State Realty Trust, Inc.",6798,Real Estate Investment Trusts,2023-12-31,2024-02-28,0001628280-24-007642,0001628280-23-005408
+tuning,Construction and real estate,Large,Large,1424182,BNL,"Broadstone Net Lease, Inc.",6798,Real Estate Investment Trusts,2023-12-31,2024-02-22,0000950170-24-018725,0000950170-23-004115
+held-out,Construction and real estate,Large,Large,922864,AIV,APARTMENT INVESTMENT & MANAGEMENT CO,6798,Real Estate Investment Trusts,2023-12-31,2024-02-26,0000950170-24-020232,0000950170-23-004699
+held-out,Construction and real estate,Large,Large,826675,DX,DYNEX CAPITAL INC,6798,Real Estate Investment Trusts,2023-12-31,2024-02-26,0000826675-24-000011,0000826675-23-000023
+held-out,Construction and real estate,Large,Large,1035983,FIX,COMFORT SYSTEMS USA INC,1731,Electrical Work,2023-12-31,2024-02-22,0001558370-24-001529,0001558370-23-001757
+tuning,Construction and real estate,Accelerated,Accelerated,1514281,MITT,"TPG Mortgage Investment Trust, Inc.",6798,Real Estate Investment Trusts,2023-12-31,2024-03-11,0001514281-24-000033,0001514281-23-000020
+tuning,Construction and real estate,Accelerated,Accelerated,1553079,ESBA,"Empire State Realty OP, L.P.",6798,Real Estate Investment Trusts,2023-12-31,2024-02-28,0001628280-24-007675,0001628280-23-005414
+held-out,Construction and real estate,Accelerated,Accelerated,3499,ALX,ALEXANDERS INC,6798,Real Estate Investment Trusts,2023-12-31,2024-02-12,0000003499-24-000007,0000003499-23-000005
+held-out,Construction and real estate,Accelerated,Accelerated,1402829,ORN,Orion Group Holdings Inc,1600,Heavy Construction Other Than Bldg Const - Contractors,2023-12-31,2024-03-01,0001402829-24-000015,0001402829-23-000010
+held-out,Construction and real estate,Accelerated,Accelerated,1878897,DOUG,Douglas Elliman Inc.,6531,Real Estate Agents & Managers (For Others),2023-12-31,2024-03-08,0001878897-24-000014,0001878897-23-000005
+tuning,Construction and real estate,Small,Small,69422,INTG,INTERGROUP CORP,6513,Operators of  Apartment Buildings,2024-06-30,2024-10-01,0001493152-24-038852,0001493152-23-037253
+tuning,Construction and real estate,Small,Small,1550913,MKZR,"MacKenzie Realty Capital, Inc.",6798,Real Estate Investment Trusts,2024-06-30,2024-09-27,0001140361-24-042226,0001140361-23-045708
+held-out,Construction and real estate,Small,Small,1561032,NHP,"National Healthcare Properties, Inc.",6798,Real Estate Investment Trusts,2023-12-31,2024-03-15,0001561032-24-000007,0001561032-23-000003
+held-out,Construction and real estate,Small,Small,352991,AOXY,ADVANCED OXYGEN TECHNOLOGIES INC,6500,Real Estate,2024-06-30,2024-09-17,0001477932-24-005762,0001477932-23-006462
+held-out,Construction and real estate,Small,Small,1174891,GEDC,"TerraVolt Holdings, Inc.",6798,Real Estate Investment Trusts,2023-12-31,2024-04-09,0001493152-24-014061,0001493152-23-012482
+tuning,Food and consumer goods,Large,Large,57515,MZTI,MARZETTI CO,2030,"Canned, Frozen & Preservd Fruit, Veg & Food Specialties",2024-06-30,2024-08-22,0000057515-24-000020,0000057515-23-000017
+tuning,Food and consumer goods,Large,Large,1672013,GOLF,Acushnet Holdings Corp.,3949,"Sporting & Athletic Goods, NEC",2023-12-31,2024-02-29,0001672013-24-000008,0001672013-23-000011
+held-out,Food and consumer goods,Large,Large,913241,SHOO,"STEVEN MADDEN, LTD.",3140,"Footwear, (No Rubber)",2023-12-31,2024-03-04,0001628280-24-008331,0001628280-23-005774
+held-out,Food and consumer goods,Large,Large,14693,BF-B,BROWN FORMAN CORP,2080,Beverages,2024-04-30,2024-06-14,0000014693-24-000086,0000014693-23-000074
+held-out,Food and consumer goods,Large,Large,46080,HAS,"HASBRO, INC.",3944,"Games, Toys & Children's Vehicles (No Dolls & Bicycles)",2023-12-31,2024-02-28,0000046080-24-000034,0000046080-23-000017
+tuning,Food and consumer goods,Accelerated,Accelerated,1520358,MAMA,"Mama's Creations, Inc.",2013,Sausages & Other Prepared Meat Products,2024-01-31,2024-04-24,0001628280-24-017645,0001493152-23-013663
+tuning,Food and consumer goods,Accelerated,Accelerated,75288,OXM,OXFORD INDUSTRIES INC,2320,"Men's & Boys' Furnishgs, Work Clothg, & Allied Garments",2024-02-03,2024-04-01,0000075288-24-000003,0000075288-23-000005
+held-out,Food and consumer goods,Accelerated,Accelerated,1077688,HOFT,HOOKER FURNISHINGS Corp,2510,Household Furniture,2024-01-28,2024-04-12,0001185185-24-000378,0001185185-23-000346
+held-out,Food and consumer goods,Accelerated,Accelerated,895456,RCKY,"ROCKY BRANDS, INC.",3140,"Footwear, (No Rubber)",2023-12-31,2024-03-15,0001437749-24-007987,0001437749-23-006169
+held-out,Food and consumer goods,Accelerated,Accelerated,37472,FLXS,FLEXSTEEL INDUSTRIES INC,2510,Household Furniture,2024-06-30,2024-08-30,0000950170-24-102402,0000037472-23-000024
+tuning,Food and consumer goods,Small,Small,1650696,LSF,"Laird Superfood, Inc.",2000,Food and Kindred Products,2023-12-31,2024-03-13,0001437749-24-007658,0000950170-23-008473
+tuning,Food and consumer goods,Small,Small,1448705,BASA,"BASANITE, INC.",3990,Miscellaneous Manufacturing Industries,2023-12-31,2024-04-15,0001079973-24-000548,0001553350-23-000282
+held-out,Food and consumer goods,Small,Small,1643953,PRPL,"Purple Innovation, Inc.",2510,Household Furniture,2023-12-31,2024-03-12,0001213900-24-021861,0001213900-23-021852
+held-out,Food and consumer goods,Small,Small,888981,NNUP,NOCOPI TECHNOLOGIES INC/MD/,3944,"Games, Toys & Children's Vehicles (No Dolls & Bicycles)",2023-12-31,2024-03-25,0001079973-24-000431,0001553350-23-000229
+held-out,Food and consumer goods,Small,Small,1083522,JSDA,JONES SODA CO.,2080,Beverages,2023-12-31,2024-04-01,0001437749-24-010422,0001437749-23-008382
+tuning,Industrial,Large,Large,868780,DORM,"Dorman Products, Inc.",3714,Motor Vehicle Parts & Accessories,2023-12-31,2024-02-28,0000868780-24-000011,0001628280-23-005712
+tuning,Industrial,Large,Large,313616,DHR,DANAHER CORP /DE/,3823,"Industrial Instruments For Measurement, Display, and Control",2023-12-31,2024-02-21,0000313616-24-000052,0000313616-23-000087
+held-out,Industrial,Large,Large,1514705,SXC,"SunCoke Energy, Inc.",3312,"Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",2023-12-31,2024-02-22,0001514705-24-000005,0001514705-23-000003
+held-out,Industrial,Large,Large,1598428,MTUS,Metallus Inc.,3312,"Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",2023-12-31,2024-02-28,0000950170-24-022078,0000950170-23-004348
+held-out,Industrial,Large,Large,8818,AVY,Avery Dennison Corp,2670,Converted Paper & Paperboard Prods (No Contaners/Boxes),2023-12-30,2024-02-21,0000008818-24-000003,0000008818-23-000002
+tuning,Industrial,Accelerated,Accelerated,1481792,QUAD,"Quad/Graphics, Inc.",2750,Commercial Printing,2023-12-31,2024-02-22,0001481792-24-000007,0001481792-23-000012
+tuning,Industrial,Accelerated,Accelerated,924822,MLR,MILLER INDUSTRIES INC /TN/,3713,Truck & Bus Bodies,2023-12-31,2024-03-06,0001558370-24-002625,0001558370-23-003178
+held-out,Industrial,Accelerated,Accelerated,1309402,GPRE,Green Plains Inc.,2860,Industrial Organic Chemicals,2023-12-31,2024-02-09,0001309402-24-000023,0001309402-23-000012
+held-out,Industrial,Accelerated,Accelerated,60714,LXU,"LSB INDUSTRIES, INC.",2810,Industrial Inorganic Chemicals,2023-12-31,2024-03-06,0000950170-24-027144,0000950170-23-004101
+held-out,Industrial,Accelerated,Accelerated,5981,AVD,AMERICAN VANGUARD CORP,2870,Agricultural Chemicals,2023-12-31,2024-03-28,0000950170-24-037524,0000950170-23-008438
+tuning,Industrial,Small,Small,1852016,AEAE,AltEnergy Acquisition Corp,3714,Motor Vehicle Parts & Accessories,2023-12-31,2024-04-16,0001193125-24-097784,0001193125-23-097972
+tuning,Industrial,Small,Small,1006028,PURE,"PURE BIOSCIENCE, INC.",2890,Miscellaneous Chemical Products,2024-07-31,2024-10-29,0001493152-24-042939,0001493152-23-038673
+held-out,Industrial,Small,Small,1622345,POLA,"Polar Power, Inc.",3690,"Miscellaneous Electrical Machinery, Equipment & Supplies",2023-12-31,2024-04-01,0001493152-24-012355,0001493152-23-010248
+held-out,Industrial,Small,Small,1808805,NAUT,"Nautilus Biotechnology, Inc.",3826,Laboratory Analytical Instruments,2023-12-31,2024-02-28,0001808805-24-000005,0001808805-23-000011
+held-out,Industrial,Small,Small,1549084,CHRN,ChronoScale Holdings Corp,3569,"General Industrial Machinery & Equipment, NEC",2023-12-31,2024-03-04,0001437749-24-006423,0001549084-23-000011
+tuning,Transport and communications,Large,Large,1682745,VRRM,VERRA MOBILITY Corp,4700,Transportation Services,2023-12-31,2024-02-29,0000950170-24-023271,0000950170-23-005603
+tuning,Transport and communications,Large,Large,1754301,FOXA,Fox Corp,4833,Television Broadcasting Stations,2024-06-30,2024-08-08,0001628280-24-036123,0001628280-23-029065
+held-out,Transport and communications,Large,Large,1084048,ZD,"ZIFF DAVIS, INC.",4822,Telegraph & Other Message Communications,2023-12-31,2024-02-26,0001084048-24-000013,0001084048-23-000010
+held-out,Transport and communications,Large,Large,894405,ARCB,ARCBEST CORP /TX/,4213,Trucking (No Local),2023-12-31,2024-02-23,0001558370-24-001622,0001558370-23-002053
+held-out,Transport and communications,Large,Large,746515,EXPD,EXPEDITORS INTERNATIONAL OF WASHINGTON INC,4731,Arrangement of  Transportation of  Freight & Cargo,2023-12-31,2024-02-23,0000950170-24-019394,0000950170-23-005412
+tuning,Transport and communications,Accelerated,Accelerated,798287,PAMT,PAMT CORP,4213,Trucking (No Local),2023-12-31,2024-03-13,0001437749-24-007638,0001437749-23-006150
+tuning,Transport and communications,Accelerated,Accelerated,1326200,GNK,GENCO SHIPPING & TRADING LTD,4412,Deep Sea Foreign Transportation of  Freight,2023-12-31,2024-02-27,0001558370-24-001857,0001558370-23-001781
+held-out,Transport and communications,Accelerated,Accelerated,1779128,SRTA,"Strata Critical Medical, Inc.",4700,Transportation Services,2023-12-31,2024-03-12,0001779128-24-000015,0001779128-23-000029
+held-out,Transport and communications,Accelerated,Accelerated,1690334,SMHI,SEACOR Marine Holdings Inc.,4412,Deep Sea Foreign Transportation of  Freight,2023-12-31,2024-02-29,0000950170-24-023158,0000950170-23-006257
+held-out,Transport and communications,Accelerated,Accelerated,1171155,RLGT,"RADIANT LOGISTICS, INC",4731,Arrangement of  Transportation of  Freight & Cargo,2024-06-30,2024-09-12,0000950170-24-105991,0000950170-23-047958
+tuning,Transport and communications,Small,Small,798528,AOMC,American Ocean Minerals Corp,4400,Water Transportation,2023-12-31,2024-05-17,0001193125-24-141624,0000950170-23-011378
+tuning,Transport and communications,Small,Small,845819,KTEL,"KonaTel, Inc.",4899,"Communications Services, NEC",2023-12-31,2024-04-01,0001515971-24-000035,0001515971-23-000048
+held-out,Transport and communications,Small,Small,810332,RJET,REPUBLIC AIRWAYS HOLDINGS INC.,4512,"Air Transportation, Scheduled",2023-09-30,2024-01-26,0000950170-24-007799,0001564590-22-039954
+held-out,Transport and communications,Small,Small,1852019,,IX Acquisition Corp.,4899,"Communications Services, NEC",2023-12-31,2024-03-28,0001410578-24-000324,0001410578-23-000702
+held-out,Transport and communications,Small,Small,1560143,WYTC,WYTEC INTERNATIONAL INC,4822,Telegraph & Other Message Communications,2023-12-31,2024-03-29,0001683168-24-001864,0001683168-23-005497
+tuning,Utilities,Large,Large,1692787,KNTK,Kinetik Holdings Inc.,4922,Natural Gas Transmission,2023-12-31,2024-03-05,0001692787-24-000011,0001692787-23-000009
+tuning,Utilities,Large,Large,92122,SO,SOUTHERN CO,4911,Electric Services,2023-12-31,2024-02-15,0000092122-24-000009,0000092122-23-000012
+held-out,Utilities,Large,Large,1587732,OGS,"ONE Gas, Inc.",4924,Natural Gas Distribution,2023-12-31,2024-02-22,0001587732-24-000013,0001587732-23-000015
+held-out,Utilities,Large,Large,1603145,XIFR,"XPLR Infrastructure, LP",4911,Electric Services,2023-12-31,2024-02-21,0001603145-24-000005,0001603145-23-000005
+held-out,Utilities,Large,Large,1692819,VST,Vistra Corp.,4911,Electric Services,2023-12-31,2024-02-29,0001692819-24-000012,0001692819-23-000005
+tuning,Utilities,Accelerated,Accelerated,928340,CWCO,Consolidated Water Co. Ltd.,4941,Water Supply,2023-12-31,2024-03-27,0001558370-24-004095,0001558370-23-005147
+tuning,Utilities,Accelerated,Accelerated,1368265,CLNE,Clean Energy Fuels Corp.,4932,Gas & Other Services Combined,2023-12-31,2024-02-29,0001558370-24-002174,0001558370-23-002365
+held-out,Utilities,Accelerated,Accelerated,788965,HNRG,HALLADOR ENERGY CO,4911,Electric Services,2023-12-31,2024-03-14,0001437749-24-007870,0001437749-23-006932
+held-out,Utilities,Accelerated,Accelerated,1842279,OPAL,OPAL Fuels Inc.,4932,Gas & Other Services Combined,2023-12-31,2024-03-15,0001842279-24-000012,0001842279-23-000009
+held-out,Utilities,Accelerated,Accelerated,1504461,NGL,NGL Energy Partners LP,4922,Natural Gas Transmission,2024-03-31,2024-06-06,0001504461-24-000013,0001504461-23-000041
+tuning,Utilities,Small,Small,1434728,GWRS,"Global Water Resources, Inc.",4941,Water Supply,2023-12-31,2024-03-07,0001434728-24-000087,0001434728-23-000086
+tuning,Utilities,Small,Small,1652539,SNRG,SusGlobal Energy Corp.,4953,Refuse Systems,2023-12-31,2024-05-15,0001062993-24-010319,0001062993-23-009243
+held-out,Utilities,Small,Small,1069533,RGCO,RGC RESOURCES INC,4923,Natural Gas Transmisison & Distribution,2024-09-30,2024-12-05,0001437749-24-036744,0001437749-23-033392
+held-out,Utilities,Small,Small,727273,CDZI,CADIZ INC,4941,Water Supply,2023-12-31,2024-03-28,0001437749-24-009847,0001437749-23-008639
+held-out,Utilities,Small,Small,1442236,QRHC,Quest Resource Holding Corp,4953,Refuse Systems,2023-12-31,2024-03-12,0000950170-24-029890,0000950170-23-009464
+tuning,Retail and wholesale,Large,Large,916365,TSCO,TRACTOR SUPPLY CO /DE/,5200,"Retail-Building Materials, Hardware, Garden Supply",2023-12-30,2024-02-23,0000916365-24-000046,0000916365-23-000045
+tuning,Retail and wholesale,Large,Large,1031203,GPI,GROUP 1 AUTOMOTIVE INC,5500,Retail-Auto Dealers & Gasoline Stations,2023-12-31,2024-02-14,0001031203-24-000013,0001031203-23-000007
+held-out,Retail and wholesale,Large,Large,1020710,DXPE,DXP ENTERPRISES INC,5084,Wholesale-Industrial Machinery & Equipment,2023-12-31,2024-03-11,0001020710-24-000026,0001020710-23-000044
+held-out,Retail and wholesale,Large,Large,1170010,KMX,CARMAX INC,5500,Retail-Auto Dealers & Gasoline Stations,2024-02-29,2024-04-15,0001170010-24-000034,0001170010-23-000010
+held-out,Retail and wholesale,Large,Large,815556,FAST,FASTENAL CO,5200,"Retail-Building Materials, Hardware, Garden Supply",2023-12-31,2024-02-06,0000815556-24-000009,0000815556-23-000009
+tuning,Retail and wholesale,Accelerated,Accelerated,1113809,BBW,BUILD-A-BEAR WORKSHOP INC,5945,"Retail-Hobby, Toy & Game Shops",2024-02-03,2024-04-18,0001437749-24-012440,0001437749-23-010169
+tuning,Retail and wholesale,Accelerated,Accelerated,1803914,PLBY,"Playboy, Inc.",5900,Retail-Miscellaneous Retail,2023-12-31,2024-03-29,0001803914-24-000022,0001803914-23-000017
+held-out,Retail and wholesale,Accelerated,Accelerated,1481582,RYZ,Ryerson Holding Corp,5051,Wholesale-Metals Service Centers & of fices,2023-12-31,2024-02-21,0000950170-24-018005,0000950170-23-003768
+held-out,Retail and wholesale,Accelerated,Accelerated,1726173,BH-A,Biglari Holdings Inc.,5812,Retail-Eating  Places,2023-12-31,2024-02-26,0001726173-24-000004,0001726173-23-000009
+held-out,Retail and wholesale,Accelerated,Accelerated,1002590,SGU,"STAR GROUP, L.P.",5990,"Retail-Retail Stores, NEC",2024-09-30,2024-12-04,0000950170-24-133269,0000950170-23-068567
+tuning,Retail and wholesale,Small,Small,912061,NHTC,NATURAL HEALTH TRENDS CORP,5190,Wholesale-Miscellaneous Nondurable Goods,2023-12-31,2024-02-28,0001437749-24-005850,0001437749-23-005365
+tuning,Retail and wholesale,Small,Small,1699709,VNOV,VitaNova Life Sciences Corp,5130,"Wholesale-Apparel, Piece Goods & Notions",2024-04-30,2024-07-29,0001683168-24-005110,0001683168-23-003352
+held-out,Retail and wholesale,Small,Small,1338929,AHRO,"Authentic Holdings, Inc.",5130,"Wholesale-Apparel, Piece Goods & Notions",2023-12-31,2024-06-12,0001477932-24-003655,0001477932-23-002782
+held-out,Retail and wholesale,Small,Small,1718224,BTBD,"BT Brands, Inc.",5812,Retail-Eating  Places,2023-12-31,2024-04-01,0001477932-24-001711,0001477932-23-002705
+held-out,Retail and wholesale,Small,Small,939930,PYYX,"PYXUS INTERNATIONAL, INC.",5150,Wholesale-Farm Product Raw Materials,2024-03-31,2024-06-06,0000939930-24-000081,0000939930-23-000052
+tuning,Insurance,Large,Large,1784535,PRCH,"Porch Group, Inc.",6321,Accident & Health Insurance,2023-12-31,2024-03-15,0001784535-24-000019,0001558370-23-004016
+tuning,Insurance,Large,Large,1849253,RYAN,"RYAN SPECIALTY HOLDINGS, INC.",6411,"Insurance Agents, Brokers & Service",2023-12-31,2024-02-28,0000950170-24-021657,0000950170-23-005335
+held-out,Insurance,Large,Large,874866,CRVL,CORVEL CORP,6411,"Insurance Agents, Brokers & Service",2024-03-31,2024-05-24,0000950170-24-064645,0000950170-23-024535
+held-out,Insurance,Large,Large,4977,AFL,AFLAC INC,6321,Accident & Health Insurance,2023-12-31,2024-02-22,0000004977-24-000053,0000004977-23-000055
+held-out,Insurance,Large,Large,776867,WTM,WHITE MOUNTAINS INSURANCE GROUP LTD,6331,"Fire, Marine & Casualty Insurance",2023-12-31,2024-02-26,0000776867-24-000005,0000776867-23-000004
+tuning,Insurance,Accelerated,Accelerated,1494904,GBLI,"Global Indemnity Group, LLC",6331,"Fire, Marine & Casualty Insurance",2023-12-31,2024-03-15,0000950170-24-031980,0000950170-23-008195
+tuning,Insurance,Accelerated,Accelerated,1072627,KWY,KINGSWAY Corp,6331,"Fire, Marine & Casualty Insurance",2023-12-31,2024-03-05,0001437749-24-006644,0001437749-23-005796
+held-out,Insurance,Accelerated,Accelerated,720858,ITIC,INVESTORS TITLE CO,6361,Title Insurance,2023-12-31,2024-03-15,0000720858-24-000003,0000720858-23-000008
+held-out,Insurance,Accelerated,Accelerated,1333493,EHTH,"eHealth, Inc.",6411,"Insurance Agents, Brokers & Service",2023-12-31,2024-02-29,0001333493-24-000032,0001333493-23-000018
+held-out,Insurance,Accelerated,Accelerated,1794783,SLQT,"SelectQuote, Inc.",6411,"Insurance Agents, Brokers & Service",2024-06-30,2024-09-13,0001794783-24-000061,0001794783-23-000099
+tuning,Insurance,Small,Small,1527469,ATH-PA,Athene Holding Ltd.,6311,Life Insurance,2023-12-31,2024-02-27,0001527469-24-000021,0001527469-23-000014
+tuning,Insurance,Small,Small,1094032,QDMI,QDM International Inc.,6411,"Insurance Agents, Brokers & Service",2024-03-31,2024-07-01,0001213900-24-057975,0001213900-23-053025
+held-out,Insurance,Accelerated,Small,1934850,FG,"F&G Annuities & Life, Inc.",6311,Life Insurance,2023-12-31,2024-02-29,0001934850-24-000018,0001934850-23-000016
+held-out,Insurance,Accelerated,Small,800457,DGICB,DONEGAL GROUP INC,6331,"Fire, Marine & Casualty Insurance",2023-12-31,2024-03-06,0001140361-24-011762,0001140361-23-010291
+held-out,Insurance,Accelerated,Small,1412100,MHLA,"Maiden Holdings, Ltd.",6331,"Fire, Marine & Casualty Insurance",2023-12-31,2024-03-12,0001412100-24-000014,0001412100-23-000030
+tuning,Banks and other finance,Large,Large,1702750,BY,"BYLINE BANCORP, INC.",6022,State Commercial Banks,2023-12-31,2024-03-04,0000950170-24-024969,0000950170-23-006310
+tuning,Banks and other finance,Large,Large,700564,FULT,FULTON FINANCIAL CORP,6021,National Commercial Banks,2023-12-31,2024-03-01,0000700564-24-000012,0000700564-23-000015
+held-out,Banks and other finance,Large,Large,37808,FNB,FNB CORP/PA/,6021,National Commercial Banks,2023-12-31,2024-02-26,0000037808-24-000006,0000037808-23-000005
+held-out,Banks and other finance,Large,Large,49196,HBAN,HUNTINGTON BANCSHARES INC /MD/,6021,National Commercial Banks,2023-12-31,2024-02-16,0000049196-24-000020,0000049196-23-000020
+held-out,Banks and other finance,Large,Large,1005817,TMP,TOMPKINS FINANCIAL CORP,6022,State Commercial Banks,2023-12-31,2024-02-29,0001005817-24-000008,0001005817-23-000002
+tuning,Banks and other finance,Accelerated,Accelerated,715579,ACNB,ACNB CORP,6022,State Commercial Banks,2023-12-31,2024-03-14,0000715579-24-000028,0000715579-23-000015
+tuning,Banks and other finance,Accelerated,Accelerated,1521951,FBIZ,"FIRST BUSINESS FINANCIAL SERVICES, INC.",6022,State Commercial Banks,2023-12-31,2024-02-28,0001521951-24-000020,0001521951-23-000028
+held-out,Banks and other finance,Accelerated,Accelerated,1130144,BSRR,SIERRA BANCORP,6022,State Commercial Banks,2023-12-31,2024-03-22,0001558370-24-003776,0001558370-23-003238
+held-out,Banks and other finance,Accelerated,Accelerated,714562,THFF,FIRST FINANCIAL CORP /IN/,6022,State Commercial Banks,2023-12-31,2024-03-11,0000714562-24-000009,0000714562-23-000004
+held-out,Banks and other finance,Accelerated,Accelerated,1038773,SMBK,SMARTFINANCIAL INC.,6021,National Commercial Banks,2023-12-31,2024-03-15,0001558370-24-003429,0001558370-23-004042
+tuning,Banks and other finance,Small,Small,1446159,AGPU,AXE COMPUTE INC.,6199,Finance Services,2023-12-31,2024-03-28,0001171843-24-001694,0001171843-23-001805
+tuning,Banks and other finance,Small,Small,1509745,CYPH,CYPHERPUNK TECHNOLOGIES INC.,6199,Finance Services,2023-12-31,2024-03-18,0001410578-24-000218,0001104659-23-036239
+held-out,Banks and other finance,Small,Small,1500375,HFBL,"Home Federal Bancorp, Inc. of Louisiana",6035,"Savings Institution, Federally Chartered",2024-06-30,2024-09-30,0001140361-24-042337,0001140361-23-046338
+held-out,Banks and other finance,Small,Small,1580490,IONI,I-ON Digital Corp.,6199,Finance Services,2023-12-31,2024-06-06,0001493152-24-022975,0001140361-23-021075
+held-out,Banks and other finance,Small,Small,1288855,OPHC,"OptimumBank Holdings, Inc.",6021,National Commercial Banks,2023-12-31,2024-03-08,0001493152-24-009360,0001493152-23-006772
+tuning,Other services and farming,Large,Large,868857,ACM,AECOM,8711,Services-Engineering Services,2024-09-30,2024-11-19,0001410578-24-002030,0001104659-23-118329
+tuning,Other services and farming,Large,Large,1300514,LVS,LAS VEGAS SANDS CORP,7011,Hotels & Motels,2023-12-31,2024-02-07,0001300514-24-000048,0001300514-23-000021
+held-out,Other services and farming,Large,Large,1795139,GTBIF,Green Thumb Industries Inc.,100,Agricultural Production-Crops,2023-12-31,2024-02-29,0000950170-24-022653,0000950170-23-005368
+held-out,Other services and farming,Large,Large,85961,R,RYDER SYSTEM INC,7510,Services-Auto Rental & Leasing (No Drivers),2023-12-31,2024-02-20,0000085961-24-000030,0000085961-23-000031
+held-out,Other services and farming,Large,Large,1383312,BR,"BROADRIDGE FINANCIAL SOLUTIONS, INC.",7389,"Services-Business Services, NEC",2024-06-30,2024-08-06,0001383312-24-000039,0001383312-23-000037
+tuning,Other services and farming,Accelerated,Accelerated,1677703,CNDT,CONDUENT Inc,7389,"Services-Business Services, NEC",2023-12-31,2024-02-21,0001677703-24-000037,0001677703-23-000011
+tuning,Other services and farming,Accelerated,Accelerated,1840572,LUCK,Lucky Strike Entertainment Corp,7900,Services-Amusement & Recreation Services,2024-06-30,2024-09-05,0001628280-24-039546,0001628280-23-031928
+held-out,Other services and farming,Accelerated,Accelerated,1364954,CHGG,"CHEGG, INC",8200,Services-Educational Services,2023-12-31,2024-02-20,0001364954-24-000009,0001364954-23-000013
+held-out,Other services and farming,Accelerated,Accelerated,1793229,CTEV,Claritev Corp,7389,"Services-Business Services, NEC",2023-12-31,2024-02-29,0001793229-24-000012,0001793229-23-000013
+held-out,Other services and farming,Accelerated,Accelerated,1802974,AVO,"Mission Produce, Inc.",700,Agricultural Services,2024-10-31,2024-12-19,0001802974-24-000053,0001802974-23-000037
+tuning,Other services and farming,Small,Small,1342958,KUST,"KUSTOM ENTERTAINMENT, INC.",7990,Services-Miscellaneous Amusement & Recreation,2023-12-31,2024-04-01,0001493152-24-012365,0001493152-23-010358
+tuning,Other services and farming,Small,Small,1419275,RTB,"RTB Digital, Inc.",8742,Services-Management Consulting Services,2023-12-31,2024-03-26,0001185185-24-000318,0001185185-23-000355
+held-out,Other services and farming,Small,Small,1632121,BLNC,"Balance Labs, Inc.",8742,Services-Management Consulting Services,2023-12-31,2024-04-15,0001493152-24-014644,0001493152-23-012585
+held-out,Other services and farming,Small,Small,1084267,MOBQ,"Mobiquity Technologies, Inc.",7310,Services-Advertising,2023-12-31,2024-04-08,0001683168-24-002214,0001683168-23-002071
+held-out,Other services and farming,Small,Small,1660734,TRTN-PA,Triton International Ltd,7359,"Services-Equipment Rental & Leasing, NEC",2023-12-31,2024-02-29,0001660734-24-000012,0001660734-23-000033

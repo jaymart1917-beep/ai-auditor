@@ -187,3 +187,14 @@ copies and the number summaries. It stops unless 50 GB would still be free. Afte
 6. A disk space check that counts the unzipped files.
 
 Details filled in at the same time: how a later correction is recognised, which original 10-K is used for a real correction, and that sizes are today's.
+
+**2026-12-23, after the first selection run. No rule and no company has been changed.** The run is saved in `phase3/companies.csv`,
+`phase3/corrected.csv` and `phase3/selection.json`. The SEC list it used has sha256 `164e2298d610562e...6be5fd`. Rerunning it from the saved files
+gives identical files. Found when checking it:
+- **The code doesn't match rule 5 or section 4 when a notice was filed the same day as the 10-K.** The plan says the notice comes after. The code also
+  accepted the same day. Read strictly, 4 of the 60 corrected filings leave (Direct Digital, BLUM, Triller, Quality Industrial) and are replaced by the next in
+  order. In the main list TMC joins, Altex leaves, and Evolution Petroleum moves from tuning to held-out. Waiting for a decision.
+- 26 of the 69 companies dropped for a changed key number were dropped only because of a proxy statement, often a number typed in the wrong
+  scale. That follows the rule ("in any filing"), but those aren't corrections.
+- 573 companies had no filer size, only "emerging growth company", so newer companies are underrepresented.
+- Some shell companies remain under other industry codes, and Empire State Realty Trust and its operating partnership are both in tuning.

@@ -1,0 +1,23 @@
+{
+ "drawn": {
+  "eligible": 3723,
+  "no 10-K with inline XBRL filed in the 2024 window": 462,
+  "no size on file": 653,
+  "not an operating company, or no industry code": 2901,
+  "already used or excluded": 89,
+  "no 10-K for the year before": 97
+ },
+ "compared": {
+  "used": 180,
+  "a key number was reported differently later": 69,
+  "8-K Item 4.02 filed later": 5,
+  "net income or total assets can't be compared": 6
+ },
+ "notes": [
+  "Insurance, Small: filled with F&G Annuities & Life, Inc. (size Accelerated)",
+  "Insurance, Small: filled with DONEGAL GROUP INC (size Accelerated)",
+  "Insurance, Small: filled with Maiden Holdings, Ltd. (size Accelerated)"
+ ],
+ "corrected": 60,
+ "companies": 180
+}
