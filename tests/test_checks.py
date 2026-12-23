@@ -178,3 +178,126 @@ def test_words_alone_do_not_explain_a_change_in_the_total():
 
 def test_without_last_years_filing_nothing_is_claimed():
     assert company().prior_year().label == CANT
+
+
+# --- causes of wrong results found on the ten real companies in Phase 2 ---
+def cells(concept, ctx, value, dims=()):
+    return [Fact("us-gaap_" + concept, Context(ctx.start, ctx.end, dims), D(value) * MILLION, "-6", "USD", None)]
+
+
+def test_part_reported_only_by_type_is_added_up():
+    rules = {"is": {"ProfitLoss": [("Revenues", 1), ("Costs", -1)]}}
+    a = company(rules=rules)
+    st = a.st["income"]
+    whole = next(r for r in st.rows if r.concept == "us-gaap_Revenues")
+    for column in st.columns:
+        a.facts.pop(("us-gaap_Revenues", column))
+    whole.cells = [None, None]
+    for member, value in (("Product", 60), ("Service", 30)):
+        dims = (("srt_ProductOrServiceAxis", member),)
+        st.rows.append(Row(member, 1, whole.concept, [cells("Revenues", c, value, dims)[0] for c in st.columns], dims=dims))
+    profit = [t for t in a.subtotals().tests if "ProfitLoss" in t.name]
+    assert [t.label for t in profit] == [PASS, PASS] and len(profit[0].parts) == 3
+    st.rows[-1].cells = [cells("Revenues", c, 35)[0] for c in st.columns]
+    assert a.subtotals().label == REVIEW
+
+
+def test_a_notes_formula_never_overrides_the_statements_own():
+    rules = {"bs": {BOTH: [("Liabilities", 1), ("StockholdersEquity", 1), ("MinorityInterest", 1)]},
+             "note": {BOTH: [("Liabilities", 1), ("CashAndCashEquivalentsAtCarryingValue", 1)]}}
+    assert company(rules=rules).subtotals().label == PASS
+
+
+def test_cash_uses_the_last_change_line_when_some_cash_is_held_for_sale():
+    a = company()
+    flow = a.st["cashflow"]
+    flow.rows.insert(1, Row("Change incl. held for sale", 0, "us-gaap_XPeriodIncreaseDecreaseY", cells("X", year(2025), 9)))
+    assert a.cash().label == PASS
+
+
+def test_restricted_cash_split_into_current_and_long_term():
+    extra = [("RestrictedCashAndCashEquivalentsAtCarryingValue", at(2025), 1),
+             ("RestrictedCashAndCashEquivalentsNoncurrent", at(2025), 2)]
+    assert company(RestrictedCash=None, extra=extra).cash().label == PASS
+    extra[1] = ("RestrictedCashAndCashEquivalentsNoncurrent", at(2025), 7)
+    assert company(RestrictedCash=None, extra=extra).cash().label == REVIEW
+
+
+def test_cash_inside_a_business_for_sale_needs_the_companys_own_total():
+    extra = [("RestrictedCashNoncurrent", at(2025), 1), ("CashExcludingHeldForSale", at(2025), 21)]
+    result = company(RestrictedCash=None, extra=extra).cash()
+    assert result.label == EXPLAINED and "includes 2M" in result.tests[-1].note
+    assert company(RestrictedCash=None, extra=extra[:1]).cash().label == REVIEW
+
+
+def test_untied_cash_is_never_an_overall_pass():
+    result = company(RestrictedCash=None).cash()
+    assert result.label == CANT and "3M" in result.summary
+
+
+def split_last_year(document=""):
+    """Last year showed Costs of 50. This year splits the same amount into Costs 30 and Fees 20."""
+    rules = {"is": {"ProfitLoss": [("Revenues", 1), ("Costs", -1), ("Fees", -1)]}}
+    now = company(2025, document=document, rules=rules, Costs=30)
+    st = now.st["income"]
+    st.rows.append(Row("Fees", 0, "us-gaap_Fees", [cells("Fees", c, 20)[0] for c in st.columns]))
+    now.last_year = company(2024).report
+    return now
+
+
+def test_split_line_is_explained_by_the_math_and_admits_no_passage_was_found():
+    test = next(t for t in split_last_year().prior_year().tests if "Costs" in t.name)
+    assert test.label == EXPLAINED and not test.evidence and "No passage" in test.note
+
+
+def test_split_that_does_not_account_for_every_dollar_is_flagged():
+    now = split_last_year()
+    now.st["income"].rows[-1].cells = [cells("Fees", c, 15)[0] for c in now.st["income"].columns]
+    assert now.prior_year().label == REVIEW
+
+
+@pytest.mark.parametrize("text", [
+    "If the revised estimate of prior period medical costs is less than the previous estimate, we will decrease them.",
+    "We will reclassify the affected securities to Level 3 as they were in the prior year and restated.",
+    "Prior period segment information is being recast to conform to the current presentation of segments.",
+    "Translation adjustments that would be reclassified to income upon sale, the carrying amount of assets held for sale."])
+def test_unrelated_sentences_are_not_offered_as_reasons(text):
+    test = next(t for t in split_last_year(f"<p>{text}</p>").prior_year().tests if "Costs" in t.name)
+    assert not test.evidence
+
+
+def test_hidden_machine_data_is_never_quoted():
+    text = "Certain prior year amounts have been reclassified to conform to the current year presentation."
+    test = next(t for t in split_last_year(f"<ix:header><p>{text}</p></ix:header>").prior_year().tests if "Costs" in t.name)
+    assert not test.evidence
+
+
+def test_two_lines_with_the_same_name_are_matched_in_order():
+    now = company(2025)
+    before = company(2024)
+    for a, tags in ((now, ("FeeIncome", "FeeCost")), (before, ("OldFeeIncome", "OldFeeCost"))):
+        st = a.st["income"]
+        for tag, value in zip(tags, (9, 4)):
+            st.rows.append(Row("Strategic capital", 0, "us-gaap_" + tag, [cells(tag, c, value)[0] for c in st.columns]))
+    now.last_year = before.report
+    assert now.prior_year().label == PASS
+
+
+def test_a_missing_part_does_not_excuse_an_error_when_other_years_add_up_without_it():
+    rules = {"is": {"ProfitLoss": [("Revenues", 1), ("Costs", -1), ("NeverReported", -1)]}}
+    a = company(rules=rules)
+    assert a.subtotals().label == PASS
+    costs = next(r for r in a.st["income"].rows if r.label == "Costs")
+    costs.cells[0] = cells("Costs", year(2025), 45)[0]
+    assert a.subtotals().label == REVIEW
+
+
+def test_a_line_left_blank_this_year_does_not_excuse_an_error():
+    rules = {"is": {"ProfitLoss": [("Revenues", 1), ("Costs", -1), ("OldFee", -1)]}}
+    a = company(rules=rules)
+    st = a.st["income"]
+    st.rows.append(Row("OldFee", 0, "us-gaap_OldFee", [None, cells("OldFee", year(2024), 5)[0]]))
+    next(r for r in st.rows if r.label == "Revenues").cells[1] = cells("Revenues", year(2024), 95)[0]
+    assert a.subtotals().label == PASS
+    next(r for r in st.rows if r.label == "Costs").cells[0] = cells("Costs", year(2025), 45)[0]
+    assert a.subtotals().label == REVIEW

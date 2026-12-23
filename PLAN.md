@@ -41,6 +41,27 @@ Work stops after each phase for approval.
   then record what each of my checks adds. Drop or narrow any that adds nothing.
 - When DQC and my checks find the same inconsistency, show it once and credit both.
 
+- Arelle runs two filings at a time, and stops itself at 5 GB each or when the PC is down to 2 GB free. If an SEC
+  reference file is missing, the result is "couldn't run" with the file named.
+
+### How a changed prior-year number gets "Explained" (check 5)
+Code decides this. The AI plays no part.
+1. Every dollar of the change must show up in other lines, and the total above them must be unchanged. If not, it's Needs review.
+2. It also needs one of these:
+   - a sentence in the filing that says prior-year amounts were reclassified, revised or moved to held for sale, or
+   - proof that a line was split or combined (a line appeared or disappeared for exactly that amount). If no sentence was
+     found, the report says so.
+3. A shift between lines that both already existed, with no supporting sentence, stays Needs review.
+
+### What the checks can't see
+- A line that no total includes, such as cash paid for interest or taxes. Only check 5 covers it, and only for prior years.
+- An error no larger than the rounding in the numbers added up.
+- Subsidiaries or operating partnerships that share a filing (Duke Energy, Prologis). Only the parent's numbers are checked.
+
+**First look, not the Phase 3 accuracy test:** changing one current-year number at a time by 5% in these 10 filings, checks 1 to 4
+flagged 802 of 858. Of the 56 misses, 42 were about the size of rounding. These are the same filings the checks were
+built on, so expect lower numbers in Phase 3.
+
 ### What "passes" means
 All five checks run on all 10 companies, every flag has been checked by hand against the filing, and no flag turned out
 to be a mistake in this tool.

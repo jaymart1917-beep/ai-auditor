@@ -221,6 +221,7 @@ class Package:
     calculations: bytes
     documents: dict[str, bytes]
     views: dict[str, str]
+    sentences: list | None = None  # filled in by passages.py when first needed
 
 
 def fetch_package(edgar: Edgar, filing: Filing) -> Package:
