@@ -379,3 +379,23 @@ from short to the longest, each unchanged and with one planted error. Results ar
 - The planted number did reach the model each time. It named the same line with and without the error.
 - Four filings are enough to estimate time, not accuracy. Thinking mode's hours are a minimum, because no answer was finished.
 - Thinking mode isn't usable here as set up. The held-out run must use the same engine version as the final tuning run.
+
+**2026-12-23, how many filings each `checks-v3` change affected.** Each change was switched off alone (from v3) and on alone (from v2), on 102 filings: the
+72 tuning, the 20 corrected tuning and the first 10. "Affected" means any comparison's label or difference changed either way. No planted errors were rerun
+for this; v2 and v3 give the same result on all 576.
+
+| Change | Filings affected | Which |
+|---|---|---|
+| Follow a change through every total | 3 | Fortitude Gold, AltEnergy, Genvor (the last two only together with the next change) |
+| A change in total equity or net income is never "moved between lines" | 2 | AltEnergy, Genvor |
+| Printed signs used if they work in every year | 2 | Solitron, Fintech Scion |
+| Match a renamed line by tag and amount before wording | 1 | American Ocean Minerals |
+| Rounded to thousands matches the exact figure | 1 | American Ocean Minerals |
+| Accounting change confirmed when line, total and other parts agree | 1 | Athene |
+| Part of a disclosed changed line is Couldn't check | 1 | Athene |
+| Part of a line printed in full isn't tied to totals | 1 | Athene |
+| Opposite sign matches if both pages print it the same way | 1 | Lakeland |
+| Real gap measured with the printed signs | 1 | Lakeland |
+
+**Seven of the ten changes affected a single filing.** The rules are worded generally and name no company, but tuning can't show that they help anywhere else.
+Each of the three flags cleared since v2 was cleared for one company, so 11 to 8 is not evidence of a general improvement.
