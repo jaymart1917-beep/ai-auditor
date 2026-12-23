@@ -10,6 +10,7 @@ from .statements import NAMES, Report, Statement
 from .xbrl import Context, Fact, best_fact, parse_calculations
 
 PASS, EXPLAINED, REVIEW, CANT = "Pass", "Explained", "Needs review", "Couldn't check"
+MATH_ONLY = "Math only, no note found"
 TITLES = {
     1: "Assets = liabilities + equity",
     2: "Subtotals add up",
@@ -48,6 +49,11 @@ class Test:
     evidence: list = field(default_factory=list)
     essential: bool = False  # the check can't pass if this comparison couldn't be made
 
+    @property
+    def shown(self) -> str:
+        """The label a reader sees. An explanation without a quote from the filing says so."""
+        return f"{EXPLAINED}: {MATH_ONLY}" if self.label == EXPLAINED and not self.evidence else self.label
+
 
 @dataclass
 class Result:
@@ -55,6 +61,12 @@ class Result:
     label: str
     summary: str
     tests: list[Test] = field(default_factory=list)
+
+    @property
+    def shown(self) -> str:
+        """Counts as backed by a quote only if every explained comparison in it is."""
+        weak = next((t.shown for t in self.tests if t.shown != t.label), None)
+        return weak if weak and self.label == EXPLAINED else self.label
 
 
 def rounding(fact: Fact) -> Decimal:
@@ -344,6 +356,7 @@ class Auditor:
                 if test.label == PASS:
                     gap = printed.fact.value - without.fact.value
                     test.label = EXPLAINED
+                    test.evidence = passages.cash_in_sale(self.report)[:2]
                     test.note = (f"The cash flow statement's {money(printed.fact.value)} includes {money(gap)} held in "
                                  f"businesses for sale. The company's own total without it, "
                                  f"{money(without.fact.value)}, ties to the balance sheet")
@@ -460,7 +473,7 @@ class Auditor:
                 t.label = EXPLAINED
             elif any(c in fresh for c in movers):
                 t.label = EXPLAINED
-                t.note += ". A line was split or combined. No passage explaining it was found"
+                t.note += ". A line was split or combined"
             else:
                 t.note += ", but the filing gives no reason"
 
@@ -473,6 +486,7 @@ class Auditor:
                 match = next((r for r in ratios if r > 1 and abs(ratio / r - 1) < Decimal("0.01")), None)
                 if match:
                     t.label, t.note = EXPLAINED, f"Restated for a {match:f}-for-1 stock split tagged in this filing"
+                    t.evidence = passages.stock_split(self.report)[:2]
 
 
 def words(label: str) -> str:

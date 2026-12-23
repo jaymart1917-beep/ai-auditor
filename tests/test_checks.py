@@ -247,7 +247,7 @@ def split_last_year(document=""):
 
 def test_split_line_is_explained_by_the_math_and_admits_no_passage_was_found():
     test = next(t for t in split_last_year().prior_year().tests if "Costs" in t.name)
-    assert test.label == EXPLAINED and not test.evidence and "No passage" in test.note
+    assert test.label == EXPLAINED and not test.evidence and test.shown == "Explained: Math only, no note found"
 
 
 def test_split_that_does_not_account_for_every_dollar_is_flagged():
@@ -301,3 +301,12 @@ def test_a_line_left_blank_this_year_does_not_excuse_an_error():
     assert a.subtotals().label == PASS
     next(r for r in st.rows if r.label == "Costs").cells[0] = cells("Costs", year(2025), 45)[0]
     assert a.subtotals().label == REVIEW
+
+
+def test_quote_backed_and_math_only_explanations_are_told_apart():
+    text = "<p>Certain prior year amounts have been reclassified to conform to the current year presentation.</p>"
+    assert split_last_year(text).prior_year().shown == "Explained"
+    assert split_last_year().prior_year().shown == "Explained: Math only, no note found"
+    extra = [("RestrictedCashNoncurrent", at(2025), 1), ("CashExcludingHeldForSale", at(2025), 21)]
+    assert company(RestrictedCash=None, extra=extra).cash().shown == "Explained: Math only, no note found"
+    assert company().cash().shown == PASS

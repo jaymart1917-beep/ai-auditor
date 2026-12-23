@@ -39,16 +39,18 @@ def _test(test, report: Report, last_year: Report | None) -> str:
                      for q in test.evidence)
     when = f"{test.period.end:%b %d, %Y}" if test.period else ""
     return (f"<tr><td>{escape(test.name)}</td><td>{when}</td><td>{math}</td>"
-            f"<td><strong>{test.label}</strong>{': ' if test.note else ''}{escape(test.note)}{quotes}</td></tr>")
+            f"<td><strong>{test.shown}</strong>{': ' if test.note else ''}{escape(test.note)}{quotes}</td></tr>")
 
 
 def page(results: list) -> str:
     head = "".join(f"<th>{n}. {escape(t)}</th>" for n, t in TITLES.items())
     body, details = "", ""
+    counts = " · ".join(f"{n} {escape(shown)}" for shown, n in
+                        Counter(r.shown for _, _, checks in results for r in checks).most_common())
     for report, last_year, checks in results:
         f = report.filing
         cells = "".join(f'<td><a href="#{f.ticker}-{r.number}" style="color:{COLORS[r.label]};font-weight:600">'
-                        f'{r.label}</a><br><span class="src">{escape(r.summary)}</span></td>' for r in checks)
+                        f'{r.shown}</a><br><span class="src">{escape(r.summary)}</span></td>' for r in checks)
         body += f"<tr><td><strong>{f.ticker}</strong><br><span class='src'>{escape(f.company)}</span></td>{cells}</tr>"
         details += (f'<section><h2>{escape(f.company)} ({f.ticker})</h2><p><a href="{f.doc_url}" target="_blank" '
                     f'rel="noopener">10-K for {f.period}</a>' + (f' · <a href="{last_year.filing.doc_url}" target="_blank" '
@@ -57,11 +59,11 @@ def page(results: list) -> str:
             rows = "".join(_test(t, report, last_year) for t in sorted(r.tests, key=lambda t: t.label == PASS))
             opened = " open" if r.label not in (PASS, CANT) else ""
             details += (f'<details id="{f.ticker}-{r.number}"{opened}><summary><strong>{r.number}. {escape(TITLES[r.number])}'
-                        f'</strong>: {r.label}. {escape(r.summary)}</summary><table>{rows}</table></details>')
+                        f'</strong>: {r.shown}. {escape(r.summary)}</summary><table>{rows}</table></details>')
         details += "</section>"
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>AI Auditor: five checks</title>
 <style>{CSS}details{{margin-top:12px}}summary{{cursor:pointer}}td{{font-size:14px}}</style></head><body><main>
-<h1>Five checks, {len(results)} companies</h1><p>Every number links to its filing. Not an audit opinion or investment advice.</p>
+<h1>Five checks, {len(results)} companies</h1><p>Every number links to its filing. Not an audit opinion or investment advice.</p><p><strong>{counts}</strong></p>
 <section><table><thead><tr><th>Company</th>{head}</tr></thead><tbody>{body}</tbody></table></section>{details}</main></body></html>"""
 
 
@@ -74,10 +76,12 @@ def main(tickers: list[str]) -> int:
             print(f"{ticker}: {e}")
             continue
         report, _, checks = results[-1]
-        print(f"{ticker:5} {report.filing.period}  " + " | ".join(f"{r.number} {r.label}" for r in checks))
+        print(f"{ticker:5} {report.filing.period}  " + " | ".join(f"{r.number} {r.shown}" for r in checks))
         for r in checks:
-            for (label, note), n in Counter((t.label, t.note) for t in r.tests if t.label != PASS).items():
+            for (label, note), n in Counter((t.shown, t.note) for t in r.tests if t.label != PASS).items():
                 print(f"        {r.number}: {label} x{n}: {note[:150]}")
+    for shown, n in Counter(r.shown for _, _, checks in results for r in checks).most_common():
+        print(f"{n:4}  {shown}")
     out = ROOT / "reports" / "phase2.html"
     out.write_text(page(results), encoding="utf-8")
     print(out)

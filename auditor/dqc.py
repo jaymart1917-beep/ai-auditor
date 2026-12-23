@@ -135,6 +135,7 @@ def run(instance: Path, year: int) -> tuple[list[dict], list[str]]:
         text = log.read_text(encoding="utf-8")
         wanted = {f"{m[0]}://" + re.sub(r"\\+", "/", m[1]) for m in re.findall(
             r"arelle-cache[\\/]+(https?)[\\/]+([^'\"<>]+?\.(?:csv|xsd|xml|json))", text)}
+        wanted |= set(re.findall(r"Could not load file from local filesystem[^<]*?file: (https?://[^\s<]+)", text))
         wanted = {u for u in wanted if urlsplit(u).hostname in PUBLIC_HOSTS}
         if not wanted:
             break

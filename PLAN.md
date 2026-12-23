@@ -49,9 +49,12 @@ Code decides this. The AI plays no part.
 1. Every dollar of the change must show up in other lines, and the total above them must be unchanged. If not, it's Needs review.
 2. It also needs one of these:
    - a sentence in the filing that says prior-year amounts were reclassified, revised or moved to held for sale, or
-   - proof that a line was split or combined (a line appeared or disappeared for exactly that amount). If no sentence was
-     found, the report says so.
+   - proof that a line was split or combined (a line appeared or disappeared for exactly that amount).
 3. A shift between lines that both already existed, with no supporting sentence, stays Needs review.
+
+**Two kinds of Explained, always counted separately.** "Explained" means a quote from the filing backs every
+explained number in that check. "Explained: Math only, no note found" means the numbers account for the change but no quote was found.
+This applies to every check. Phase 2 has 4 with a quote and 2 math only (UNH check 5, Duke check 4).
 
 ### What the checks can't see
 - A line that no total includes, such as cash paid for interest or taxes. Only check 5 covers it, and only for prior years.
@@ -63,7 +66,7 @@ flagged 802 of 858. Of the 56 misses, 42 were about the size of rounding. These 
 built on, so expect lower numbers in Phase 3.
 
 ### What the DQC rules added
-Rules v31.0.9 ran in full on 9 of the 10 filings. Apple uses the 2026 rules, which need SEC reference files not yet downloaded.
+Rules v31.0.9 ran in full on all 10 filings. Apple had no findings.
 - 38 findings. 35 are about how data was tagged, not about numbers that don't add up.
 - 3 compare numbers. Two are Prologis's partnership earnings per unit: the rule used income before Class A's share. With the
   common-unit income the filing reports, both match (3.30 and 4.02). One is Duke Energy: a 4M total made of a single

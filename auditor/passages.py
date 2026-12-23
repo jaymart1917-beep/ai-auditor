@@ -57,15 +57,28 @@ def _sentences(report: Report):
                     yield name, sentence
 
 
+def _find(report: Report, wanted) -> list[Passage]:
+    return [Passage(text, f"{report.filing.base_url}{name}#:~:text={quote(' '.join(text.split()[:8]), safe='')}")
+            for name, text in sentences(report) if wanted(text)]
+
+
 def reasons(report: Report, held_for_sale: bool = False) -> list[Passage]:
     """Sentences that say earlier figures were rearranged, or that something was moved to held for sale."""
-    found = []
-    for name, sentence in sentences(report):
-        moved = PRIOR.search(sentence) and CHANGED.search(sentence) and not UNRELATED.search(sentence)
-        if moved or (held_for_sale and SALE.search(sentence)):
-            start = " ".join(sentence.split()[:8])
-            found.append(Passage(sentence, f"{report.filing.base_url}{name}#:~:text={quote(start, safe='')}"))
-    return found
+    return _find(report, lambda s: (PRIOR.search(s) and CHANGED.search(s) and not UNRELATED.search(s))
+                 or (held_for_sale and SALE.search(s)))
+
+
+def cash_in_sale(report: Report) -> list[Passage]:
+    """Sentences that say cash includes or excludes cash held in a business for sale."""
+    return _find(report, lambda s: re.search(r"(?i)\bcash and cash equivalents\b|\brestricted cash\b", s)
+                 and re.search(r"(?i)\bheld for sale\b|\bdisposal groups?\b|\bdiscontinued operations\b", s)
+                 and re.search(r"(?i)\b(includ|exclud)", s))
+
+
+def stock_split(report: Report) -> list[Passage]:
+    """Sentences that say earlier per-share figures were restated for a stock split."""
+    return _find(report, lambda s: re.search(r"(?i)\bstock split\b", s)
+                 and re.search(r"(?i)\b(retroactive|restated|adjusted|recast)", s))
 
 
 def rank(found: list[Passage], label: str) -> list[Passage]:
