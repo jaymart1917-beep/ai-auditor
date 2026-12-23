@@ -1,0 +1,43 @@
+checks-v3, checks at commit ab6f8d4
+72 filings with no known corrections, 0 couldn't be read
+  check 1: 72 Pass
+  check 2: 70 Pass, 2 Needs review
+  check 3: 71 Pass, 1 Needs review
+  check 4: 71 Pass, 1 Couldn't check
+  check 5: 28 Pass, 27 Explained, 8 Explained: Math only, no note found, 6 Needs review, 3 Couldn't check
+  flagged: 8 of 72
+planted errors, all lines
+  0.5%            caught  56 of  62 ( 90%), missed   5, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 10
+  1%              caught  56 of  65 ( 86%), missed   8, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 7
+  5%              caught  64 of  68 ( 94%), missed   3, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 4
+  20%             caught  67 of  68 ( 99%), missed   0, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 4
+  swapped digits  caught  63 of  65 ( 97%), missed   1, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 7
+  wrong sign      caught  68 of  69 ( 99%), missed   0, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 3
+  wrong year      caught  64 of  66 ( 97%), missed   1, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 6
+  all 7 kinds     caught 438 of 463 ( 95%), missed  18, couldn't check   7 | explained wrongly  0, wrong place  0, nothing planted 41
+  prior year 5%   caught  64 of  68 ( 94%), missed   3, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 4
+planted errors, lines the checks are meant to cover
+  0.5%            caught  55 of  61 ( 90%), missed   5, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 10
+  1%              caught  55 of  64 ( 86%), missed   8, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 7
+  5%              caught  63 of  67 ( 94%), missed   3, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 4
+  20%             caught  66 of  67 ( 99%), missed   0, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 4
+  swapped digits  caught  62 of  64 ( 97%), missed   1, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 7
+  wrong sign      caught  67 of  68 ( 99%), missed   0, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 3
+  wrong year      caught  63 of  65 ( 97%), missed   1, couldn't check   1 | explained wrongly  0, wrong place  0, nothing planted 6
+  all 7 kinds     caught 431 of 456 ( 95%), missed  18, couldn't check   7 | explained wrongly  0, wrong place  0, nothing planted 41
+  prior year 5%   caught  59 of  60 ( 98%), missed   1, couldn't check   0 | explained wrongly  0, wrong place  0, nothing planted 1
+corrected filings: 20
+  not a correction: 1 of 1 flagged
+      Abpro Holdings, Inc.: check 5
+  real correction (outside what the checks test): 6 of 15 flagged
+      Core Scientific, Inc./tx: check 5
+      CAPITAL CITY BANK GROUP INC: check 5
+      ABVC BIOPHARMA, INC.: check 5
+      BayFirst Financial Corp.: check 5
+      Massimo Group: check 5
+      Aerkomm Inc.: check 5
+  unclear: 2 of 2 flagged
+      Fintech Scion Ltd: check 5
+      Genvor Inc: check 5
+  changed only before the notice, any label: 0 of 2 flagged
+full results: data/phase3/tuning/checks-v3.json, sha256 43448ad49a6a1664e4c5c5ef920517eddfbabca13ff2bc6e35fee9baed5ede3a

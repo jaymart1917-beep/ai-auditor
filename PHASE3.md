@@ -349,3 +349,33 @@ real difference and a second flag that was ours. The table above is from before 
 
 The first version of the last rule accepted printed signs from a single year. That had been tried and removed before `checks-v2` because it hid planted errors, so
 it was tightened before any planted error was scored.
+
+**Tuning scores, before and after** (72 filings with no known corrections; the same planted errors every time):
+
+| | checks-v1 | checks-v2 | checks-v3 |
+|---|---|---|---|
+| Filings flagged | 30 | 11 | 8 |
+| Planted errors caught, all lines | 421 of 463 (91%) | 438 (95%) | 438 (95%) |
+| Missed / Couldn't check, all lines | 35 / 7 | 18 / 7 | 18 / 7 |
+| Planted errors caught, covered lines | 421 of 456 (92%) | 431 (95%) | 431 (95%) |
+| Missed / Couldn't check, covered lines | 28 / 7 | 18 / 7 | 18 / 7 |
+| Prior-year 5%, all lines | 65 of 68 | 64 | 64 |
+| Prior-year 5%, covered lines | 59 of 60 | 59 | 59 |
+| Wrongly Explained | 0 | 0 | 0 |
+
+- Between v2 and v3 the result of every single planted error is the same, and so are the first 10 companies' results.
+- All 8 filings still flagged show a real inconsistency. Lakeland's flag also still includes one line that is our mistake (financing cash, 11,328 thousand):
+  its data has a reversed sign in one year only, and forgiving that is the rule that hid planted errors.
+- These are tuning scores on filings the checks were adjusted to, so the held-out score will probably be lower.
+
+**2026-12-23, AI-only timing on four tuning filings** (engine `llama.cpp-win-x86_64-vulkan-avx2@2.90.0`, qwen3-8b, 8,192 tokens of context). The filings run
+from short to the longest, each unchanged and with one planted error. Results are in `phase3/ai-timing.json`.
+
+| Mode | Seconds a filing | 324 held-out filings | Answers |
+|---|---|---|---|
+| Quick | 12 to 57 | about 2.1 to 2.8 hours | 8 of 8 answered. 0 of 4 planted errors caught. A line was wrongly named in all 4 unchanged filings |
+| Thinking | 446 to 624 | about 35 to 47 hours | 0 of 8 answered: every one ran out of room before finishing |
+
+- The planted number did reach the model each time. It named the same line with and without the error.
+- Four filings are enough to estimate time, not accuracy. Thinking mode's hours are a minimum, because no answer was finished.
+- Thinking mode isn't usable here as set up. The held-out run must use the same engine version as the final tuning run.

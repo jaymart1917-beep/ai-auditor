@@ -1,0 +1,272 @@
+{
+ "engine": "llama.cpp-win-x86_64-vulkan-avx2@2.90.0",
+ "context": 8192,
+ "tuning_characters": [
+  3134,
+  3949,
+  4201,
+  4270,
+  4350,
+  4374,
+  4555,
+  4705,
+  4723,
+  4775,
+  4817,
+  4889,
+  4949,
+  5052,
+  5145,
+  5183,
+  5184,
+  5301,
+  5383,
+  5414,
+  5444,
+  5733,
+  5913,
+  5918,
+  5939,
+  5996,
+  6011,
+  6107,
+  6115,
+  6127,
+  6171,
+  6214,
+  6230,
+  6273,
+  6539,
+  6704,
+  6779,
+  6891,
+  6920,
+  7031,
+  7075,
+  7168,
+  7189,
+  7229,
+  7390,
+  7403,
+  7524,
+  7709,
+  7752,
+  7799,
+  7845,
+  7898,
+  7921,
+  8049,
+  8154,
+  8252,
+  8266,
+  8267,
+  8437,
+  8505,
+  8560,
+  8716,
+  8769,
+  9376,
+  9462,
+  9474,
+  10122,
+  10126,
+  11074,
+  11415,
+  12606,
+  15559
+ ],
+ "rows": [
+  {
+   "company": "Fortitude Gold Corp",
+   "characters": 4705,
+   "mode": "quick",
+   "kind": "0.5%",
+   "changed": "General and administrative expenses",
+   "unchanged": {
+    "seconds": 15.2,
+    "prompt_tokens": 2090,
+    "answer_tokens": 53,
+    "line": "B9",
+    "reason": "Total current assets for this year (75,266) do not add up to the sum of individual current asset lines.",
+    "problem": ""
+   },
+   "planted": {
+    "seconds": 12.3,
+    "prompt_tokens": 2090,
+    "answer_tokens": 53,
+    "line": "B9",
+    "reason": "Total current assets for this year (75,266) do not add up to the sum of individual current asset lines.",
+    "problem": ""
+   },
+   "result": "Missed"
+  },
+  {
+   "company": "Fortitude Gold Corp",
+   "characters": 4705,
+   "mode": "thinking",
+   "kind": "0.5%",
+   "changed": "General and administrative expenses",
+   "unchanged": {
+    "seconds": 446.8,
+    "prompt_tokens": 2088,
+    "answer_tokens": 4000,
+    "line": "",
+    "reason": "",
+    "problem": "no readable answer"
+   },
+   "planted": {
+    "seconds": 445.5,
+    "prompt_tokens": 2088,
+    "answer_tokens": 4000,
+    "line": "",
+    "reason": "",
+    "problem": "no readable answer"
+   },
+   "result": "Couldn't check"
+  },
+  {
+   "company": "NORTHERN OIL & GAS, INC.",
+   "characters": 6779,
+   "mode": "quick",
+   "kind": "1%",
+   "changed": "Additional Paid-In Capital",
+   "unchanged": {
+    "seconds": 26.1,
+    "prompt_tokens": 3223,
+    "answer_tokens": 51,
+    "line": "B30",
+    "reason": "Total Current Liabilities for this year should be higher than last year due to increased liabilities, but the number is lower.",
+    "problem": ""
+   },
+   "planted": {
+    "seconds": 22.5,
+    "prompt_tokens": 3223,
+    "answer_tokens": 51,
+    "line": "B30",
+    "reason": "Total Current Liabilities for this year should be higher than last year due to increased liabilities, but the number is lower.",
+    "problem": ""
+   },
+   "result": "Missed"
+  },
+  {
+   "company": "NORTHERN OIL & GAS, INC.",
+   "characters": 6779,
+   "mode": "thinking",
+   "kind": "1%",
+   "changed": "Additional Paid-In Capital",
+   "unchanged": {
+    "seconds": 533.5,
+    "prompt_tokens": 3221,
+    "answer_tokens": 4000,
+    "line": "",
+    "reason": "",
+    "problem": "no readable answer"
+   },
+   "planted": {
+    "seconds": 537.2,
+    "prompt_tokens": 3221,
+    "answer_tokens": 4000,
+    "line": "",
+    "reason": "",
+    "problem": "no readable answer"
+   },
+   "result": "Couldn't check"
+  },
+  {
+   "company": "Playboy, Inc.",
+   "characters": 9462,
+   "mode": "quick",
+   "kind": "5%",
+   "changed": "Stock-based compensation",
+   "unchanged": {
+    "seconds": 34.7,
+    "prompt_tokens": 3965,
+    "answer_tokens": 48,
+    "line": "B9",
+    "reason": "Total current assets for this year should be the sum of all current asset lines, but it does not match.",
+    "problem": ""
+   },
+   "planted": {
+    "seconds": 22.4,
+    "prompt_tokens": 3965,
+    "answer_tokens": 48,
+    "line": "B9",
+    "reason": "Total current assets for this year should be the sum of all current assets lines, but it does not match.",
+    "problem": ""
+   },
+   "result": "Missed"
+  },
+  {
+   "company": "Playboy, Inc.",
+   "characters": 9462,
+   "mode": "thinking",
+   "kind": "5%",
+   "changed": "Stock-based compensation",
+   "unchanged": {
+    "seconds": 611.2,
+    "prompt_tokens": 3963,
+    "answer_tokens": 4000,
+    "line": "",
+    "reason": "",
+    "problem": "no readable answer"
+   },
+   "planted": {
+    "seconds": 624.3,
+    "prompt_tokens": 3963,
+    "answer_tokens": 4000,
+    "line": "",
+    "reason": "",
+    "problem": "no readable answer"
+   },
+   "result": "Couldn't check"
+  },
+  {
+   "company": "Athene Holding Ltd.",
+   "characters": 15559,
+   "mode": "quick",
+   "kind": "20%",
+   "changed": "Mortgage loans: Consolidated Entity, Affiliated Entity and VIE Primary Beneficiary",
+   "unchanged": {
+    "seconds": 57.2,
+    "prompt_tokens": 5409,
+    "answer_tokens": 61,
+    "line": "B37",
+    "reason": "Investments, Total: Consolidated Entity, Excluding Variable Interest Entities (VIE) and Investments in Related Party does not add up correctly with the other investment lines.",
+    "problem": ""
+   },
+   "planted": {
+    "seconds": 55.8,
+    "prompt_tokens": 5409,
+    "answer_tokens": 61,
+    "line": "B37",
+    "reason": "Investments, Total: Consolidated Entity, Excluding Variable Interest Entities (VIE) and Investments in Related Party does not add up correctly with the other investment lines.",
+    "problem": ""
+   },
+   "result": "Missed"
+  },
+  {
+   "company": "Athene Holding Ltd.",
+   "characters": 15559,
+   "mode": "thinking",
+   "kind": "20%",
+   "changed": "Mortgage loans: Consolidated Entity, Affiliated Entity and VIE Primary Beneficiary",
+   "unchanged": {
+    "seconds": 471.6,
+    "prompt_tokens": 5407,
+    "answer_tokens": 2785,
+    "line": "",
+    "reason": "",
+    "problem": "no readable answer"
+   },
+   "planted": {
+    "seconds": 469.0,
+    "prompt_tokens": 5407,
+    "answer_tokens": 2785,
+    "line": "",
+    "reason": "",
+    "problem": "no readable answer"
+   },
+   "result": "Couldn't check"
+  }
+ ]
+}

@@ -118,7 +118,7 @@ def ask(name: str, text: str, mode: str) -> dict:
     choice, used = d["choices"][0], d.get("usage", {})
     answer = read(choice["message"].get("content") or "")
     if choice.get("finish_reason") == "length":
-        answer.problem = answer.problem or "ran out of room"
+        answer.problem = "ran out of room"  # the real cause, even if what came back is unreadable
     print(f"    {mode}: {used.get('prompt_tokens')} tokens in, {used.get('completion_tokens')} out, {time.time() - started:.0f} s", flush=True)
     return {"seconds": round(time.time() - started, 1), "prompt_tokens": used.get("prompt_tokens"),
             "answer_tokens": used.get("completion_tokens"), **vars(answer)}

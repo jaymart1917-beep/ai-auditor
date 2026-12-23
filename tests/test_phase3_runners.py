@@ -44,6 +44,14 @@ def test_reading_the_answer(text, line, problem):
     assert (answer.line, bool(answer.problem)) == (line, problem)
 
 
+def test_an_answer_cut_off_says_so(monkeypatch):
+    class Reply:
+        raise_for_status = staticmethod(lambda: None)
+        json = staticmethod(lambda: {"choices": [{"message": {"content": "<think>still adding"}, "finish_reason": "length"}]})
+    monkeypatch.setattr(ai.requests, "post", lambda *a, **k: Reply)
+    assert ai.ask("m", "text", "thinking")["problem"] == "ran out of room"
+
+
 XML = b'<x><us-gaap:Assets contextRef="c" id="f-1" unitRef="usd">100</us-gaap:Assets><us-gaap:Cash id="f-10">100</us-gaap:Cash></x>'
 
 
