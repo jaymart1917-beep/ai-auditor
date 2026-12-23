@@ -331,3 +331,21 @@ These are tuning scores. The checks were adjusted on these same filings, so the 
   a reported number with another number, a sum, or a limit such as "can't be negative". Rules about tags, labels, dates or missing items are out.
 - A DQC finding counts as catching a planted error only if it isn't in the unchanged filing, and its message names the changed line, or a total it feeds, together with that line's number.
 - The DQC rules have no 2022 edition, so one corrected tuning filing that uses 2022 tags can't be run.
+
+**2026-12-23, `checks-v3`, after a closer look at the 11 filings `checks-v2` still flagged.** Each flagged number was compared with the printed pages of both
+years' filings. Labels, reasons and source links are in `phase3/flags-tuning.csv`: 8 real inconsistencies in the filing, 3 our mistakes (Fortitude Gold,
+American Ocean Minerals, Athene), 0 can't tell. "Real" means the printed numbers disagree, not which one is right or why. Lakeland and Solitron each had a
+real difference and a second flag that was ours. The table above is from before this review. No rule names a company.
+
+| Check | General cause fixed |
+|---|---|
+| 5 | **Wrongly explained:** a general "reclassified" sentence no longer explains a change that goes along with a change in total equity or net income, because moving amounts between lines can't cause that. Found in AltEnergy, whose equity change had been called Explained |
+| 5 | A change is followed through every total it passes, so a line folded into another section is recognized |
+| 5 | A renamed line is matched by its tag and amount before its wording, and a figure rounded to thousands can match the exact one (within 500, and only from 100,000 up) |
+| 5 | A disclosed accounting change is also confirmed when the changes in a line, its total and the total's other parts agree. Lines split by entity under names that changed are left out of that sum |
+| 5 | Part of a line that the filing says it changed, with no sum to confirm the part, is Couldn't check |
+| 5 | The same amount with the opposite sign counts as a match only if both filings' own pages print it the same way, with or without brackets |
+| 2 | Printed signs are used if they work in every year. Before, only if the plain reading failed in every year |
+
+The first version of the last rule accepted printed signs from a single year. That had been tried and removed before `checks-v2` because it hid planted errors, so
+it was tightened before any planted error was scored.
