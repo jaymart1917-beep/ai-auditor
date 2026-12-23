@@ -13,6 +13,8 @@ from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
+import psutil
+
 FORECAST = r"\AI Forecaster Daily"
 MODEL, NAME, CONTEXT = "qwen/qwen3-8b", "ai-auditor-test", 16384
 STOP_FROM, STOP_UNTIL = (8, 30), (9, 30)  # the forecast starts at 9:00 AM, so everything here is finished before that
@@ -36,14 +38,23 @@ def forecast_running() -> bool:
     return "Running" in text
 
 
+def forecaster_in_use() -> bool:
+    """Any program running from the forecaster's folder, such as its app or a speed test, may be using the model."""
+    for p in psutil.process_iter(["exe", "cmdline"]):
+        words = [p.info["exe"] or "", *(p.info["cmdline"] or [])[:2]]
+        if any("/scripts/ai-forecaster/" in w.replace("\\", "/").lower() for w in words):
+            return True
+    return False
+
+
 def near_nine(now: datetime | None = None) -> bool:
     now = now or datetime.now()
     return STOP_FROM <= (now.hour, now.minute) < STOP_UNTIL
 
 
 def check() -> None:
-    if near_nine() or forecast_running():
-        raise Yield("The forecast is running or about to start")
+    if near_nine() or forecast_running() or forecaster_in_use():
+        raise Yield("The forecaster is running or about to start")
 
 
 def lms(*args: str, limit: int = 180) -> str:
@@ -63,7 +74,7 @@ def wait(minutes: int) -> None:
     while quiet < 3:  # quiet for three checks in a row, so a short gap in the forecast isn't mistaken for its end
         if time.time() > end:
             raise Yield(f"Still busy after {minutes} minutes")
-        quiet = quiet + 1 if not near_nine() and not forecast_running() and not loaded() else 0
+        quiet = quiet + 1 if not near_nine() and not forecast_running() and not forecaster_in_use() and not loaded() else 0
         time.sleep(40)
 
 

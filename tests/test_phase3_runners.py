@@ -17,6 +17,7 @@ def test_nothing_runs_around_the_forecast_start(hour, minute, stop):
 def test_nothing_starts_while_the_forecast_runs(monkeypatch):
     monkeypatch.setattr(turns, "near_nine", lambda now=None: False)
     monkeypatch.setattr(turns, "forecast_running", lambda: True)
+    monkeypatch.setattr(turns, "forecaster_in_use", lambda: False)
     with pytest.raises(turns.Yield):
         turns.check()
 
@@ -88,3 +89,11 @@ def test_findings_already_in_the_unchanged_filing_do_not_count():
     again = {"rule": "DQC.US.0118.1", "message": "Assets 5 - a_htm.xml 99"}
     new = {"rule": "DQC.US.0118.1", "message": "Assets 6 - a_htm.xml 12"}
     assert dqc_score.new_findings([old], [again, new]) == [new]
+
+
+@pytest.mark.parametrize("command, busy", [([r"C:\Scripts\ai-forecaster\.venv\Scripts\python.exe", "speed.py"], True),
+                                           ([r"C:\Scripts\ai-auditor\.venv\Scripts\python.exe", "-m"], False)])
+def test_any_program_of_the_forecaster_counts(monkeypatch, command, busy):
+    program = type("P", (), {"info": {"exe": command[0], "cmdline": command}})()
+    monkeypatch.setattr(turns.psutil, "process_iter", lambda fields: [program])
+    assert turns.forecaster_in_use() is busy
