@@ -38,7 +38,7 @@ Reply with only this JSON:
 SCHEMA = {"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": {
     "type": "object", "required": ["wrong", "line", "reason"], "additionalProperties": False,
     "properties": {"wrong": {"type": "boolean"}, "line": {"type": "string"}, "reason": {"type": "string"}}}}}
-MODES = {"quick": {"suffix": " /no_think", "max_tokens": 400}, "thinking": {"suffix": " /think", "max_tokens": 8000}}
+MODES = {"quick": {"suffix": " /no_think", "max_tokens": 400}, "thinking": {"suffix": " /think", "max_tokens": 4000}}
 
 
 def unit_of(report: Report) -> Decimal:
@@ -119,6 +119,7 @@ def ask(name: str, text: str, mode: str) -> dict:
     answer = read(choice["message"].get("content") or "")
     if choice.get("finish_reason") == "length":
         answer.problem = answer.problem or "ran out of room"
+    print(f"    {mode}: {used.get('prompt_tokens')} tokens in, {used.get('completion_tokens')} out, {time.time() - started:.0f} s", flush=True)
     return {"seconds": round(time.time() - started, 1), "prompt_tokens": used.get("prompt_tokens"),
             "answer_tokens": used.get("completion_tokens"), **vars(answer)}
 

@@ -121,3 +121,13 @@ def test_a_run_stopped_by_other_programs_is_tried_again(monkeypatch):
 def test_the_engine_in_use_is_recorded(monkeypatch):
     monkeypatch.setattr(turns, "lms", lambda *a: "LLM ENGINE  SELECTED\nvulkan@2.90.0   ✓   GGUF\nvulkan@2.89.0       GGUF")
     assert turns.engine() == "vulkan@2.90.0"
+
+
+@pytest.mark.parametrize("already_on, commands", [(True, []), (False, [("server", "start"), ("server", "stop")])])
+def test_the_server_is_only_stopped_if_this_started_it(monkeypatch, already_on, commands):
+    seen, on = [], [already_on]
+    monkeypatch.setattr(turns, "server_on", lambda: on[0])
+    monkeypatch.setattr(turns, "lms", lambda *a: (seen.append(a), on.__setitem__(0, a[-1] == "start")))
+    with turns.server():
+        assert on[0]
+    assert seen == commands

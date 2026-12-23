@@ -14,9 +14,10 @@ from datetime import datetime
 from pathlib import Path
 
 import psutil
+import requests
 
 FORECAST = r"\AI Forecaster Daily"
-MODEL, NAME, CONTEXT = "qwen/qwen3-8b", "ai-auditor-test", 16384
+MODEL, NAME, CONTEXT = "qwen/qwen3-8b", "ai-auditor-test", 8192  # 16384 left only 1 GB of memory free
 STOP_FROM, STOP_UNTIL = (8, 30), (9, 30)  # the forecast starts at 9:00 AM, so everything here is finished before that
 
 
@@ -88,13 +89,45 @@ def wait(minutes: int) -> None:
         time.sleep(40)
 
 
+def server_on() -> bool:
+    try:
+        return requests.get("http://localhost:1234/v1/models", timeout=5).ok
+    except requests.RequestException:
+        return False
+
+
+@contextmanager
+def server():
+    """LM Studio's server, stopped afterwards only if this started it."""
+    if server_on():
+        yield
+        return
+    lms("server", "start")
+    try:
+        for _ in range(30):
+            if server_on():
+                break
+            time.sleep(2)
+        else:
+            raise Yield("LM Studio's server didn't start")
+        yield
+    finally:
+        lms("server", "stop")
+
+
 @contextmanager
 def model():
     """Load the model for this test and unload only that copy afterwards."""
     check()
     if loaded():
         raise Yield("Another program has a model loaded")
-    lms("load", MODEL, "--identifier", NAME, "--context-length", str(CONTEXT), "--gpu", "max", "--ttl", "1800", "-y", limit=300)
+    with server():
+        yield from _model()
+
+
+def _model():
+    lms("load", MODEL, "--identifier", NAME, "--context-length", str(CONTEXT), "--parallel", "1", "--gpu", "max",
+        "--ttl", "1800", "-y", limit=300)
     if NAME not in {m.get("identifier") for m in loaded()}:
         raise Yield("The model didn't load")
     try:
