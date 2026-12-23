@@ -150,9 +150,9 @@ class Auditor:
         return {r.dims: Term(r.label, r.cells[column], weight) for r in st.rows
                 if r.concept == concept and r.dims and r.cells[column]}
 
-    def _another_reading(self, st: Statement, name: str, printed: Term, parts, column: int) -> Test | None:
+    def _another_reading(self, st: Statement, name: str, printed: Term, parts, column: int, signs: bool) -> Test | None:
         """The company's rule can be right while the plain reading of it is wrong. Tries only what is printed on the
-        statement: lines shown per entity, parts that aren't printed at all, and the signs a reader sees."""
+        statement: lines shown per entity, parts that aren't printed at all, and, if `signs`, the signs a reader sees."""
         rows = {r.concept: r for r in reversed(st.rows) if any(r.cells)}
         shown = [(c, w) for c, w in parts if c in rows]
         choices, split = [], 0
@@ -177,14 +177,14 @@ class Auditor:
                                  else "Adds up using only the lines printed on the statement")
                     return test
         test = self._as_printed(st, name, printed, parts, column)
-        if test and test.label == PASS:
+        if signs and test and test.label == PASS:
             test.note = AS_PRINTED
             return test
         return None
 
     def _as_printed(self, st: Statement, name: str, printed: Term, parts, column: int) -> Test | None:
-        """The sum with the signs a reader sees. A wrong number changes this sum as much as the plain one, so it can't
-        hide an error: the two differ only where the company's data and its own page disagree about a sign."""
+        """The sum with the signs a reader sees. Not proof by itself: where a company prints its costs without brackets,
+        a cost with a wrong sign adds up this way."""
         rows = {r.concept: r for r in reversed(st.rows) if any(r.cells)}
         if st.kind == "balance" or printed.fact.concept not in rows:
             return None
@@ -269,7 +269,11 @@ class Auditor:
                     absent = {c for c, group in terms if not group
                               and not any(r.concept == c and any(r.cells) for r in st.rows)}
                     found.append((compare(name, printed, present), absent, i))
-                found = [(self._another_reading(st, test.name, test.printed, parts, i) or test
+                # Printed signs count only if they work in every year, or if the plain reading fails in every year,
+                # because a wrong rule fails always and a wrong number once.
+                seen = [self._as_printed(st, test.name, test.printed, parts, i) for test, _, i in found]
+                signs = len(found) > 1 and (all(test.label == REVIEW for test, _, _ in found) or all(t and t.label == PASS for t in seen))
+                found = [(self._another_reading(st, test.name, test.printed, parts, i, signs) or test
                           if test.label == REVIEW else test, absent, i) for test, absent, i in found]
                 # If the printed signs are the right reading in one year, they also show the real gap in another.
                 printed_signs = any(test.note == AS_PRINTED for test, _, _ in found)

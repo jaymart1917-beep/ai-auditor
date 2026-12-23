@@ -60,19 +60,21 @@ def test_a_part_that_is_not_printed_is_left_out():
     assert [t.label for t in subtotal(a, "Total")] == [PASS]
 
 
-@pytest.mark.parametrize("last_year", [3, -3])
-def test_a_reversed_sign_in_the_data_is_read_as_printed(last_year):
-    a = statement("cashflow", [Y, P], [line("Income", (Y, 5), (P, last_year)), line("Other", (Y, 2), (P, 1)), line("Total", (Y, 7), (P, 4))],
-                  {"Total": [("Income", -1), ("Other", 1)]})
-    found = subtotal(a, "Total")
-    assert [t.label for t in found] == [PASS, PASS] and "sign" in found[0].note
+def test_a_reversed_sign_in_the_rule_is_read_as_printed_only_if_that_works_every_year():
+    def flow(income_last_year, total_last_year):
+        return statement("cashflow", [Y, P], [line("Income", (Y, 5), (P, income_last_year)), line("Other", (Y, 2), (P, 1)),
+                                              line("Total", (Y, 7), (P, total_last_year))], {"Total": [("Income", -1), ("Other", 1)]})
+    assert [t.label for t in subtotal(flow(3, 4), "Total")] == [PASS, PASS]
+    assert [t.label for t in subtotal(flow(0, 1), "Total")] == [PASS, PASS]  # last year's was zero, so both readings work
+    assert REVIEW in [t.label for t in subtotal(flow(-3, 4), "Total")]  # one year reads normally, so the other is an error
 
 
+@pytest.mark.parametrize("brackets", [True, False])  # companies print costs with or without brackets
 @pytest.mark.parametrize("kind", ["income", "cashflow"])
 @pytest.mark.parametrize("changed", [{"Sales": -9}, {"Costs": -2}, {"Total": -7}])
-def test_a_wrong_printed_sign_is_still_flagged(kind, changed):
+def test_a_wrong_printed_sign_is_still_flagged(kind, changed, brackets):
     v = {"Sales": 9, "Costs": 2, "Total": 7} | changed
-    a = statement(kind, [Y, P], [line("Sales", (Y, v["Sales"]), (P, 8)), line("Costs", (Y, v["Costs"]), (P, 3), negate=True),
+    a = statement(kind, [Y, P], [line("Sales", (Y, v["Sales"]), (P, 8)), line("Costs", (Y, v["Costs"]), (P, 3), negate=brackets),
                                  line("Total", (Y, v["Total"]), (P, 5))], {"Total": [("Sales", 1), ("Costs", -1)]})
     assert [t.label for t in subtotal(a, "Total")] == [REVIEW, PASS]
 
