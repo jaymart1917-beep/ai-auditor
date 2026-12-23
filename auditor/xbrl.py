@@ -174,3 +174,19 @@ def parse_presentation(data: bytes, roles: dict[str, Role]) -> None:
 def opening_context(ctx: Context) -> Context:
     """Balance at the start of a period = the closing balance of the day before."""
     return Context(None, ctx.start - timedelta(days=1), ctx.dims)
+
+
+def parse_calculations(data: bytes) -> dict[str, dict[str, list[tuple[str, Decimal]]]]:
+    """The company's own subtotal rules: role -> subtotal -> its parts, each with a +1 or -1 weight."""
+    out: dict[str, dict[str, list[tuple[str, Decimal]]]] = {}
+    for link in parse_xml(data).iter(f"{{{LINK}}}calculationLink"):
+        locs = _locators(link)
+        rules = out.setdefault(link.get(f"{{{XLINK}}}role"), {})
+        for arc in link.iter(f"{{{LINK}}}calculationArc"):
+            if arc.get("use") == "prohibited":
+                continue
+            part = (locs[arc.get(f"{{{XLINK}}}to")], Decimal(arc.get("weight")))
+            parts = rules.setdefault(locs[arc.get(f"{{{XLINK}}}from")], [])
+            if part not in parts:
+                parts.append(part)
+    return out

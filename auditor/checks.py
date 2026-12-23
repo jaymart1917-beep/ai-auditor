@@ -1,0 +1,396 @@
+"""The five checks. All arithmetic is exact, and a missing number is never replaced with a guess."""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from decimal import Decimal
+
+from . import passages
+from .statements import NAMES, Report, Statement
+from .xbrl import Context, Fact, best_fact, parse_calculations
+
+PASS, EXPLAINED, REVIEW, CANT = "Pass", "Explained", "Needs review", "Couldn't check"
+TITLES = {
+    1: "Assets = liabilities + equity",
+    2: "Subtotals add up",
+    3: "Net income matches across statements",
+    4: "Ending cash ties to the balance sheet",
+    5: "Last year's numbers match last year's filing",
+}
+EQUITY = {"us-gaap_StockholdersEquity", "us-gaap_MinorityInterest", "us-gaap_PartnersCapital",
+          "us-gaap_StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "us-gaap_PartnersCapitalIncludingPortionAttributableToNoncontrollingInterest"}
+TEMPORARY_EQUITY = re.compile(r"TemporaryEquity|RedeemableNoncontrollingInterest")
+NET_INCOME = ["us-gaap_ProfitLoss", "us-gaap_NetIncomeLoss",
+              "us-gaap_IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest",
+              "us-gaap_IncomeLossFromContinuingOperations", "us-gaap_NetIncomeLossAvailableToCommonStockholdersBasic"]
+NCI_INCOME = re.compile(r"us-gaap_(NetIncomeLossAttributableTo\w*Noncontrolling\w*|MinorityInterestIn\w+)")
+
+
+@dataclass
+class Term:
+    label: str
+    fact: Fact
+    weight: Decimal = Decimal(1)
+
+
+@dataclass
+class Test:
+    """One comparison: a printed number against the numbers that should equal it."""
+    name: str
+    label: str
+    note: str = ""
+    period: Context | None = None
+    printed: Term | None = None
+    parts: list[Term] = field(default_factory=list)
+    difference: Decimal | None = None
+    evidence: list = field(default_factory=list)
+
+
+@dataclass
+class Result:
+    number: int
+    label: str
+    summary: str
+    tests: list[Test] = field(default_factory=list)
+
+
+def rounding(fact: Fact) -> Decimal:
+    """The most a printed number can differ from the exact one: half of its last printed digit."""
+    if fact.decimals in (None, "INF"):
+        return Decimal(0)
+    return Decimal(10) ** -int(fact.decimals) / 2
+
+
+def compare(name: str, printed: Term, parts: list[Term]) -> Test:
+    total = sum((t.weight * t.fact.value for t in parts), Decimal(0))
+    allowed = rounding(printed.fact) + sum((abs(t.weight) * rounding(t.fact) for t in parts), Decimal(0))
+    difference = printed.fact.value - total
+    ok = abs(difference) <= allowed
+    note = "" if difference == 0 else "Within rounding" if ok else "Doesn't match"
+    return Test(name, PASS if ok else REVIEW, note, printed.fact.context, printed, parts, difference)
+
+
+def overall(number: int, tests: list[Test], nothing: str) -> Result:
+    count = {k: sum(t.label == k for t in tests) for k in (PASS, EXPLAINED, REVIEW, CANT)}
+    done = len(tests) - count[CANT]
+    if not done:
+        return Result(number, CANT, tests[0].note if tests else nothing, tests)
+    label = REVIEW if count[REVIEW] else EXPLAINED if count[EXPLAINED] else PASS
+    summary = f"{count[PASS]} of {done} comparisons match"
+    if count[CANT]:
+        summary += f"; {count[CANT]} couldn't be checked"
+    return Result(number, label, summary, tests)
+
+
+class Auditor:
+    def __init__(self, report: Report, last_year: Report | None = None):
+        self.report, self.last_year = report, last_year
+        self.st: dict[str, Statement] = {s.kind: s for s in report.statements}
+        self.facts = report.package.facts
+        self.rules = parse_calculations(report.package.calculations)
+
+    def run(self) -> list[Result]:
+        return [self.balance(), self.subtotals(), self.net_income(), self.cash(), self.prior_year()]
+
+    # --- helpers ---
+    def _term(self, st: Statement, concept: str, column: int, weight=Decimal(1)) -> Term | None:
+        # A balance on the cash flow statement is printed as opening and closing; rules are about the closing one.
+        fact = st.find(concept, column, closing=True)
+        if fact is None:
+            found = self.facts.get((concept, st.columns[column]))
+            fact = best_fact(found) if found else None
+        return Term(st.label(concept), fact, weight) if fact else None
+
+    def _rules_for(self, st: Statement) -> list[tuple[str, list[tuple[str, Decimal]]]]:
+        """Subtotal rules for a statement, including ones the company filed under another section."""
+        printed = {r.concept for r in st.rows if not r.is_heading}
+        found, seen = [], set()
+        for role in sorted(self.rules, key=lambda uri: uri != st.role):
+            for total, parts in self.rules[role].items():
+                key = (total, frozenset(parts))
+                if key in seen or total not in printed:
+                    continue
+                if role == st.role or all(c in printed for c, _ in parts):
+                    seen.add(key)
+                    found.append((total, parts))
+        return found
+
+    def _missing(self, kind: str, number: int) -> Result:
+        return Result(number, CANT, f"{NAMES[kind]} not found in the tagged data")
+
+    # --- check 1 ---
+    def balance(self) -> Result:
+        st = self.st.get("balance")
+        if not st:
+            return self._missing("balance", 1)
+        both = "us-gaap_LiabilitiesAndStockholdersEquity"
+        rule = next((parts for total, parts in self._rules_for(st) if total == both), None)
+        if rule is None:
+            printed = {r.concept for r in st.rows if not r.is_heading}
+            equity = max(printed & EQUITY, key=len, default=None)  # the longer name includes noncontrolling interests
+            pieces = [c for c in printed if c == "us-gaap_Liabilities" or TEMPORARY_EQUITY.search(c)] + [equity]
+            if equity == "us-gaap_StockholdersEquity" and "us-gaap_MinorityInterest" in printed:
+                pieces.append("us-gaap_MinorityInterest")
+            if equity and "us-gaap_Liabilities" in printed:
+                rule = [(c, Decimal(1)) for c in pieces]
+        tests = []
+        for i, column in enumerate(st.columns):
+            assets, total = self._term(st, "us-gaap_Assets", i), self._term(st, both, i)
+            if assets and total:
+                tests.append(compare("Total assets = total liabilities and equity", assets, [total]))
+            name = "Total assets = liabilities + equity, from their parts"
+            parts = [t for c, w in rule or [] if (t := self._term(st, c, i, w))]
+            if not assets or not any(t.fact.concept in EQUITY for t in parts):
+                tests.append(Test(name, CANT, "Liabilities and equity aren't both available", column))
+                continue
+            test = compare(name, assets, parts)
+            liabilities = [t for t in parts if t.fact.concept not in EQUITY
+                           and not TEMPORARY_EQUITY.search(t.fact.concept)]
+            if all(t.fact.concept != "us-gaap_Liabilities" for t in liabilities):
+                value = sum(t.weight * t.fact.value for t in liabilities)
+                test.note = (test.note + ". " if test.note else "") + (
+                    f"Total liabilities isn't reported, so it was calculated: "
+                    f"{' + '.join(money(t.fact.value) for t in liabilities)} = {money(value)}")
+            tests.append(test)
+        return overall(1, tests, "No balance sheet columns found")
+
+    # --- check 2 ---
+    def subtotals(self) -> Result:
+        tests = []
+        for kind, st in self.st.items():
+            rules = self._rules_for(st)
+            for total, parts in rules:
+                for i, column in enumerate(st.columns):
+                    printed = self._term(st, total, i)
+                    if printed is None:
+                        continue
+                    terms = [(c, self._term(st, c, i, w)) for c, w in parts]
+                    present = [t for _, t in terms if t]
+                    name = f"{NAMES[kind]}: {printed.label}"
+                    if not present:
+                        tests.append(Test(name, CANT, "None of its parts are reported", column))
+                        continue
+                    test = compare(name, printed, present)
+                    absent = [st.label(c) for c, t in terms if t is None]
+                    if test.label == REVIEW and absent:
+                        test.label = CANT
+                        test.note = f"No number is reported for: {', '.join(absent)}"
+                    tests.append(test)
+            covered = {total for total, _ in rules}
+            for row in st.rows:
+                if row.is_total and not row.is_heading and row.concept not in covered:
+                    tests.append(Test(f"{NAMES[kind]}: {row.label}", CANT,
+                                      "The company's data doesn't say which lines add up to this total"))
+            tests += self._breakdowns(kind, st)
+        return overall(2, tests, "The filing has no subtotal rules")
+
+    def _breakdowns(self, kind: str, st: Statement) -> list[Test]:
+        """Lines split on the statement itself, e.g. product + service revenue = total revenue."""
+        groups: dict = {}
+        for row in st.rows:
+            if len(row.dims) == 1:
+                groups.setdefault((row.concept, row.dims[0][0]), []).append(row)
+        tests = []
+        for (concept, _), rows in groups.items():
+            if len(rows) < 2:
+                continue
+            found = []
+            for i in range(len(st.columns)):
+                printed = self._term(st, concept, i)
+                parts = [Term(r.label, r.cells[i]) for r in rows if r.cells[i]]
+                if printed and len(parts) == len(rows):
+                    found.append(compare(f"{NAMES[kind]}: {printed.label}, by part", printed, parts))
+            # If it never adds up, the parts shown aren't a full breakdown, so there is nothing to test.
+            if any(t.label == PASS for t in found):
+                tests += found
+        return tests
+
+    # --- check 3 ---
+    def net_income(self) -> Result:
+        income, flow = self.st.get("income"), self.st.get("cashflow")
+        if not income or not flow:
+            return self._missing("cashflow" if income else "income", 3)
+        tests = []
+        for i, column in enumerate(flow.columns):
+            name = "Net income: cash flow statement = income statement"
+            start = next((c for c in NET_INCOME if flow.find(c, i)), None)
+            if column not in income.columns or start is None:
+                tests.append(Test(name, CANT, "No matching net income line on both statements", column))
+                continue
+            j = income.columns.index(column)
+            printed = Term(flow.label(start) + " (cash flow)", flow.find(start, i))
+            same = income.find(start, j)
+            if same:
+                tests.append(compare(name, printed, [Term(income.label(start), same)]))
+                continue
+            parent = income.find("us-gaap_NetIncomeLoss", j)
+            outside = [Term(r.label, r.cells[j]) for r in income.rows if NCI_INCOME.fullmatch(r.concept) and r.cells[j]]
+            if start == "us-gaap_ProfitLoss" and parent:
+                test = compare(name, printed, [Term(income.label(parent.concept), parent), *outside])
+                test.note = (test.note + ". " if test.note else "") + "Includes noncontrolling interests"
+                tests.append(test)
+            else:
+                tests.append(Test(name, CANT, "The two statements use different measures of net income", column))
+        return overall(3, tests, "No annual columns found")
+
+    # --- check 4 ---
+    def cash(self) -> Result:
+        sheet, flow = self.st.get("balance"), self.st.get("cashflow")
+        if not sheet or not flow:
+            return self._missing("cashflow" if sheet else "balance", 4)
+        ending = next((r.concept for r in reversed(flow.rows) if not r.dims and any(r.cells)
+                       and re.match(r"us-gaap_Cash\w*$", r.concept) and "PeriodIncrease" not in r.concept
+                       and sum(x.concept == r.concept for x in flow.rows) > 1), None)
+        if ending is None:
+            return Result(4, CANT, "No opening and closing cash lines found on the cash flow statement")
+        tests = []
+        for i, column in enumerate(flow.columns):
+            close = flow.find(ending, i, closing=True)
+            opening = flow.find(ending, i)
+            change = next((r.cells[i] for r in flow.rows if "PeriodIncreaseDecrease" in r.concept and r.cells[i]), None)
+            if close and opening and change and opening is not close:
+                tests.append(compare("Opening cash + change = closing cash", Term("Closing cash", close),
+                                     [Term("Opening cash", opening), Term("Change in cash", change)]))
+            j = next((k for k, c in enumerate(sheet.columns) if c.end == column.end), None)
+            if j is not None:
+                tests.append(self._tie_cash(sheet, j, flow, ending, close))
+        return overall(4, tests, "No year appears on both statements")
+
+    def _tie_cash(self, sheet, j, flow, ending, close) -> Test:
+        name = "Closing cash = cash on the balance sheet"
+        column = sheet.columns[j]
+        if close is None:
+            return Test(name, CANT, "No closing cash for this year", column)
+        printed = Term("Closing cash (cash flow)", close)
+        lines = [Term(r.label, r.cells[j]) for r in sheet.rows if r.cells[j] and not r.dims and not r.is_total
+                 and re.match(r"us-gaap_(Cash(?!CashEquivalentsAndShortTerm)\w*|RestrictedCash\w*"
+                              r"|InterestBearingDepositsInBanks)$", r.concept)]
+        if not lines:
+            return Test(name, CANT, "No cash line on the balance sheet", column)
+        first = compare(name, printed, lines[:1])
+        if first.label == PASS:
+            return first
+        # The company's own reconciliation, wherever it appears in the filing.
+        for rules in self.rules.values():
+            parts = [t for c, w in rules.get(ending, []) if (t := self._term(sheet, c, j, w))]
+            if len(parts) > 1 and len(parts) == len(rules[ending]) and parts[0].fact.concept.startswith("us-gaap_Cash"):
+                test = compare(name, printed, parts)
+                if test.label == PASS:
+                    test.note = "Matches using the company's own reconciliation, which includes restricted cash"
+                    return test
+        for n in range(2, len(lines) + 1):
+            test = compare(name, printed, lines[:n])
+            if test.label == PASS:
+                test.note = "Matches after adding the balance sheet's other cash lines"
+                return test
+        restricted = {}
+        for (concept, ctx), found in self.facts.items():
+            if ctx == column and re.search(r"RestrictedCash", concept) and concept != ending:
+                restricted[concept] = Term(concept.split("_", 1)[1], best_fact(found))
+        split = [t for c, t in restricted.items() if re.search(r"(Current|Noncurrent)$", c)]
+        for extra in [*([t] for t in restricted.values()), split]:
+            test = compare(name, printed, [lines[0], *extra])
+            if extra and test.label == PASS:
+                test.note = "Matches after adding restricted cash reported in the notes"
+                return test
+        if not restricted:
+            first.label = CANT
+            first.note = (f"The two differ by {money(first.difference)}, and the filing has no tagged "
+                          "restricted cash amount to explain it")
+        return first
+
+    # --- check 5 ---
+    def prior_year(self) -> Result:
+        if self.last_year is None:
+            return Result(5, CANT, "Last year's 10-K isn't available")
+        old = {s.kind: s for s in self.last_year.statements}
+        old_facts = self.last_year.package.facts
+        tests = []
+        for kind, st in self.st.items():
+            for i, column in enumerate(st.columns):
+                before = old.get(kind)
+                if before is None or column not in before.columns:
+                    continue
+                j = before.columns.index(column)
+                for row in st.rows:
+                    now = row.cells[i]
+                    if now is None:
+                        continue
+                    same = [r for r in before.rows if r.concept == row.concept and r.dims == row.dims and r.cells[j]]
+                    turn = [r for r in st.rows if r.concept == row.concept and r.dims == row.dims].index(row)
+                    was = same[min(turn, len(same) - 1)].cells[j] if same else None
+                    if was is None and (row.concept, now.context) in old_facts:
+                        was = best_fact(old_facts[(row.concept, now.context)])
+                    flip = Decimal(1)
+                    if was is None:  # the company may have changed the tag but kept the line
+                        twin = [r for r in before.rows if words(r.label) == words(row.label) and r.cells[j]
+                                and r.cells[j].unit == now.unit]
+                        if len(twin) == 1:
+                            was = twin[0].cells[j]
+                            flip = Decimal(-1) if twin[0].negate != row.negate else flip
+                    name = f"{NAMES[kind]}: {row.label}"
+                    if was is None:
+                        tests.append(Test(name, CANT, "This line isn't in last year's filing", column, Term(row.label, now)))
+                        continue
+                    test = compare(name, Term(row.label, now), [Term("Last year's filing", was, flip)])
+                    tests.append(test)
+        self._explain_changes(tests)
+        return overall(5, tests, "No year appears in both filings")
+
+    def _explain_changes(self, tests: list[Test]) -> None:
+        """Label a change Explained only when the filing states the reason and the numbers bear it out."""
+        changed = [t for t in tests if t.label == REVIEW]
+        if not changed:
+            return
+        self._stock_split(changed)
+        for kind, st in self.st.items():
+            for i, column in enumerate(st.columns):
+                here = [t for t in changed if t.label == REVIEW and t.name.startswith(NAMES[kind])
+                        and t.printed.fact in [r.cells[i] for r in st.rows]]
+                if here:
+                    self._reclassified(st, tests, here)
+
+    def _stock_split(self, changed: list[Test]) -> None:
+        ratios = {f.value for (c, _), fs in self.facts.items() if "StockSplitConversionRatio" in c for f in fs}
+        for t in changed:
+            now, was = t.printed.fact, t.parts[0].fact.value
+            if now.unit in ("shares", "USD/shares") and now.value and was:
+                ratio = now.value / was if now.unit == "shares" else was / now.value
+                match = next((r for r in ratios if r > 1 and abs(ratio / r - 1) < Decimal("0.01")), None)
+                if match:
+                    t.label, t.note = EXPLAINED, f"Restated for a {match:f}-for-1 stock split tagged in this filing"
+
+    def _reclassified(self, st: Statement, tests: list[Test], here: list[Test]) -> None:
+        """Moving amounts between lines changes the lines but not the totals they feed."""
+        changed = {t.printed.fact.concept: t for t in here}
+        found = None
+        for total, parts in self._rules_for(st):
+            inside = [c for c, _ in parts]
+            moved = [c for c in inside if c in changed]
+            fresh = [t for t in tests if t.label == CANT and t.printed and t.printed.fact.concept in inside
+                     and t.period == here[0].period]
+            if not moved or total in changed or not (len(moved) > 1 or fresh):
+                continue
+            weight = dict(parts)
+            net = sum(weight[c] * changed[c].difference * 1 for c in moved)
+            net += sum(weight[t.printed.fact.concept] * t.printed.fact.value for t in fresh)
+            if abs(net) > sum(rounding(changed[c].printed.fact) * 2 for c in moved):
+                continue
+            found = found if found is not None else passages.find(self.report, passages.RECLASSIFIED)
+            for c in moved:
+                t = changed[c]
+                t.note = f"Amounts moved between lines; {st.label(total)} is unchanged"
+                if found:
+                    t.label, t.evidence = EXPLAINED, found[:2]
+
+
+def words(label: str) -> str:
+    return re.sub(r"\W+", " ", re.sub(r"\d", "", label)).strip().lower()
+
+
+def money(value: Decimal) -> str:
+    """Amounts in millions when they are whole or large enough, otherwise in full."""
+    if abs(value) >= 1_000_000 and value % 100_000 == 0:
+        return f"{(value / 1_000_000).normalize():,f}M"
+    return f"{value.normalize():,f}"

@@ -22,6 +22,8 @@ class Row:
     concept: str
     cells: list[Fact | None]  # None = the filing gives no number here
     negate: bool = False  # the company shows this number with its sign flipped
+    is_total: bool = False  # the company labels this line as a total
+    dims: tuple = ()  # set when this line is one part of a breakdown, e.g. product revenue
 
     @property
     def is_heading(self) -> bool:
@@ -39,6 +41,15 @@ class Statement:
     columns: list[Context]
     rows: list[Row] = field(default_factory=list)
     sec_view: str | None = None  # the SEC's own rendering of this statement
+    role: str = ""
+
+    def find(self, concept: str, column: int, closing: bool = False) -> Fact | None:
+        """The number printed on this statement. For balances printed twice, closing picks the later one."""
+        cells = [r.cells[column] for r in self.rows if r.concept == concept and not r.dims and r.cells[column]]
+        return None if not cells else cells[-1 if closing else 0]
+
+    def label(self, concept: str) -> str:
+        return next((r.label for r in self.rows if r.concept == concept), concept.split("_", 1)[-1])
 
 
 @dataclass
@@ -128,9 +139,10 @@ def build(kind: str, role: Role, facts, labels) -> Statement:
             part = [cell(line.concept, c, line.label_role, dims) for c in st.columns]
             if any(part):
                 name = f"{text}: {', '.join(label(m) for _, m in dims)}"
-                split_rows.append(Row(name, line.depth + 1, line.concept, part, negate))
+                split_rows.append(Row(name, line.depth + 1, line.concept, part, negate, dims=dims))
         if any(cells) or split_rows or line.concept.endswith("Abstract"):
-            st.rows.append(Row(text, line.depth, line.concept, cells, negate))
+            st.rows.append(Row(text, line.depth, line.concept, cells, negate,
+                               is_total="total" in line.label_role.lower()))
             st.rows.extend(split_rows)
     # Drop headings with nothing under them, then remove unused indentation.
     kept = [r for i, r in enumerate(st.rows) if not r.is_heading
@@ -255,6 +267,7 @@ def load(edgar: Edgar, filing: Filing) -> Report:
         if kind not in chosen:
             continue
         st = build(kind, chosen[kind], pack.facts, pack.labels)
+        st.role = chosen[kind].uri
         use_own_copies(st, pack.facts, positions)
         page = pack.views.get(chosen[kind].uri)
         st.sec_view = filing.base_url + page if page else None
