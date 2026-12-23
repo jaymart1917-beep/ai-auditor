@@ -31,6 +31,7 @@ NCI_INCOME = re.compile(r"us-gaap_(NetIncomeLossAttributableTo\w*Noncontrolling\
 NCI_CONTINUING = "us-gaap_IncomeLossFromContinuingOperationsAttributableToNoncontrollingEntity"
 OWNED_VIE = (("srt_ConsolidatedEntitiesAxis", "us-gaap_VariableInterestEntityPrimaryBeneficiaryMember"),)
 CASH_LINE = re.compile(r"us-gaap_(Cash|RestrictedCash)")
+AS_PRINTED = "Adds up as printed; a sign in the company's data is reversed"
 HELD_CASH = re.compile(r"Cash(?!\w*PeriodIncrease)\w*(DisposalGroup|HeldForSale|DiscontinuedOperation)")
 
 
@@ -53,6 +54,7 @@ class Test:
     difference: Decimal | None = None
     evidence: list = field(default_factory=list)
     essential: bool = False  # the check can't pass if this comparison couldn't be made
+    in_step: bool = False  # the line and every total that uses it changed by amounts that agree with each other
 
     @property
     def shown(self) -> str:
@@ -148,10 +150,9 @@ class Auditor:
         return {r.dims: Term(r.label, r.cells[column], weight) for r in st.rows
                 if r.concept == concept and r.dims and r.cells[column]}
 
-    def _another_reading(self, st: Statement, name: str, printed: Term, parts, column: int, signs: bool) -> Test | None:
+    def _another_reading(self, st: Statement, name: str, printed: Term, parts, column: int) -> Test | None:
         """The company's rule can be right while the plain reading of it is wrong. Tries only what is printed on the
-        statement: lines shown per entity, parts that aren't printed at all, and the signs a reader sees. The signs are
-        tried only if the plain reading fails in every year, because a wrong rule fails always and a wrong number once."""
+        statement: lines shown per entity, parts that aren't printed at all, and the signs a reader sees."""
         rows = {r.concept: r for r in reversed(st.rows) if any(r.cells)}
         shown = [(c, w) for c, w in parts if c in rows]
         choices, split = [], 0
@@ -175,15 +176,22 @@ class Auditor:
                     test.note = ("Adds up using the lines printed for each part or entity" if split
                                  else "Adds up using only the lines printed on the statement")
                     return test
-        if signs and st.kind != "balance" and printed.fact.concept in rows:
-            side = -1 if rows[printed.fact.concept].negate else 1
-            seen = [Term(t.label, t.fact, Decimal(side * (-1 if rows[c].negate else 1)))
-                    for c, w in shown for t in self._terms(st, c, column, w)]
-            test = compare(name, printed, seen)
-            if test.label == PASS and seen:
-                test.note = "Adds up as printed; a sign in the company's data is reversed"
-                return test
+        test = self._as_printed(st, name, printed, parts, column)
+        if test and test.label == PASS:
+            test.note = AS_PRINTED
+            return test
         return None
+
+    def _as_printed(self, st: Statement, name: str, printed: Term, parts, column: int) -> Test | None:
+        """The sum with the signs a reader sees. A wrong number changes this sum as much as the plain one, so it can't
+        hide an error: the two differ only where the company's data and its own page disagree about a sign."""
+        rows = {r.concept: r for r in reversed(st.rows) if any(r.cells)}
+        if st.kind == "balance" or printed.fact.concept not in rows:
+            return None
+        side = -1 if rows[printed.fact.concept].negate else 1
+        seen = [Term(t.label, t.fact, Decimal(side * (-1 if rows[c].negate else 1)))
+                for c, w in parts if c in rows for t in self._terms(st, c, column, w)]
+        return compare(name, printed, seen) if seen else None
 
     def _rules_for(self, st: Statement) -> list[tuple[str, list[tuple[str, Decimal]]]]:
         """Subtotal rules for a statement. Another section's rule is used only when this one has none for that total,
@@ -261,9 +269,12 @@ class Auditor:
                     absent = {c for c, group in terms if not group
                               and not any(r.concept == c and any(r.cells) for r in st.rows)}
                     found.append((compare(name, printed, present), absent, i))
-                signs = len(found) > 1 and all(test.label == REVIEW for test, _, _ in found)
-                found = [(self._another_reading(st, test.name, test.printed, parts, i, signs) or test
-                          if test.label == REVIEW else test, absent) for test, absent, i in found]
+                found = [(self._another_reading(st, test.name, test.printed, parts, i) or test
+                          if test.label == REVIEW else test, absent, i) for test, absent, i in found]
+                # If the printed signs are the right reading in one year, they also show the real gap in another.
+                printed_signs = any(test.note == AS_PRINTED for test, _, _ in found)
+                found = [(self._as_printed(st, test.name, test.printed, parts, i) or test
+                          if printed_signs and test.label == REVIEW else test, absent) for test, absent, i in found]
                 # A missing part excuses a mismatch only if the total never adds up without it. If it does add up
                 # in another year, the part isn't needed and the mismatch is real.
                 unneeded = [absent for test, absent in found if test.label == PASS]
@@ -536,8 +547,10 @@ class Auditor:
                                      and r.cells[j].unit == now.unit and (r.concept == row.concept or repeated(r, now))
                                      and (r.cells[j].context.start, r.cells[j].context.end)
                                      == (now.context.start, now.context.end)), twin)
-                    if key is by_label and id(twin) in matched:
-                        twin = None
+                    if key is by_label and (id(twin) in matched or any(
+                            r is not row and by_tag(r) == by_tag(twin) and r.cells[i] and same_amount(r.cells[i], twin.cells[j])
+                            and not same_amount(now, twin.cells[j]) for r in st.rows)):
+                        twin = None  # last year's line is already matched, or its tag and amount are on another line now
                         continue
                     if twin.negate != row.negate and (key is by_label or twin.cells[j].value == -now.value):
                         flip = Decimal(-1)  # the same printed number, tagged with the opposite sign
@@ -548,6 +561,10 @@ class Auditor:
                 same_line[twin.concept] = row.concept
                 test = compare(name, Term(row.label, now), [Term("Last year's filing", twin.cells[j], flip)])
                 self._change_of_units(test)
+                if test.label == REVIEW and now.value == -twin.cells[j].value:
+                    side, before_side = in_brackets(self.report, now), in_brackets(self.last_year, twin.cells[j])
+                    if side is not None and side == before_side:
+                        test.label, test.note = PASS, "Printed the same way in both filings; only the sign in the data differs"
                 delta = Decimal(0) if test.label != REVIEW else test.difference
             else:
                 delta = now.value
@@ -582,6 +599,8 @@ class Auditor:
             test.note = "The printed digits are the same; last year's data left out the thousands or millions"
         elif rounding(now) >= 500 and rounding(was) < 1 and abs(test.difference) <= rounding(now) * 4:
             test.label, test.note = PASS, "Within rounding: this year's filing is the first to round this figure"
+        elif same_amount(now, was):
+            test.label, test.note = PASS, "Within rounding: one of the two figures is rounded to thousands"
 
     def _explain(self, st, before, tests, moves, fresh, same_line) -> None:
         """Explain a changed line only if every dollar is accounted for by other lines and the top total didn't move."""
@@ -601,6 +620,7 @@ class Auditor:
                 if c in fresh and c in rules and c != total and any(p in same_line.values() for p, _ in rules[c]):
                     rules[total] = [x for x in rules[total] if x[0] != c] + [(p, w * v) for p, v in rules[c]]
         unit = max(rounding(t.printed.fact) for t in changed) * 2
+        split = {r.concept for s in (st, before) for r in s.rows if r.dims} - {r.concept for r in st.rows if not r.dims and any(r.cells)}
 
         def balanced(total):
             movers = [w * moves.get(c, 0) for c, w in rules[total]]
@@ -610,33 +630,52 @@ class Auditor:
         grossed = (st.kind == "balance" and moves.get(both[0], 0) and moves.get(both[0]) == moves.get(both[1])
                    and not any(moves.get(c) for c in EQUITY))
 
-        def settled(total, seen=()):
+        def balanced_in_full(total):
+            """The same, using only lines printed as one figure. Lines split by entity can't be matched when the names
+            of the entities change, but the changes in the others must still agree with the total to the dollar."""
+            movers = [w * moves.get(c, 0) for c, w in rules[total] if c not in split]
+            return any(movers) and total not in split and abs(sum(movers) - moves.get(total, 0)) <= unit
+
+        def path(total, seen=()):
+            """From a total up to one that didn't move, through totals whose changes agree."""
             if not moves.get(total, 0) or (grossed and total in both):
-                return total
+                return [total]
             for above, parts in rules.items():
                 if above not in seen and total in dict(parts) and balanced(above):
-                    top = settled(above, (*seen, total))
-                    if top:
-                        return top
-            return None
+                    if up := path(above, (*seen, total)):
+                        return [total, *up]
+            return []
+
+        def bottom_line(movers):
+            """Total equity or net income changed. Moving amounts between lines can't do that."""
+            return next((name for name, group in (("total equity", EQUITY), ("net income", NET_INCOME))
+                         if abs(sum(moves.get(c, 0) for c in movers if c in group)) > unit), None)
 
         quotes = None
         for t in changed:
-            concept = t.printed.fact.concept
-            home = next((x for x, parts in rules.items() if concept in dict(parts) and balanced(x) and settled(x)), None)
+            concept, dims = t.printed.fact.concept, t.printed.fact.context.dims
+            if dims and st.find(concept, st.columns.index(replace(t.period, dims=()))) is not None:
+                continue  # part of a line that is printed in full, so no total depends on it
+            uses = [x for x, parts in rules.items() if x == concept or concept in dict(parts)]
+            t.in_step = bool(uses) and all(balanced(x) or balanced_in_full(x) for x in uses)
+            home = next((x for x, parts in rules.items() if concept in dict(parts) and balanced(x) and path(x)), None)
             if home is None and grossed and concept in both:
                 home = concept
             if home is None:
                 self._absorbed(t, st, before, moves, fresh, rules)
                 continue
-            movers = [c for c, _ in rules[home] if moves.get(c)]
+            way = path(home)
+            movers = {c for x in way for c, _ in rules.get(x, []) if moves.get(c)}
+            if changed_total := bottom_line(movers):
+                t.note = f"The change goes along with a change in {changed_total}, which moving amounts between lines can't cause"
+                continue
             if quotes is None:
                 sale = any(re.search(r"HeldForSale|DisposalGroup", c) for c in moves if moves[c])
                 quotes = passages.reasons(self.report, held_for_sale=sale)
             t.evidence = passages.rank(quotes, t.printed.label)[:2]
             t.note = ("Total assets rose or fell by exactly as much as total liabilities; equity is unchanged"
-                      if grossed and settled(home) in both else
-                      f"Amounts moved between lines; {st.label(settled(home))} is unchanged")
+                      if grossed and way[-1] in both else
+                      f"Amounts moved between lines; {st.label(way[-1])} is unchanged")
             if t.evidence:
                 t.label = EXPLAINED
             elif any(c in fresh for c in movers) and not grossed:
@@ -673,7 +712,8 @@ class Auditor:
 
     def _disclosed(self, st: Statement, column: Context, tests: list[Test], earlier: list[Test]) -> None:
         """A change the filing says it made on purpose: a restatement, a new accounting rule or a discontinued business.
-        The sentence alone is not enough. Every subtotal using the line must add up in both filings."""
+        The sentence alone is not enough. Every subtotal using the line must add up in both filings, or the changes in
+        the line, its total and the total's other parts must agree to the dollar."""
         changed = [t for t in tests if t.label == REVIEW]
         if not changed:
             return
@@ -684,9 +724,13 @@ class Auditor:
             self._last = Auditor(self.last_year)
         for t in changed:
             now, was = ((NAMES[st.kind], x.fact.concept, x.fact.context.dims, column.end) for x in (t.printed, t.parts[0]))
-            if quotes and self._adds_up().get(now) and self._last._adds_up().get(was):
+            if quotes and (t.in_step or (self._adds_up().get(now) and self._last._adds_up().get(was))):
                 t.label, t.evidence = EXPLAINED, passages.rank(quotes, t.printed.label)[:2]
                 t.note = "The filing says it changed its earlier figures, and the changed figures add up"
+        whole = {t.printed.fact.concept for t in tests if t.label == EXPLAINED and t.evidence and not t.printed.fact.context.dims}
+        for t in changed:
+            if t.label == REVIEW and t.printed.fact.context.dims and t.printed.fact.concept in whole:
+                t.label, t.note = CANT, "Part of a line the filing says it changed, with no sum to confirm the part's new figure"
         if st.kind == "income":
             self._follows_net_income(tests)
             self._per_share(tests)
@@ -747,6 +791,23 @@ class Auditor:
             if restated and sum(o.difference == t.difference and o.period == t.period for o in shares) > 1:
                 t.label, t.evidence = EXPLAINED, restated
                 t.note = "Basic and diluted share counts were restated by the same number of shares"
+
+
+def same_amount(a: Fact, b: Fact) -> bool:
+    """Equal, or one is printed to the dollar and the other is the same figure rounded to thousands."""
+    one_rounded = (a.value % 1000 == 0) != (b.value % 1000 == 0)
+    return a.unit == b.unit and bool(a.value) and (a.value == b.value or (
+        a.unit == "USD" and one_rounded and abs(a.value - b.value) <= 500 and min(abs(a.value), abs(b.value)) >= 100_000))
+
+
+def in_brackets(report: Report, fact: Fact) -> bool | None:
+    """Whether the filing's own page prints the number in brackets. None if the number isn't found on a page."""
+    for body in report.package.documents.values():
+        at = body.find(f'id="{fact.fact_id}"'.encode()) if fact.fact_id else -1
+        if at >= 0:
+            before = re.sub(rb"<[^>]*>|&nbsp;|&#160;|\s", b"", body[max(0, at - 1500):body.rfind(b"<", 0, at)])
+            return before.endswith((b"(", b"&#40;"))
+    return None
 
 
 def words(label: str) -> str:
