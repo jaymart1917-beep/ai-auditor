@@ -62,6 +62,7 @@ def test_older_filings_kept_in_a_second_file_are_found(tmp_path):
     old = record(rows()[1:])["filings"]["recent"]
     c = choose.FilingList(listing(tmp_path, {1: main, "CIK0000000001-submissions-001.json": old})).company(1)
     assert not_eligible(c) == "" and choose.chosen_10k(c).accession == "A"
+    assert "missing" in not_eligible(company(tmp_path, main))  # never silently treated as "no 10-K"
 
 
 def test_no_known_corrections_rule(tmp_path):

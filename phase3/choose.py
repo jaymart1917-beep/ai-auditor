@@ -64,6 +64,7 @@ class Company:
     size: str
     operating: bool
     rows: list[Row] = field(default_factory=list)  # newest first
+    incomplete: bool = False  # the SEC's list names an older records file that isn't in the zip
 
     @property
     def industry(self) -> str:
@@ -89,9 +90,8 @@ class FilingList:
         if raw is None:
             return None
         d = json.loads(raw)
-        parts = [d["filings"]["recent"]]
-        parts += [json.loads(self.zip.read(f["name"])) for f in d["filings"]["files"]
-                  if f["filingTo"] >= since and f["name"] in self.names]
+        older = [f["name"] for f in d["filings"]["files"] if f["filingTo"] >= since]
+        parts = [d["filings"]["recent"], *(json.loads(self.zip.read(n)) for n in older if n in self.names)]
         rows = [Row(p["form"][i], p["accessionNumber"][i], p["filingDate"][i], p["reportDate"][i],
                     [x.strip() for x in (p["items"][i] or "").split(",")], bool(p["isInlineXBRL"][i]))
                 for p in parts for i in range(len(p["form"])) if p["filingDate"][i] >= since]
@@ -99,7 +99,8 @@ class FilingList:
         size = ("Large" if text.startswith("large accelerated") else "Accelerated" if text.startswith("accelerated")
                 else "Small" if text.startswith("non-accelerated") else "")
         return Company(cik, d["name"], d.get("tickers") or [], int(d.get("sic") or 0), d.get("sicDescription") or "", size,
-                       d.get("entityType") == "operating", sorted(rows, key=lambda r: r.filed, reverse=True))
+                       d.get("entityType") == "operating", sorted(rows, key=lambda r: r.filed, reverse=True),
+                       any(n not in self.names for n in older))
 
     def with_notice(self) -> list[int]:
         """Every filer whose record mentions an 8-K Item 4.02. A quick text search; the real test comes after."""
@@ -114,6 +115,8 @@ def not_eligible(c: Company | None) -> str:
     """Why a company can't be used, or '' if it can. PHASE3.md, section 1, rule 4."""
     if c is None:
         return "not in the SEC's list"
+    if c.incomplete:
+        return "its older filing records are missing from the list"
     if not c.operating or not c.sic or c.sic in NOT_OPERATING:
         return "not an operating company, or no industry code"
     if not c.size:
@@ -307,6 +310,8 @@ def run(edgar: Edgar, path: Path, log) -> None:
         for n, (c, k, notice, changed) in enumerate(corrected, 1):
             w.writerow(["tuning" if n % 3 == 0 else "held-out", c.cik, c.name, c.industry, c.size, k.period, k.filed,
                         k.accession, notice.filed, notice.accession, "; ".join(changed)])
+    for reason, n in why.most_common():
+        log(f"    {n:6,}  {reason}")
     summary = {"drawn": dict(why), "compared": dict(screened), "notes": notes, "corrected": len(corrected),
                "companies": sum(map(len, groups.values()))}
     (HERE / "selection.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
