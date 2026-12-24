@@ -521,3 +521,18 @@ that day) when part of it no longer fit on the graphics card. The prompt, the 3,
 (`phase3/ai-heldout.csv`: names and error kinds only; no held-out filing was opened). At the faster speed the same 84 runs would take about 2.4 hours.
 - With 28 filings the margins are wide: if 0 were falsely flagged, the real rate could still be up to 12%.
 - No group gives more than one filing, so 8 of the 36 groups aren't in the AI's list.
+
+**2026-12-24, the held-out runner and its scoring, written before the held-out set is opened** (`phase3/heldout*.py`). Tested on tuning filings and made-up data only.
+
+- **The run needs the project owner's approval,** recorded by `python -m phase3.heldout approve`. Without it no held-out filing can be opened. It starts once, continues after
+  a stop, and refuses if any file it uses has changed.
+- **Order:** planted errors are drawn and saved, real corrections are put in groups, then the checks, the AI and DQC run. The results' fingerprint is committed before any flag is judged.
+- **Which corrections the checks could have seen** is decided by the runner itself, before any check runs, with the same code as in tuning (`phase3/groups.py`).
+- **A DQC finding counts as new only if the unchanged filing doesn't have it.** The first scorer compared the exact wording, so an old finding whose amounts moved with the
+  planted error counted as a catch. Section 5 above says it isn't one. The held-out score uses the corrected rule, which was written after seeing 14 tuning copies and can only
+  lower or keep DQC's score there. The report also prints the count by the first rule. Two smaller fixes: DQC's changing word order is ignored, and a line can be named by
+  the taxonomy's own name as well as its tag, which can raise DQC's score.
+- The search for notes skips numbers with fewer than three digits, because they match almost anything. The judge looks for those by hand.
+- **Known weakness in the frozen checks, not changed:** "amended and restated", as in a company's certificate of incorporation, can be taken as a note about restated numbers.
+  In AltEnergy's filing two such quotes back an "Explained" that they have nothing to do with. This can wrongly turn a flag into Explained.
+- While the scoring was being built, two rows of the locked label list were printed. They name two held-out corrected companies and their labels, not a filing or a result.

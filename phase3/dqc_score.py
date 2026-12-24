@@ -34,6 +34,12 @@ def same(finding: dict) -> tuple[str, str]:
     return finding["rule"], re.sub(r"\s*-?\s*\S+_htm\.xml.*$", "", finding["message"])
 
 
+def in_any_order(finding: dict) -> tuple[str, tuple]:
+    """DQC lists a number's dimensions in a different order from run to run, so the same finding can be worded differently."""
+    rule, message = same(finding)
+    return rule, tuple(sorted(w.strip(",") for w in message.split()))
+
+
 def names(message: str, concept: str, value: Decimal) -> bool:
     """The message gives both the line's tag and its number."""
     if not re.search(rf"(?<![A-Za-z0-9]){re.escape(concept.split('_')[-1])}(?![A-Za-z0-9])", message):
@@ -91,7 +97,7 @@ def main() -> int:
             report = load(edgar, filing(edgar, companies[a]["10-K"]))
             both = numbers_only(ran[a]["findings"]), numbers_only(r["findings"])
             hit = caught(report, p, new_findings(*both))
-            results.setdefault(a, {})[what] = (sorted(map(same, both[1])), hit)
+            results.setdefault(a, {})[what] = (sorted(map(in_any_order, both[1])), hit)
             c["caught" if hit else "missed"] += 1
         lines.append(f"{what}: one planted error each in {sum(c.values())} filings, number-comparing rules: {dict(c)}")
     pairs = [r for r in results.values() if len(r) == 2]

@@ -80,6 +80,18 @@ def group(original, corrected) -> tuple[str, str]:
     return OUTSIDE, "The corrections to totals and their parts match, so the wrong numbers added up"
 
 
+def decide(edgar, company: dict, label: str) -> tuple[str, str]:
+    """(group, why). Only a filing already labelled a real correction gets a group."""
+    if label != "real correction":
+        return "", "Not counted: " + label
+    try:
+        return group(load(edgar, filing(edgar, company["10-K"])), load(edgar, filing(edgar, company["correction"])))
+    except (OSError, MemoryError):
+        raise  # the computer's problem, not the filing's
+    except Exception as e:
+        return CANT, f"{type(e).__name__}: {e}"
+
+
 def main() -> None:
     edgar, out = TuningOnly(), []
     with open(HERE / "labels.csv", encoding="utf-8") as f:
@@ -88,12 +100,7 @@ def main() -> None:
         if c["set"] != "tuning, corrected":
             continue
         label = labels[c["10-K"]["accession"]]
-        found, why = "", "Not counted: " + label["label"]
-        if label["label"] == "real correction":
-            try:
-                found, why = group(load(edgar, filing(edgar, c["10-K"])), load(edgar, filing(edgar, c["correction"])))
-            except Exception as e:
-                found, why = CANT, f"{type(e).__name__}: {e}"
+        found, why = decide(edgar, c, label["label"])
         out.append({"company": c["company"], "label": label["label"], "changed_only_before_notice": label["changed_only_before_notice"],
                     "group": found, "why": why})
         print(f"{c['company'][:34]:35} {label['label']:17} {found:15} {why}")
