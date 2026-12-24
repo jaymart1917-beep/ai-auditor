@@ -592,3 +592,5 @@ that day) when part of it no longer fit on the graphics card. The prompt, the 3,
   scoring code were locked before the start and haven't changed.
 - **Planned pause:** 8:30 to 9:32 AM for the forecaster. The run continued by itself from its saved filings.
 - **AI answers were seen early:** while checking progress, Claude saw the AI-only version's results for the first 12 filings in the run's log. They aren't flags to judge, and nothing was changed or counted.
+- **The section "Unclear cases" stays.** The project owner was told that it was written after the start and left the choice to Claude. Claude kept it, because it comes only from tuning flags and settles
+  cases that both rounds of trial judges found unclear. Both rounds of held-out judging get `phase3/judge-brief.md` as committed in 83b457b, and it doesn't change again.
