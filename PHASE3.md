@@ -486,3 +486,16 @@ each sum once and leave last year's sums alone. **For thinking:** at most 3,000 
 
 **2026-12-23, during the AI's retry.** The time limit for one answer went from 20 to 60 minutes, because the model had slowed to 2.4 tokens a second (6 to 9 earlier
 that day) when part of it no longer fit on the graphics card. The prompt, the 3,000-token limit, the filings and the rule are unchanged. Quick mode's 14 filings were already finished.
+
+**2026-12-24, before thinking mode finished.** 11 of its 14 filings were done, and no setup was locked. Two rules, at the project owner's request:
+
+*Unfinished filings.* Thinking mode gets 4 hours in total, not counting pauses. A filing it hasn't finished by then counts as "no answer": not caught, and no false alarm.
+
+*How many held-out filings the AI gets* (`phase3/ai_heldout.py`):
+1. The time for one call is the average over the 14 filings or over the last 3, whichever is slower, because the model's speed changes from day to day.
+2. If all 324 calls fit in 8 hours (one night, finished before the 8:30 AM pause), all 108 filings run.
+3. If not, as many filings run as fit in 8 hours, with 3 calls each: one unchanged and two with a planted error.
+4. They are random but balanced: every industry and size group gives one filing before any group gives a second. Groups and filings are in hash order, with the same seed as before.
+5. The two errors go through the 7 kinds in turn. A kind that rounding leaves unchanged is replaced by the next one.
+6. The list is saved and committed before the held-out set is opened. It can't be made longer or shorter afterward. If a night isn't enough, the run continues the next night.
+7. My checks and DQC still run on all 108 filings. The four-way comparison uses only the filings and errors that all four ran, so a smaller list makes its error margins wider.
