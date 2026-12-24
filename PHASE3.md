@@ -566,3 +566,17 @@ that day) when part of it no longer fit on the graphics card. The prompt, the 3,
 - **Time for the held-out run:** planted copies about 3.2 hours (756 at 15.4 seconds), DQC on the 108 unchanged and 40 corrected filings about 2 to 3 hours, the AI 2.4 to 7.9 hours
   depending on the model's speed that day, and the checks some minutes. About 8 to 14 hours, with a pause from 8:30 to 9:30 AM.
 - Two findings that differ only in moved punctuation now count as the same one.
+
+**2026-12-24, the project owner approved the single held-out run, with these rules added before it started.** No held-out filing had been opened by any check.
+
+- **Downloads:** eHealth's and BioRestorative's year-before filings arrived on the second try. Nothing was replaced. Unusual Machines has no 10-K for the year before,
+  so its check 5 is Couldn't check. The download log's three problems are tuning filings without machine-readable data, known since tuning.
+- **Nothing changes once it starts:** the checks, the prompt, the judging and the scoring are all in the run's fingerprint. The run, the judging sheet and the scores refuse if one of them changed.
+- **Crashes:** the run continues from its saved filings. Every start, pause, crash and end is written to `phase3/heldout-events.txt` (`phase3/heldout_watch.py`).
+- **Wider search for a reason:** restatement, revised, reclassified, correction, material weakness, misstatement and error are now all searched for in both filings before a flag can be real.
+- **Every flag is judged twice.** The second judging is by separate copies of Claude that get the sheet, the quotes and the rules, but not the first labels, in another order. They are the
+  same model as the first judge, so agreement shows that the rules were applied steadily, not that the labels are right.
+- **If the two disagree, the flag is can't tell,** which counts as a false alarm. How often they disagree is reported.
+- **10 random flags go to the project owner with their links before any score is counted or shown.** They are drawn by the results' own fingerprint from checks-v3's flags,
+  and from the other versions only if v3 has fewer than 10.
+- **Wrong individual flags stand beside the false alarms by filing wherever either one appears.**
