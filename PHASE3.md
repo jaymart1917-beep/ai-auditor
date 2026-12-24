@@ -582,3 +582,13 @@ that day) when part of it no longer fit on the graphics card. The prompt, the 3,
 - **10 random flags go to the project owner with their links before any score is counted or shown.** They are drawn by the results' own fingerprint from checks-v3's flags,
   and from the other versions only if v3 has fewer than 10.
 - **Wrong individual flags stand beside the false alarms by filing wherever either one appears.**
+
+**Log of the held-out run, 2026-12-24.** Written while it was running, before any flag had been judged or any score counted.
+
+- **Two filings can't be read by the checks:** ProShares Trust II and Quest Patent Research, both from the corrected set. All three versions stopped with "IndexError: list index out of range".
+  The run went on with the other filings. Nothing is fixed or replaced, because the checks are frozen. Both count as "couldn't run", never as "not flagged", and are named in the results.
+- **The judges' instructions came after the start.** The run began at 7:46 AM. `phase3/judge-brief.md` was first committed at about 7:51 (48ce7b7), and its section "Unclear cases" at about 7:55 (83b457b),
+  after a trial on tuning flags. By then the first version of the checks had saved held-out results, but nobody had looked at them. The file isn't in the run's fingerprint. The rules above and the
+  scoring code were locked before the start and haven't changed.
+- **Planned pause:** 8:30 to 9:32 AM for the forecaster. The run continued by itself from its saved filings.
+- **AI answers were seen early:** while checking progress, Claude saw the AI-only version's results for the first 12 filings in the run's log. They aren't flags to judge, and nothing was changed or counted.
