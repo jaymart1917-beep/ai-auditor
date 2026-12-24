@@ -449,21 +449,23 @@ Tuning set, judged flag by flag with these rules (`phase3/flags-tuning-each.csv`
 | Only changed with no note found | 5 | 5 | 5 |
 | **False alarms by filing** | 23 (32%) | 3 (4%) | 0 (0%) |
 | Individual flags | 300 | 50 | 40 |
-| Contradict / changed with no note | 3 / 14 | 4 / 14 | 4 / 14 |
-| **False alarms by flag** | 283 (94%) | 32 (64%) | 22 (55%) |
-| False flags per 1,000 comparisons | 22.6 | 2.6 | 1.8 |
+| Contradict / changed with no note | 3 / 13 | 4 / 13 | 4 / 13 |
+| **False alarms by flag** | 284 (95%) | 33 (66%) | 23 (57%) |
+| False flags per 1,000 comparisons | 22.7 | 2.6 | 1.8 |
 
+- **Third correction, 2026-12-24: CareView's deferred installation costs are our mistake too,** so the table above now has one more. Last year's line "Other assets 54,474" was split into
+  38,080 and the 16,393 added here. Two subagents who judged the tuning flags blind both found it. They agreed with each other on all 40 flags, and with my labels on the other 39.
 - **Second correction, 2026-12-24: 16 of AltEnergy's flags are our mistake, not real.** The table above is corrected. It first said 273 (91%), 22 (44%) and 6 (15%) false by flag.
   The filing says errors in its warrant liabilities "led to the restatement" of its 2022 10-K, which explains the 951,000 behind all 16. I had written "No restatement note",
   because I searched for "restated" and not "restatement". The AI's trial found the sentence. False alarms by filing don't change: AltEnergy also has lines that contradict each other.
   The other five companies with unexplained changes were searched again with a wider list of words, and nothing else was found. The held-out judging sheet already looks for
   "restatement". The frozen checks can't see this sentence, because they skip any that mention a material weakness. That stays as it is and is a known limit.
-- **Correction:** I had reported one remaining mistake in v3, in Lakeland. Judged flag by flag there were 6 of 40, in 3 filings: Lakeland 1, CareView 1 and AltEnergy 4 (now 20, see above).
+- **Correction:** I had reported one remaining mistake in v3, in Lakeland. Judged flag by flag there were 6 of 40, in 3 filings: Lakeland 1, CareView 1 (now 2) and AltEnergy 4 (now 20, see above).
   They are lines that were split or renamed, plus Lakeland's reversed sign. The checks stay as they are.
 - Only v3's 40 flags were judged one by one here. A v1 or v2 flag counts as real only if the same comparison was judged real in v3, so theirs may be slightly too high.
   In the held-out run all three versions' flags are judged.
 - Contradictions: Lakeland, Basanite and AltEnergy. Only changed: Solitron, CareView, PAMT, Consolidated Water and VitaNova. Two of the changed numbers also
-  disagree with the filing's own notes: PAMT's business purchase (65,797 against 64,317 thousand) and CareView's installation costs (51,833 against 35,440).
+  disagree with the filing's own notes: PAMT's business purchase (65,797 against 64,317 thousand) and CareView's installation costs (51,833 against 35,440, since corrected).
 
 ### Frozen versions
 - **checks-v3 is the main version. checks-v1 and checks-v2 are scored beside it in the same held-out run.** All results for "my checks" and "combined" use v3.

@@ -1,6 +1,6 @@
 # How to judge a held-out flag
 
-Written and committed on 2026-12-24, before any held-out flag existed. Both rounds get exactly this text. The rules come from PHASE3.md, "How held-out flags are judged".
+Written on 2026-12-24 before any held-out flag existed. The section "Unclear cases" was added the same day after a trial on tuning flags, before anyone had looked at a held-out flag. Both rounds get exactly this text. The rules come from PHASE3.md, "How held-out flags are judged".
 
 You get a packet: one or more companies, each flag with the two numbers and quotes from the pages, and every sentence or table row in both filings that has one of the search words,
 the line's name, either number or the difference. Judge **every flag** in it.
@@ -27,6 +27,17 @@ the line's name, either number or the difference. Judge **every flag** in it.
 5. **Several flags can share one cause.** Judge each by the same evidence and give them the same label if the cause is the same.
 6. The company's data tags alone never prove anything. Only what a reader sees on the pages counts.
 7. Never use knowledge from outside the two filings, and never look anything up online.
+
+## Unclear cases, settled after the trial on tuning flags
+- **Rounding in a sum:** each printed number can be off by half of its last printed digit. Add those up, the total included. A larger gap isn't rounding.
+- **A disclosed restatement counts wherever it stands,** also in the section on controls, and without amounts, if it names the item behind the change. It also explains the totals and
+  per-share numbers that follow from that item, if their changes agree with it.
+- **A line that moved to another section of a statement** with no note, so that subtotals changed: the subtotals' flags are real.
+- **An amount that is explained stays explained** even if the new presentation looks odd or another page contradicts it: our mistake. Say in the reason what looks odd.
+- **An apparent misprint is real,** in either filing, if the printed numbers disagree and nothing explains it.
+- **A correct total flagged because one of its parts is wrong** is real, like the part.
+- **The sheet's second quote can show the wrong row.** Check that both quotes are for the same line and period before relying on them.
+- **The search tool shows at most 60 results a filing** and says so when it leaves some out. Then search again with narrower words.
 
 ## The reason you write
 One or two plain sentences with the actual numbers. For `our mistake`, say what explains it and quote the few words that show it. For `real`, say what you searched for and that nothing

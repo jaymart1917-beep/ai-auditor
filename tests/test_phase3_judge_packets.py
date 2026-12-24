@@ -28,6 +28,12 @@ def test_the_answers_fill_the_round():
     assert [r["id"] for r in out] == [r["id"] for r in BLANK] and out[7]["reason"] == NOT_FOUND and out[0] == BLANK[0] | {"label": "real", "reason": "a b"}
 
 
+def test_the_search_says_when_it_leaves_results_out():
+    texts = [(f"restated {n}", "") for n in range(5)] + [("restated 1", ""), ("nothing", "")]
+    assert len(packets.find(texts, "restated", 5)) == 5
+    assert packets.find(texts, "restated", 3)[-1].startswith("NOT COMPLETE: 2 more")
+
+
 @pytest.mark.parametrize("wrong", [answers(skip=("3",)), [*answers(), answers()[0]], [*answers(), {"id": "7", "label": "real", "reason": "x"}],
                                    [*answers(skip=("3",)), {"id": "3", "label": "fine", "reason": "x"}], [*answers(skip=("3",)), {"id": "3", "label": "real", "reason": " "}]])
 def test_missing_double_extra_or_unknown_answers_are_refused(wrong):

@@ -61,7 +61,8 @@ def find(texts: list[tuple[str, str]], pattern: str, limit: int = 60) -> list[st
     for text, _ in texts:
         if m := wanted.search(text):
             out.append(text if len(text) <= 1500 else "…" + text[max(0, m.start() - 700):m.end() + 700] + "…")
-    return list(dict.fromkeys(out))[:limit]
+    out = list(dict.fromkeys(out))
+    return out if len(out) <= limit else [*out[:limit], f"NOT COMPLETE: {len(out) - limit} more results aren't shown. Search again with narrower words"]
 
 
 def texts_of(company: str) -> list[tuple[str, list]]:
