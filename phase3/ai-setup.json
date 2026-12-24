@@ -1,0 +1,42 @@
+{
+ "locked_mode": "thinking",
+ "scores": {
+  "quick": {
+   "filings": 14,
+   "caught": 0,
+   "missed": 14,
+   "couldnt_check": 0,
+   "false_alarms": 11,
+   "answered": 28,
+   "calls": 28,
+   "cut_off": 0,
+   "seconds": [
+    6.5,
+    25.6,
+    41.9
+   ]
+  },
+  "thinking": {
+   "filings": 14,
+   "caught": 3,
+   "missed": 11,
+   "couldnt_check": 0,
+   "false_alarms": 11,
+   "answered": 26,
+   "calls": 28,
+   "cut_off": 28,
+   "seconds": [
+    94.1,
+    153.7,
+    363.7
+   ]
+  }
+ },
+ "engine": "llama.cpp-win-x86_64-vulkan-avx2@2.90.0",
+ "model": "qwen/qwen3-8b",
+ "context": 8192,
+ "thinking_limit": 3000,
+ "temperature": 0,
+ "prompt": "One company's balance sheet (B), income statement (I) and cash flow statement (C){unit}.\nEach row: code label | this year | last year. A dash means no number.\n\n{table}\n\nAt most one number in the \"this year\" column is wrong. Often none is.\nLook for a total that its lines don't add up to, or the same item with different numbers in two statements. Last year is only for comparison; don't check its sums. Do each sum once and don't repeat it. A gap of 1 or 2 is rounding.\nAnswer with only the code of the wrong line, such as B12, or NONE.",
+ "prompt_sha256": "26e4fff8bedb3ce8b35324c2cd8a4416dd9b529e5eb4f2a9eb55d6f9c106443d"
+}

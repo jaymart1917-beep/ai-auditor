@@ -499,3 +499,25 @@ that day) when part of it no longer fit on the graphics card. The prompt, the 3,
 5. The two errors go through the 7 kinds in turn. A kind that rounding leaves unchanged is replaced by the next one.
 6. The list is saved and committed before the held-out set is opened. It can't be made longer or shorter afterward. If a night isn't enough, the run continues the next night.
 7. My checks and DQC still run on all 108 filings. The four-way comparison uses only the filings and errors that all four ran, so a smaller list makes its error margins wider.
+
+**2026-12-24, the retry's result: thinking mode is locked** (`phase3/ai-setup.json`). It used 78 of its 240 minutes and no filing was left unfinished.
+
+| 14 tuning filings | Quick | **Thinking (locked)** |
+|---|---|---|
+| Planted errors caught | 0 of 14 | 3 of 14 |
+| False alarms in unchanged filings | 11 of 14 | 11 of 14 |
+| Caught minus false alarms | -11 | **-8** |
+| Runs with a readable answer | 28 of 28 | 26 of 28 |
+| Seconds a run, average (range) | 26 (7 to 42) | 154 (94 to 364) |
+
+- Neither mode is useful as a checker: both name a wrong line in most unchanged filings. Thinking won only because it caught 3 errors, and 14 filings can't show
+  that it is really better.
+- All 28 thinking runs hit the 3,000-token limit and had to be made to answer. None finished by itself. Neither unreadable answer was a false alarm: RPC and Moderna, both unchanged.
+- Caught: Global Water Resources (1%), TPG Mortgage Investment Trust (wrong year) and Cypherpunk (wrong sign).
+- The first 11 filings took about 103 seconds a run (21 tokens a second). The last 3 took about 338 (9 tokens a second), because part of the model again
+  didn't fit on the graphics card. The settings were the same.
+
+**Held-out size, by the rule above:** at 338 seconds a run, all 324 runs would take 30.5 hours. **So the AI gets 28 filings, 84 runs, 7.9 hours**
+(`phase3/ai-heldout.csv`: names and error kinds only; no held-out filing was opened). At the faster speed the same 84 runs would take about 2.4 hours.
+- With 28 filings the margins are wide: if 0 were falsely flagged, the real rate could still be up to 12%.
+- No group gives more than one filing, so 8 of the 36 groups aren't in the AI's list.

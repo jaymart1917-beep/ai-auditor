@@ -1,0 +1,29 @@
+order,industry,group,company,accession,error_1,error_2
+1,Technology,Accelerated,"PLAYSTUDIOS, Inc.",0001823878-24-000005,0.5%,1%
+2,Banks and other finance,Large,TOMPKINS FINANCIAL CORP,0001005817-24-000008,5%,20%
+3,Health,Small,"Aligos Therapeutics, Inc.",0000950170-24-029953,swapped digits,wrong sign
+4,Health,Accelerated,Vanda Pharmaceuticals Inc.,0001628280-24-003785,wrong year,0.5%
+5,Food and consumer goods,Accelerated,FLEXSTEEL INDUSTRIES INC,0000950170-24-102402,1%,5%
+6,Transport and communications,Small,WYTEC INTERNATIONAL INC,0001683168-24-001864,20%,swapped digits
+7,Transport and communications,Large,EXPEDITORS INTERNATIONAL OF WASHINGTON INC,0000950170-24-019394,wrong sign,wrong year
+8,Banks and other finance,Accelerated,SMARTFINANCIAL INC.,0001558370-24-003429,0.5%,1%
+9,Energy and mining,Large,Liberty Energy Inc.,0001694028-24-000006,5%,20%
+10,Insurance,Small,"F&G Annuities & Life, Inc.",0001934850-24-000018,swapped digits,wrong sign
+11,Construction and real estate,Accelerated,ALEXANDERS INC,0000003499-24-000007,wrong year,0.5%
+12,Retail and wholesale,Accelerated,Ryerson Holding Corp,0000950170-24-018005,1%,5%
+13,Health,Large,"Disc Medicine, Inc.",0000950170-24-034432,20%,swapped digits
+14,Utilities,Small,CADIZ INC,0001437749-24-009847,wrong sign,wrong year
+15,Industrial,Small,ChronoScale Holdings Corp,0001437749-24-006423,0.5%,1%
+16,Banks and other finance,Small,I-ON Digital Corp.,0001493152-24-022975,5%,20%
+17,Industrial,Large,Metallus Inc.,0000950170-24-022078,swapped digits,wrong sign
+18,Retail and wholesale,Large,CARMAX INC,0001170010-24-000034,wrong year,0.5%
+19,Construction and real estate,Small,"National Healthcare Properties, Inc.",0001561032-24-000007,1%,5%
+20,Food and consumer goods,Large,"HASBRO, INC.",0000046080-24-000034,20%,swapped digits
+21,Energy and mining,Small,BLUE DOLPHIN ENERGY CO,0001437749-24-010434,wrong sign,wrong year
+22,Energy and mining,Accelerated,"Riley Exploration Permian, Inc.",0001001614-24-000010,0.5%,1%
+23,Insurance,Large,CORVEL CORP,0000950170-24-064645,5%,20%
+24,Technology,Large,APPLIED MATERIALS INC /DE,0000006951-24-000044,swapped digits,wrong sign
+25,Construction and real estate,Large,DYNEX CAPITAL INC,0000826675-24-000011,wrong year,0.5%
+26,Other services and farming,Accelerated,"CHEGG, INC",0001364954-24-000009,1%,5%
+27,Retail and wholesale,Small,"BT Brands, Inc.",0001477932-24-001711,20%,swapped digits
+28,Other services and farming,Small,"Mobiquity Technologies, Inc.",0001683168-24-002214,wrong sign,wrong year
