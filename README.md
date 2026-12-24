@@ -48,7 +48,7 @@ The checks were adjusted while looking at these 72 filings, so the held-out scor
 | Planted errors caught, lines the checks are meant to cover | 431 of 456 (95%) |
 | Filings flagged | 8 of 72 |
 | Flagged filings with no real inconsistency | 0 of 72 |
-| Individual flags that were wrong | 6 of 40 (15%) |
+| Individual flags that were wrong | 22 of 40 (55%), 20 of them in one filing |
 
 - Of the 8 flagged filings, 3 contain numbers that contradict each other. In the other 5, a prior-year number changed and no note was found, which is weaker evidence.
 - Smaller errors are harder: 86% of 1% errors were caught, against 99% of 20% errors.

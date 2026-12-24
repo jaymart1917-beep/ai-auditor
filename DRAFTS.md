@@ -20,7 +20,17 @@ Measured on 72 tuning filings, then the first 10 companies. **None of the added 
 ## Phase 4: explanations (`explain/`)
 - Code writes every explanation. The AI may only choose numbered passages and add a sentence or two, and its answer is dropped if it breaks a rule.
 - 299 printed numbers in the explanations were compared with the filing pages, and none was wrong.
-- The real AI's result on the 40 judged tuning flags goes here when its trial has run.
+- **The real AI's suggestions aren't good enough to show.** It was asked about the 40 judged tuning flags, about 21 seconds each. Every quote was word for word in the filing,
+  but a real quote isn't the same as a real reason. I read all 36 reasons it suggested:
+
+  | | Flags | Suggested a reason | The reason was right |
+  |---|---|---|---|
+  | Our mistakes, so a reason exists | 22 | 19 | 4, and 1 partly |
+  | Real inconsistencies, so no reason was found | 18 | 17 | 0 |
+
+  Most were a general sentence about reclassified amounts, or an accounting rule that has nothing to do with the line.
+- **One suggestion was very useful.** It found the sentence about AltEnergy's restatement that I had missed, which corrected 16 of my labels.
+- Suggestion: ship the app with the AI button off, and keep the explanations written by code. The AI can't change a label either way.
 
 ## Phase 5: desktop app (`app/`, `AI Auditor.cmd`)
 - Tried in a browser with saved companies, in light and dark themes and a narrow window.
