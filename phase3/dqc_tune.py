@@ -30,8 +30,9 @@ from .choose import HERE
 from .tune import TuningOnly, filing, saved_plants, tuning
 
 OUT = DATA / "phase3" / "dqc"
-ROOM = dqc.KEEP_FREE + int(3.5 * 2**30)  # a run needs about 3 GB
+NEEDS, NUMBERS_NEED = int(3.5 * 2**30), 2 * 2**30  # a run needs about 3 GB, or 1.5 GB with only the number rules
 SETTLE = 40  # seconds for a new run to reach most of its size
+recent: list = []  # (when, run, needs) for runs that may still be growing
 STARTING, POOL = threading.Lock(), ThreadPoolExecutor(2)
 NUMBER_RULES = HERE / "dqc-number-rules.csv"  # chosen from the rules' own wording, before any result on these filings
 
@@ -91,18 +92,24 @@ def prepare(company: dict, p: plant.Plant | None) -> tuple[Path, int]:
     return copy, year
 
 
-def when_there_is_room(run, tries: int = 3):
+def room_needed(now: float, needs: int) -> int:
+    """Free memory a new run needs. A run that just started hasn't taken its share yet, so that is counted too."""
+    recent[:] = [r for r in recent if now - r[0] < SETTLE and not r[1].done()]
+    return dqc.KEEP_FREE + needs + sum(r[2] for r in recent)
+
+
+def when_there_is_room(run, tries: int = 3, needs: int = NEEDS):
     """Start only with enough free memory, and try again if other programs then take it."""
     for left in reversed(range(tries)):
         end = time.time() + 1800
         with STARTING:  # one at a time, so two runs don't count the same free memory
-            while psutil.virtual_memory().available < ROOM:
+            while psutil.virtual_memory().available < room_needed(time.time(), needs):
                 if time.time() > end:
                     raise turns.Yield("Too little free memory for 30 minutes")
-                time.sleep(10)
+                time.sleep(2)
             turns.check()
             running = POOL.submit(run)
-            time.sleep(SETTLE)
+            recent.append((time.time(), running, needs))
         try:
             return running.result()
         except dqc.LowMemory as e:
@@ -115,7 +122,7 @@ def one(what: str, company: dict, p: plant.Plant | None, rules: str) -> dict:
     started, out = time.time(), {"company": company["company"], "plant": vars(p) if p else None}
     try:
         instance, year = prepare(company, p)
-        findings, failed = when_there_is_room(lambda: dqc.run(instance, year, rules))
+        findings, failed = when_there_is_room(lambda: dqc.run(instance, year, rules), needs=NUMBERS_NEED if rules else NEEDS)
         out |= {"year": year, "findings": findings, "rules_that_failed": failed}
     except (dqc.CouldNotRun, ValueError) as e:
         out["could_not_run"] = str(e)

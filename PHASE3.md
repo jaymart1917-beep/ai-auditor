@@ -449,11 +449,16 @@ Tuning set, judged flag by flag with these rules (`phase3/flags-tuning-each.csv`
 | Only changed with no note found | 5 | 5 | 5 |
 | **False alarms by filing** | 23 (32%) | 3 (4%) | 0 (0%) |
 | Individual flags | 300 | 50 | 40 |
-| Contradict / changed with no note | 3 / 24 | 4 / 24 | 4 / 30 |
-| **False alarms by flag** | 273 (91%) | 22 (44%) | 6 (15%) |
-| False flags per 1,000 comparisons | 21.8 | 1.8 | 0.5 |
+| Contradict / changed with no note | 3 / 14 | 4 / 14 | 4 / 14 |
+| **False alarms by flag** | 283 (94%) | 32 (64%) | 22 (55%) |
+| False flags per 1,000 comparisons | 22.6 | 2.6 | 1.8 |
 
-- **Correction:** I had reported one remaining mistake in v3, in Lakeland. Judged flag by flag there are 6 of 40, in 3 filings: Lakeland 1, CareView 1 and AltEnergy 4.
+- **Second correction, 2026-12-24: 16 of AltEnergy's flags are our mistake, not real.** The table above is corrected. It first said 273 (91%), 22 (44%) and 6 (15%) false by flag.
+  The filing says errors in its warrant liabilities "led to the restatement" of its 2022 10-K, which explains the 951,000 behind all 16. I had written "No restatement note",
+  because I searched for "restated" and not "restatement". The AI's trial found the sentence. False alarms by filing don't change: AltEnergy also has lines that contradict each other.
+  The other five companies with unexplained changes were searched again with a wider list of words, and nothing else was found. The held-out judging sheet already looks for
+  "restatement". The frozen checks can't see this sentence, because they skip any that mention a material weakness. That stays as it is and is a known limit.
+- **Correction:** I had reported one remaining mistake in v3, in Lakeland. Judged flag by flag there were 6 of 40, in 3 filings: Lakeland 1, CareView 1 and AltEnergy 4 (now 20, see above).
   They are lines that were split or renamed, plus Lakeland's reversed sign. The checks stay as they are.
 - Only v3's 40 flags were judged one by one here. A v1 or v2 flag counts as real only if the same comparison was judged real in v3, so theirs may be slightly too high.
   In the held-out run all three versions' flags are judged.
@@ -536,3 +541,28 @@ that day) when part of it no longer fit on the graphics card. The prompt, the 3,
 - **Known weakness in the frozen checks, not changed:** "amended and restated", as in a company's certificate of incorporation, can be taken as a note about restated numbers.
   In AltEnergy's filing two such quotes back an "Explained" that they have nothing to do with. This can wrongly turn a flag into Explained.
 - While the scoring was being built, two rows of the locked label list were printed. They name two held-out corrected companies and their labels, not a filing or a result.
+
+**2026-12-24, DQC on the tuning set** (`phase3/dqc-tuning.txt`). All 172 runs are done. One corrected filing uses 2022 tags, which the DQC rules don't cover.
+
+| Tuning filings | checks-v3 | DQC, number rules | Both |
+|---|---|---|---|
+| Planted errors caught, the same 40 | 38 | 33 | 38 |
+| Filings with no known corrections that were flagged, of 72 | 8 | 24 | 28 |
+
+- DQC with all its rules flags 70 of 72. Its flags haven't been judged, so they aren't called false alarms. The checks were tuned on these filings and DQC wasn't, so this isn't a fair race.
+- By the first scorer's count DQC caught 34 with only the number rules. One of those repeats a finding the unchanged filing already has.
+- **Running only the number rules:** 37 of 40 copies gave the same findings as with all rules. The other three differ only in rule 0118,
+  and once the ordering below is fixed they match too. So nothing is lost by leaving out the other rules on planted copies.
+- **Rule 0118 depends on chance.** Python shuffles its internal ordering at every start, and this rule's findings change with it. On the three copies, orderings 0, 1 and 2 gave PAMT
+  2, 2 and 0 findings, Quad 1, 0 and 1, and Empire State 1, 0 and 0. Two other copies never changed. The same ordering gave the same findings both times.
+- **It depends on more than that.** With ordering 0, the folder's name and whatever ran earlier in the same start can still change rule 0118's findings.
+- **Fixed for the held-out run:** every DQC start uses ordering 0, one copy per start, and the same folder name for all of a filing's copies. DQC's rules aren't touched.
+  On the three copies above ordering 0 gives DQC every finding, so the choice favors DQC there.
+- **DQC's score therefore carries some luck that its error margins don't show.** On 54 tuning copies of 8 filings, two equally fair ways of running the same rules
+  caught 39 and 35. That will be said beside its held-out score.
+- **Tried and dropped: several copies in one start,** to save time. 6 of the 54 copies gave other findings than on their own, all in rule 0118, so it isn't used. Instead the fixed
+  40-second wait between starts is replaced by a check of free memory, which changes nothing in the results. A run with only the number rules was measured at 1.5 GB at most.
+- **Repeatable now:** the runner's own DQC step ran 40 copies of 6 tuning filings twice, including the three that had changed. All 40 gave the same findings both times.
+- **Time for the held-out run:** planted copies about 3.2 hours (756 at 15.4 seconds), DQC on the 108 unchanged and 40 corrected filings about 2 to 3 hours, the AI 2.4 to 7.9 hours
+  depending on the model's speed that day, and the checks some minutes. About 8 to 14 hours, with a pause from 8:30 to 9:30 AM.
+- Two findings that differ only in moved punctuation now count as the same one.

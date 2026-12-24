@@ -275,6 +275,13 @@ def test_the_dqc_copies_continue_after_a_pause(tmp_path, monkeypatch):
     assert [r for r in ran if r != "pause"] == [k for k in plant.KINDS if k != "1%"]  # none ran twice
 
 
+def test_dqc_starts_with_the_same_ordering_every_time(monkeypatch):
+    monkeypatch.setenv("PYTHONHASHSEED", "random")
+    heldout_steps.same_order()
+    show = [sys.executable, "-c", "print(list({'a', 'b', 'c', 'd', 'e', 'f'}))"]
+    assert len({subprocess.run(show, capture_output=True, check=True).stdout for _ in range(3)}) == 1
+
+
 @pytest.mark.parametrize("wrong", [{"engine": "another@1"}, {"model": "another"}, {"thinking_limit": 1}, {"prompt_sha256": "x"}, {}])
 def test_only_the_locked_ai_setup_runs(monkeypatch, wrong):
     setup = heldout.read(heldout.HERE / "ai-setup.json") | wrong

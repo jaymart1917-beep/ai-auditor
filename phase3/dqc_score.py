@@ -35,9 +35,9 @@ def same(finding: dict) -> tuple[str, str]:
 
 
 def in_any_order(finding: dict) -> tuple[str, tuple]:
-    """DQC lists a number's dimensions in a different order from run to run, so the same finding can be worded differently."""
+    """DQC lists a number's dimensions in a different order from run to run, so the same finding can be worded and punctuated differently."""
     rule, message = same(finding)
-    return rule, tuple(sorted(w.strip(",") for w in message.split()))
+    return rule, tuple(sorted(w.strip(",:") for w in message.split()))
 
 
 def names(message: str, concept: str, value: Decimal) -> bool:
