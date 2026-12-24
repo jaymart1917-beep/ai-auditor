@@ -109,8 +109,7 @@ def test_any_program_of_the_forecaster_counts(monkeypatch, command, busy):
 
 def test_a_run_stopped_by_other_programs_is_tried_again(monkeypatch):
     monkeypatch.setattr(turns, "check", lambda: None)
-    monkeypatch.setattr(dqc_tune, "ROOM", 0)
-    monkeypatch.setattr(dqc_tune, "SETTLE", 0)
+    monkeypatch.setattr(dqc_tune, "room_needed", lambda now, needs: 0)
     tries = []
 
     def run(works_on):
@@ -124,6 +123,13 @@ def test_a_run_stopped_by_other_programs_is_tried_again(monkeypatch):
     with pytest.raises(turns.Yield):  # stops the batch and saves nothing for this filing
         dqc_tune.when_there_is_room(lambda: run(9))
     assert len(tries) == 3
+
+
+def test_a_run_that_is_still_growing_keeps_its_share_of_the_memory(monkeypatch):
+    run = lambda done: type("Run", (), {"done": lambda self: done})()
+    monkeypatch.setattr(dqc_tune, "recent", [(100, run(False), 5), (100, run(True), 7), (100 - dqc_tune.SETTLE, run(False), 9)])
+    assert dqc_tune.room_needed(101, 3) == dqc.KEEP_FREE + 3 + 5  # not the finished run, nor the one that has its memory already
+    assert dqc_tune.room_needed(100 + dqc_tune.SETTLE, 3) == dqc.KEEP_FREE + 3
 
 
 def test_the_engine_in_use_is_recorded(monkeypatch):

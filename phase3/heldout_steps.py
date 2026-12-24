@@ -6,6 +6,7 @@ A dry run differs in four places only: the reader, a made-up AI, made-up DQC fin
 from __future__ import annotations
 
 import csv
+import os
 import shutil
 import sqlite3
 import subprocess
@@ -164,7 +165,7 @@ def rules_on(record: dict, company: dict, p, only: str) -> dict:
         if p:
             instance = number_changed(instance, p)
         findings, failed = made_up_findings(instance, p) if record["dry_run"] else \
-            dqc_tune.when_there_is_room(lambda: dqc.run(instance, year, only))
+            dqc_tune.when_there_is_room(lambda: dqc.run(instance, year, only), needs=dqc_tune.NUMBERS_NEED if only else dqc_tune.NEEDS)
         out |= {"year": year, "findings": findings, "rules_that_failed": failed}
     except OURS:
         raise
@@ -201,8 +202,15 @@ def dqc_filing(record: dict, out: Path, step: str, company: dict) -> str:
     return f"{row['company'][:40]}: {len(row['copies'])} copies, {sum(c.get('seconds', 0) for c in row['copies'])} s"
 
 
+def same_order() -> None:
+    """Python shuffles its internal ordering at every start, and DQC rule 0118 finds different things in different orderings.
+    A fixed one makes the Arelle programs started after this repeatable. The rules themselves aren't touched."""
+    os.environ["PYTHONHASHSEED"] = "0"
+
+
 def dqc_step(record: dict, out: Path, step: str) -> None:
     use(MAIN_VERSION, out)
+    same_order()
     from auditor import dqc
     if record["dry_run"]:
         dqc.TOOLS = out / "tools"  # a tuning run may be using the real working folder

@@ -1,0 +1,9 @@
+DQC rules v31.0.9 on the tuning set
+filings with no known corrections: 72, couldn't run 0
+  flagged by any rule: 70 of 72
+  flagged by a number-comparing rule: 24 of 72
+  number-comparing findings by rule: 0187 x20, 0178 x14, 0228 x11, 0091 x10, 0194 x10, 0015 x6, 0227 x5, 0117 x4, 0126 x4, 0128 x2, 0118 x1
+corrected filings: 20, couldn't run 1, flagged by a number-comparing rule 8
+copies: one planted error each in 40 filings, number-comparing rules: {'caught': 33, 'missed': 7}
+numbers: one planted error each in 40 filings, number-comparing rules: {'caught': 34, 'missed': 6}
+same number-comparing findings when only those rules run: 37 of 40

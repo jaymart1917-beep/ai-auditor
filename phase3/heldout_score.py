@@ -285,7 +285,7 @@ def subject(finding: dict) -> tuple[str, tuple]:
     """What a finding is about: its rule and wording without the amounts, in any order. Dates stay."""
     rule, message = dqc_score.same(finding)
     words = [w for w in message.split() if not re.fullmatch(r"(list)?\(?-?\d[\d,]*(\.\d+)?[.,)]*", w)]
-    return rule, tuple(sorted(w.strip(",") for w in words))
+    return rule, tuple(sorted(w.strip(",:") for w in words))
 
 
 def not_there_before(unchanged: list[dict], copy: list[dict]) -> list[dict]:
@@ -690,6 +690,8 @@ def report(run: Run, label_of=None, report_of=None, first_labels: str = "") -> l
         out += catch_sections(dqc, sampler, "The copies with a planted error ran only the number-comparing rules.") + catch_sections(both, sampler)
         out[-1].after.append(f"DQC, counted the way phase3.dqc_score does: {other.get('caught by phase3.dqc_score', 0)} caught. {other.get('only there', 0)} of them only repeat "
                              f"a finding the unchanged filing already has, and {other.get('only here', 0)} more count here because the message uses the line's full name in place of its tag.")
+        out[-1].after.append("DQC's score carries some luck that the ranges don't show. Its rule 0118 finds different things depending on Python's internal ordering and the folder's "
+                             "name. On 54 tuning copies two equally fair ways of running it caught 39 and 35. This run used one fixed way.")
     if ai.errors:
         out += catch_sections(ai, Resampler({a: groups[a] for a in ai.filings}))
     out += four_way([main, dqc, dqc_all, ai, both, both_all], groups)

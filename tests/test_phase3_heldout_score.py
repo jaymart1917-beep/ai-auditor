@@ -207,6 +207,13 @@ def test_dqc_prints_dimensions_in_any_order():
     assert score.not_there_before([OLD], [turned]) == []
 
 
+def test_dqc_punctuation_that_moves_with_the_order_is_ignored():
+    """DQC puts a colon after the first member it lists, and which one is first changes from run to run."""
+    one, two = OLD | {"message": OLD["message"] + " x:Wages: x:Repairs"}, OLD | {"message": OLD["message"] + " x:Repairs: x:Wages"}
+    assert score.dqc_score.in_any_order(one) == score.dqc_score.in_any_order(two)
+    assert score.not_there_before([one], [two]) == []
+
+
 def test_a_finding_about_another_line_period_or_a_second_one_is_new():
     for found in (OLD["message"].replace("Liabilities", "Assets"), OLD["message"].replace("2023-12-31 D", "2022-12-31 D")):
         assert len(score.not_there_before([OLD], [OLD, OLD | {"message": found}])) == 1

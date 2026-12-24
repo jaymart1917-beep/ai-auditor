@@ -1,9 +1,9 @@
 checks-v1: 72 filings, 12533 comparisons
   by filing: 30 flagged = 2 with numbers that contradict each other, 5 only changed with no note found, 23 false alarms (31.9% of filings)
-  by flag: 300 flags = 3 contradict, 24 changed with no note, 273 false alarms (91% of flags, 21.8 per 1,000 comparisons; 0 of them can't tell), in 28 filings
+  by flag: 300 flags = 3 contradict, 14 changed with no note, 283 false alarms (94% of flags, 22.6 per 1,000 comparisons; 0 of them can't tell), in 28 filings
 checks-v2: 72 filings, 12546 comparisons
   by filing: 11 flagged = 3 with numbers that contradict each other, 5 only changed with no note found, 3 false alarms (4.2% of filings)
-  by flag: 50 flags = 4 contradict, 24 changed with no note, 22 false alarms (44% of flags, 1.8 per 1,000 comparisons; 0 of them can't tell), in 7 filings
+  by flag: 50 flags = 4 contradict, 14 changed with no note, 32 false alarms (64% of flags, 2.6 per 1,000 comparisons; 0 of them can't tell), in 7 filings
 checks-v3: 72 filings, 12542 comparisons
   by filing: 8 flagged = 3 with numbers that contradict each other, 5 only changed with no note found, 0 false alarms (0.0% of filings)
-  by flag: 40 flags = 4 contradict, 30 changed with no note, 6 false alarms (15% of flags, 0.5 per 1,000 comparisons; 0 of them can't tell), in 3 filings
+  by flag: 40 flags = 4 contradict, 14 changed with no note, 22 false alarms (55% of flags, 1.8 per 1,000 comparisons; 0 of them can't tell), in 3 filings
