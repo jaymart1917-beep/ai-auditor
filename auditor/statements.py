@@ -200,6 +200,8 @@ def use_own_copies(st: Statement, facts, positions: dict[str, int]) -> None:
             # Printed twice on this statement (e.g. closing cash is next year's opening): take the copies in turn.
             here = sorted((c for c in copies(f) if first <= positions[c.fact_id] <= last),
                           key=lambda c: positions[c.fact_id])
+            if not here:
+                continue  # every copy is printed far from this statement, so keep the number as it was read
             key = (f.concept, f.context)
             row.cells[i] = here[min(used[key], len(here) - 1)]
             used[key] += 1
