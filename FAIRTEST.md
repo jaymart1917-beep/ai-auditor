@@ -37,7 +37,11 @@ The same rules and brief as Phase 3 (`phase3/judge-brief.md`):
 5. **The project owner judges 10 random flags before seeing any score.** Code draws them, using the fingerprint of the saved results, from v4's flags, and from v3's only if v4 has fewer than 10.
    - They come with both numbers and links to the filings, but without the judges' labels.
    - No score is counted or shown until the owner's 10 labels are saved, or the owner says in writing to go on without them. If so, the report says it.
-   - The owner's label replaces the judges' label on that flag. The report says how many of the 10 agreed.
+   - **If there are fewer than 10 flags in all, the owner judges every one.**
+   - **Both labels are saved for each flag:** the owner's and the judges'. The number the owner disagreed with stands next to the score, everywhere the false alarm numbers appear.
+   - **If the owner disagrees on 2 or more, the false alarm numbers are called unreliable.** They stay marked that way until every flag, not only those 10, has been judged again with a written reason and a quote
+     from the filing. The first labels are kept, and both sets of numbers are published.
+   - The owner's label is the final one for that flag.
 
 ## What is reported
 - **Main result:** false alarms by filing with wrong individual flags right beside it, for v4 and v3, each with a 95% range by company.
@@ -79,7 +83,7 @@ Decided by the project owner on 2026-12-25, before any new filing was downloaded
 
 ## Known weak points
 - The same as in PHASE3.md section 8: only companies listed today, only 2024 filings, and "no known corrections" doesn't prove a filing is right.
-- Insurance has no small and few mid-size companies left, and Utilities has only one mid-size company, so those groups will be filled with other sizes.
+- **No small insurers.** All 5 places in that group went to large companies, so the result says nothing about small insurers. Only 1 of the 5 mid-size utilities is really mid-size.
 - Claude wrote the checks and also judges the flags. That is why every flag is published with its quotes and why the project owner gets 10 to check.
 
 ## Log
@@ -122,3 +126,6 @@ the older ones, so they were made the same. An offline copy of it runs correctly
 
 **2026-12-25, at the project owner's request:** the tag `first-heldout-scoring` marks commit a697504. The first test was scored again from it, and every result file came out the same.
 The 10-flag check was already in the rules as one line. It is now spelled out.
+
+**2026-12-25, the project owner approved the list of 180 companies: no swaps and no removals.** Before the test program was built and before any filing was downloaded, the owner added the rules on
+their own 10 flags (both labels saved, the disagreements next to the score, 2 or more makes the numbers unreliable, and all flags if there are fewer than 10) and asked for the limits to be stated.
