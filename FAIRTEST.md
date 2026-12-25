@@ -34,7 +34,10 @@ The same rules and brief as Phase 3 (`phase3/judge-brief.md`):
 2. Each filing is searched for a disclosed reason before a flag can be called real.
 3. Every flag is judged twice, the second time without seeing the first label. If the two disagree, it is can't tell. How often they disagree is reported.
 4. Can't tell and unjudged flags count as false alarms.
-5. The project owner gets 10 random flags with links before seeing any score.
+5. **The project owner judges 10 random flags before seeing any score.** Code draws them, using the fingerprint of the saved results, from v4's flags, and from v3's only if v4 has fewer than 10.
+   - They come with both numbers and links to the filings, but without the judges' labels.
+   - No score is counted or shown until the owner's 10 labels are saved, or the owner says in writing to go on without them. If so, the report says it.
+   - The owner's label replaces the judges' label on that flag. The report says how many of the 10 agreed.
 
 ## What is reported
 - **Main result:** false alarms by filing with wrong individual flags right beside it, for v4 and v3, each with a 95% range by company.
@@ -71,6 +74,8 @@ Decided by the project owner on 2026-12-25, before any new filing was downloaded
 3. The first test's bad results are stated in words, not only in a table: 22 of 108 filings (20.4%) had a false alarm, and 100 of 108 individual flags (92.6%) were wrong.
 4. The README says why there is a second test: the first one went badly, the year-to-year check was reworked using those same filings, so they couldn't test it fairly any more.
 5. Scores on filings that were studied while making fixes are called practice scores, and are never used as the headline.
+6. The README says how to score the first test again: check out the tag `first-heldout-scoring` (commit a697504) and run `python -m phase3.heldout_score`. It needs the saved filings and results in `data/`,
+   which aren't in git.
 
 ## Known weak points
 - The same as in PHASE3.md section 8: only companies listed today, only 2024 filings, and "no known corrections" doesn't prove a filing is right.
@@ -101,3 +106,19 @@ the older ones, so they were made the same. An offline copy of it runs correctly
 - Every error is now saved in `data/phase3/fair-list-log.txt`, and a new run adds to that file instead of replacing it.
 
 **2026-12-25, added at the project owner's request, before any new filing was downloaded:** the three tables under "What is reported". The rule for "better" didn't change.
+
+**2026-12-25, the list is picked: `phase3/fair-companies.csv`, 180 companies. It isn't approved yet, and no 10-K has been downloaded.** Checked afterwards:
+- **All 36 groups have 5 companies.** Two were short and filled from other sizes: Utilities, mid-size (4 of 5) and Insurance, small (5 of 5, so it has no small insurer). By their own size: 67 large, 56 mid-size, 57 small.
+- **No company from an earlier list:** none of the 180 companies or 60 corrected ones in `phase3-list-2`, the first 10, or the 43 FinVerBench companies. Compared by SEC number, ticker, name and filing.
+  Altex Industries was in `phase3-list-1`, and left it before any filing was downloaded. None of the 8,928 saved filing files belongs to any of the 180.
+- **Two offline reruns give the same list,** in the same order, with the same summary.
+- **Related companies** (180 x 288 earlier ones = 51,840 pairs, with `phase3/related.py`, and a search of the 240 earlier 10-Ks for the new names): no parent and subsidiary were found. Three were skipped while picking:
+  Zoetis (Pfizer), Madison Square Garden Entertainment (Townsquare Media) and Bloomia (Air T).
+  - **One pair has the same controlling owner:** EchoStar (new) and CONX (tuning, corrected set). CONX's 10-K says Charles Ergen controls both, and that it gets most of its real estate income from EchoStar's affiliates.
+    Rule 4 doesn't count shared owners, so EchoStar stays. The result will also be shown without it.
+  - Many others share a director or an investment firm, such as Yorktown (Ramaco and Riley Exploration Permian). These reports can be many years old.
+  - Limit: a tie that appears in neither the SEC list nor an earlier 10-K isn't seen.
+- **Not ordinary companies:** Grayscale Litecoin Trust and Teucrium Commodity Trust are funds. The rules allow them, so they stay.
+
+**2026-12-25, at the project owner's request:** the tag `first-heldout-scoring` marks commit a697504. The first test was scored again from it, and every result file came out the same.
+The 10-flag check was already in the rules as one line. It is now spelled out.
