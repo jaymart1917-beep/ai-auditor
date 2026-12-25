@@ -594,3 +594,5 @@ that day) when part of it no longer fit on the graphics card. The prompt, the 3,
 - **AI answers were seen early:** while checking progress, Claude saw the AI-only version's results for the first 12 filings in the run's log. They aren't flags to judge, and nothing was changed or counted.
 - **The section "Unclear cases" stays.** The project owner was told that it was written after the start and left the choice to Claude. Claude kept it, because it comes only from tuning flags and settles
   cases that both rounds of trial judges found unclear. Both rounds of held-out judging get `phase3/judge-brief.md` as committed in 83b457b, and it doesn't change again.
+- **2026-12-24, 2:39 PM: the PC was turned off for the day** during the AI step, with 26 of 28 AI filings saved. The run was resumed on 2026-12-25 from the saved filings, after checking that the locked
+  files and the AI engine were the same. The filing in progress continues from its last saved part. Checking on the run showed Claude more of the AI-only version's results, again without counting them.
