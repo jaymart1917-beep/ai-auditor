@@ -19,6 +19,17 @@ EXTRA, EACH = ("0.5%", "5%", "20%", "swapped digits", "wrong sign"), 12
 MAIN, CANT = "checks-v3", "Couldn't check"
 
 
+def prepare(tag: str) -> None:
+    """checks-v4 has a lock file of its own, because frozen.py and frozen.json are part of the finished held-out run's fingerprint."""
+    from . import frozen
+    kept = frozen.LOCK
+    frozen.LOCK = HERE / "frozen-v4.json" if tag == "checks-v4" else kept
+    try:
+        frozen.prepare(tag)
+    finally:
+        frozen.LOCK = kept
+
+
 def start(tag: str) -> None:
     if tag:
         from . import frozen
@@ -84,6 +95,8 @@ def one(job: tuple[str, dict]) -> dict:
 
 def run(name: str, tag: str = "") -> None:
     started = time.time()
+    if tag:
+        prepare(tag)
     with ProcessPoolExecutor(10, initializer=start, initargs=(tag,)) as pool:
         rows = list(pool.map(one, sorted(jobs(), key=weight, reverse=True), chunksize=1))
     OUT.mkdir(parents=True, exist_ok=True)

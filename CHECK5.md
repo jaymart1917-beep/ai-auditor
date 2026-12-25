@@ -80,3 +80,9 @@ Check 5's 25 wrong flags are in 7 companies, and each has a cause of its own, so
 - 7 of the 12 filings with a false alarm are flagged only by checks 1 to 4, which weren't part of this work.
 - Aflac's and XPLR's changes are explained with a sentence that is only loosely related.
 - 18 real changes at DigitalOcean that v1 flagged are still explained, as in v2 and v3.
+
+## Frozen as checks-v4, 2026-12-25
+The project owner approved freezing this version. The tag is `checks-v4` and its fingerprint is in `phase3/frozen-v4.json`.
+- No more changes to these checks. A later fix would be a new version.
+- checks-v4 has no fair score yet. That needs companies nobody has looked at: a list the project owner approves and a download they start.
+- checks-v3 stays the version of the finished held-out run, so that run is scored from its tag or from `master`, where the checks are still v3.

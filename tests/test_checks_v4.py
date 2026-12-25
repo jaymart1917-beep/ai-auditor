@@ -1,4 +1,5 @@
 """One test for each general cause behind check 5's wrong flags (CHECK5.md), each with a wrong number that must still be flagged."""
+import json
 from dataclasses import replace
 from decimal import Decimal as D
 
@@ -129,3 +130,14 @@ def test_a_number_whose_copies_are_all_far_from_the_statement_is_kept():
     places = {f.fact_id: 100 + n for n, f in enumerate(near)} | {far.fact_id: 10, "copy": 9000}
     use_own_copies(statement, facts, places)
     assert [r.cells[0].value for r in statement.rows] == [*(f.value for f in near), far.value]
+
+
+def test_the_frozen_version_is_the_tagged_one_and_a_change_is_noticed(monkeypatch):
+    from phase3 import check5, frozen
+    lock = json.loads((check5.HERE / "frozen-v4.json").read_text(encoding="utf-8"))
+    assert frozen.digest(frozen.tagged("checks-v4")) == lock["checks-v4"]
+    kept = frozen.LOCK
+    monkeypatch.setattr(frozen, "tagged", lambda tag: {"auditor/checks.py": b"changed"})
+    with pytest.raises(SystemExit, match="isn't the version that was frozen"):
+        check5.prepare("checks-v4")
+    assert frozen.LOCK == kept
