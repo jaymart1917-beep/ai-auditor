@@ -1,7 +1,7 @@
 # Fixing the year-to-year check (checks-v4)
 
 Written on 2026-12-25, before any code was changed. The project owner approved Phase 3 and chose to fix check 5 before finishing the app.
-Work happens on the branch `checks-v4`. checks-v1 to v3 and the held-out results stay as they are.
+Work happens on the branch `check5-rework` (first named `checks-v4`, like the tag). checks-v1 to v3 and the held-out results stay as they are.
 
 ## Why
 On 108 held-out filings, checks-v3 raised 94 flags with check 5 and 88 were wrong. Fixes made on the tuning filings didn't carry over well enough.
