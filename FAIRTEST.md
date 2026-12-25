@@ -1,0 +1,57 @@
+# Fair test of checks-v4
+
+Written on 2026-12-25, before any new company was drawn. Nothing here has been run yet.
+These rules follow PHASE3.md. Where this page says nothing, PHASE3.md applies.
+
+## The question
+On filings nobody has looked at, does checks-v4 raise fewer false alarms than checks-v3 and still catch as many errors?
+
+## What is tested
+- **checks-v4 is the main version, with checks-v3 beside it.** Both are frozen. Their files are run from their tags.
+- DQC and the AI aren't run again. Neither one changed, and the AI button stays off.
+- No real corrected filings this time. v4 changed only check 5, and a check 5 flag doesn't count as catching a correction.
+
+## How the companies are chosen
+Code picks them (`phase3/fair_list.py`). Nobody adds, drops or swaps a company by hand.
+1. **Order:** the same random order as in Phase 3 (`phase3/draw_order.csv`). It was fixed on 2026-12-23, before checks-v2, v3 and v4 existed.
+2. **Skipped:** the 180 companies and 60 corrected companies of Phase 3, and everyone in `phase3/excluded.csv`.
+3. **Eligible, and no known corrections:** exactly rules 4 and 5 of PHASE3.md section 1, with the same 2024 filings, so the results can be compared with v3's held-out score.
+4. **Also skipped: a company tied to one already used or already picked.** Tied means a filing in common (ownership reports don't count), the same tax number, the same current or former
+   name, or both the same phone and the same address. Otherwise a parent and its subsidiary could count twice, or could already have been studied.
+5. **Groups:** 12 industries x 3 sizes, 5 companies each, so up to **180 companies**. Short groups are filled by rule 7 of PHASE3.md. All of them are test companies. None is for tuning.
+6. A company whose filing can't be downloaded or read isn't replaced. It stays in the total and is shown on its own line.
+
+**Why 180 and not 108:** more companies give a narrower error range. If 15% of filings had a false alarm, the 95% range would be about 5 points each way with 180, and 7 with 108.
+
+## Planted errors
+- In this year's numbers: 1 line per statement, 7 kinds of error each, as in Phase 3's held-out run.
+- In last year's numbers: 1 per filing as in Phase 3, plus up to 12 extra per filing as in CHECK5.md.
+- They are drawn by code and saved before any check runs.
+
+## Judging the flags
+The same rules and brief as Phase 3 (`phase3/judge-brief.md`):
+1. The flags of v3 and v4 are merged. The judge isn't told which version raised a flag.
+2. Each filing is searched for a disclosed reason before a flag can be called real.
+3. Every flag is judged twice, the second time without seeing the first label. If the two disagree, it is can't tell. How often they disagree is reported.
+4. Can't tell and unjudged flags count as false alarms.
+5. The project owner gets 10 random flags with links before seeing any score.
+
+## What is reported
+- **Main result:** false alarms by filing with wrong individual flags right beside it, for v4 and v3, each with a 95% range by company.
+- The difference between v4 and v3 on the same companies, with its own range.
+- Planted errors caught, all lines and covered lines; real flags found by each version; filings that couldn't be read.
+
+**What will count as better, decided now:** v4's false alarms by filing are lower, the 95% range of the difference doesn't include zero, and v4 catches at most 1 percentage point fewer planted
+errors than v3. If any of these fails, the report says that v4 wasn't shown to be better.
+
+## Rules for the run
+1. Order of work: the project owner approves this plan and starts the list. They approve the list. The test program is then built, rehearsed on the old filings and committed.
+   Only after that do they start the filings download and approve the run.
+2. One run. No check, rule or score is changed once a new filing has been opened.
+3. If it crashes, it resumes from what was saved, and the log says what happened.
+4. Whatever the result is, it is published. Afterwards these companies count as used.
+
+## Known weak points
+- The same as in PHASE3.md section 8: only companies listed today, only 2024 filings, and "no known corrections" doesn't prove a filing is right.
+- Insurance has no small and few mid-size companies left, and Utilities has only one mid-size company, so those groups will be filled with other sizes.
+- Claude wrote the checks and also judges the flags. That is why every flag is published with its quotes and why the project owner gets 10 to check.
