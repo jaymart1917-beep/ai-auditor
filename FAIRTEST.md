@@ -51,6 +51,21 @@ errors than v3. If any of these fails, the report says that v4 wasn't shown to b
 3. If it crashes, it resumes from what was saved, and the log says what happened.
 4. Whatever the result is, it is published. Afterwards these companies count as used.
 
+## This is the last test
+Decided by the project owner on 2026-12-25, before any new filing was downloaded and before the list was approved.
+1. **This is the last test, whatever it scores.** There won't be a third set of companies, a second run, or a new test because the score is bad.
+2. **checks-v4 is final for this test.** It was frozen on 2026-12-25 at 9:36 AM (tag `checks-v4`, commit bf4abc8, fingerprint in `phase3/frozen-v4.json`), before the program that picks the new list was first run.
+   The run stops if those files change.
+3. **The result is published as it comes out,** good or bad, with the rule for "better" that is written above.
+4. If the checks are ever changed after this test, its score doesn't belong to the changed checks. They would have to be labelled as untested.
+
+## Both tests go in the README
+1. The README reports the first held-out test (checks-v3, 108 filings) and this one (checks-v4, up to 180 filings). The first one comes first, in a table of the same size and with the same rows.
+2. For both: false alarms by filing with wrong individual flags right beside it, planted errors caught, the 95% ranges, and the number of filings.
+3. The first test's bad results are stated in words, not only in a table: 22 of 108 filings (20.4%) had a false alarm, and 100 of 108 individual flags (92.6%) were wrong.
+4. The README says why there is a second test: the first one went badly, the year-to-year check was reworked using those same filings, so they couldn't test it fairly any more.
+5. Scores on filings that were studied while making fixes are called practice scores, and are never used as the headline.
+
 ## Known weak points
 - The same as in PHASE3.md section 8: only companies listed today, only 2024 filings, and "no known corrections" doesn't prove a filing is right.
 - Insurance has no small and few mid-size companies left, and Utilities has only one mid-size company, so those groups will be filled with other sizes.
@@ -65,3 +80,5 @@ errors than v3. If any of these fails, the report says that v4 wasn't shown to b
 
 **2026-12-25, the project owner approved this plan.** The list wasn't there yet when it was looked for: no log, no list and no new saved file. The double-click file had different line endings from
 the older ones, so they were made the same. An offline copy of it runs correctly. No rule changed.
+
+**2026-12-25, added at the project owner's request, before they approved the list:** "This is the last test" and "Both tests go in the README". No other rule changed.
