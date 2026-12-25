@@ -42,6 +42,7 @@ The same rules and brief as Phase 3 (`phase3/judge-brief.md`):
    - **If the owner disagrees on 2 or more, the false alarm numbers are called unreliable.** They stay marked that way until every flag, not only those 10, has been judged again with a written reason and a quote
      from the filing. The first labels are kept, and both sets of numbers are published.
    - The owner's label is the final one for that flag.
+   - Any difference between the two labels is a disagreement, also between our mistake and can't tell. The judges' label is the one after both rounds.
 
 ## What is reported
 - **Main result:** false alarms by filing with wrong individual flags right beside it, for v4 and v3, each with a 95% range by company.
@@ -54,7 +55,7 @@ The same rules and brief as Phase 3 (`phase3/judge-brief.md`):
 - Planted errors caught, all lines and covered lines; real flags found by each version; filings that couldn't be read.
 
 **What will count as better, decided now:** v4's false alarms by filing are lower, the 95% range of the difference doesn't include zero, and v4 catches at most 1 percentage point fewer planted
-errors than v3. If any of these fails, the report says that v4 wasn't shown to be better.
+errors than v3. That last one has to hold for the errors planted in this year's numbers and, separately, for those in last year's. If any of these fails, the report says that v4 wasn't shown to be better.
 
 ## Rules for the run
 1. Order of work: the project owner approves this plan and starts the list. They approve the list. The test program is then built, rehearsed on the old filings and committed.
@@ -129,3 +130,14 @@ The 10-flag check was already in the rules as one line. It is now spelled out.
 
 **2026-12-25, the project owner approved the list of 180 companies: no swaps and no removals.** Before the test program was built and before any filing was downloaded, the owner added the rules on
 their own 10 flags (both labels saved, the disagreements next to the score, 2 or more makes the numbers unreliable, and all flags if there are fewer than 10) and asked for the limits to be stated.
+
+**2026-12-25, the test program is built and rehearsed. No new filing has been downloaded.** Details settled while building it, all before any download:
+- What counts as a disagreement, and that the last condition for "better" is checked separately for this year's and last year's numbers. Both are the stricter reading.
+- A planted error that crashes the checks counts as missed, and the report says how many did. If a version can't read a filing, its planted errors count as Couldn't check and stay in the total.
+- The planted errors are drawn with v4's reading of the filing, and both versions get the same ones.
+- When every flag is judged again, code confirms that each quote stands word for word in the filing.
+- **Rehearsal on the 108 filings of the first test:** v3's flags and its 2,087 planted errors came out exactly as in the locked results. The report gives the known numbers: 22 of 108 filings and 100 of 108 flags
+  for v3, and 12 of 108 and 36 of 44 for v4 (practice). It was also rehearsed with one and with two disagreements, with judging again, and with the owner going on without judging.
+- **Mistake found and fixed in the rehearsal:** a save that failed left half a label file, which could then never be replaced. Files are now saved whole or not at all.
+- The steps: `download-fair-filings.cmd`, then `phase3.fair approve` and `run`, then `phase3.fair_judge` (sheet, two rounds, combine, ten, owner), then `phase3.fair_score`. Each one refuses to start before the
+  one it needs is finished and committed, and the run stops if any program, list or frozen version changes after the go-ahead.
