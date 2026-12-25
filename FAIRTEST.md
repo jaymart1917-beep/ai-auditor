@@ -62,3 +62,6 @@ errors than v3. If any of these fails, the report says that v4 wasn't shown to b
 - The rehearsal can't check later corrections for the 180 companies it picked, because their number summaries aren't here yet. The real list will differ.
 - Two companies were skipped for a tie: Zoetis (Pfizer) and Madison Square Garden Entertainment (Townsquare Media).
 - `download-fair-list.cmd` gets the summaries and picks the real list. It downloads no 10-K. A list that has been picked is never replaced.
+
+**2026-12-25, the project owner approved this plan.** The list wasn't there yet when it was looked for: no log, no list and no new saved file. The double-click file had different line endings from
+the older ones, so they were made the same. An offline copy of it runs correctly. No rule changed.
