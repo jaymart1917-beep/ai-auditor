@@ -633,7 +633,7 @@ doesn't represent the average public company. Not an audit opinion or investment
 
 DQC's and the AI's flags weren't judged one by one, so they have no false-alarm rate, by filing or by flag.
 
-- **Filings with real corrections:** only 4 of the 34 have an error of the kind the checks test. v3 caught 2 of them (50%, range 6.8% to 93.2%). It flagged a third only through check 5, which isn't a catch,
+- **Filings with real corrections:** only 4 count as a real correction of the kind the checks test. v3 caught 2 of them (50%, range 6.8% to 93.2%). It flagged a third only through check 5, which isn't a catch,
   and couldn't read the fourth. Four filings say little either way.
 - **ProShares Trust II and Quest Patent Research couldn't be read** by any version of the checks.
 - **The held-out set is used up.** If the checks change because of these results, they need new filings for a fair test.
