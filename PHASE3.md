@@ -596,3 +596,7 @@ that day) when part of it no longer fit on the graphics card. The prompt, the 3,
   cases that both rounds of trial judges found unclear. Both rounds of held-out judging get `phase3/judge-brief.md` as committed in 83b457b, and it doesn't change again.
 - **2026-12-24, 2:39 PM: the PC was turned off for the day** during the AI step, with 26 of 28 AI filings saved. The run was resumed on 2026-12-25 from the saved filings, after checking that the locked
   files and the AI engine were the same. The filing in progress continues from its last saved part. Checking on the run showed Claude more of the AI-only version's results, again without counting them.
+- **2026-12-25, 7:02 AM: the run finished** with every step complete, and its fingerprint was committed (edc7ef7) before the judging sheet was made.
+- **Judging:** 341 flags from the three versions together. Code marked 2 as can't tell, because a number isn't on a page. 32 subagents judged the other 339, 16 in each round, all with the same text.
+  Neither round saw the other's labels. One judge in the first round cut long search hits for ONE Gas at 380 characters, so the ends of a few went unread. Each round was committed before the two were combined.
+- **Claude has seen the judges' own reports,** which count labels by company. No score was counted before the project owner got the 10 random flags in `phase3/heldout-check-10.md`.
