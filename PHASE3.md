@@ -637,3 +637,5 @@ DQC's and the AI's flags weren't judged one by one, so they have no false-alarm 
   and couldn't read the fourth. Four filings say little either way.
 - **ProShares Trust II and Quest Patent Research couldn't be read** by any version of the checks.
 - **The held-out set is used up.** If the checks change because of these results, they need new filings for a fair test.
+
+**2026-12-25: the project owner approved Phase 3** with these results. The checks stay as they are in checks-v3 until the owner decides what comes next.
