@@ -600,3 +600,40 @@ that day) when part of it no longer fit on the graphics card. The prompt, the 3,
 - **Judging:** 341 flags from the three versions together. Code marked 2 as can't tell, because a number isn't on a page. 32 subagents judged the other 339, 16 in each round, all with the same text.
   Neither round saw the other's labels. One judge in the first round cut long search hits for ONE Gas at 380 characters, so the ends of a few went unread. Each round was committed before the two were combined.
 - **Claude has seen the judges' own reports,** which count labels by company. No score was counted before the project owner got the 10 random flags in `phase3/heldout-check-10.md`.
+
+## Held-out results, 2026-12-25
+
+The full tables are in `phase3/heldout-results.md`, and every flag with its quotes and both labels is in `phase3/heldout-flags.md`. The sample takes equal numbers from each industry and size, so it
+doesn't represent the average public company. Not an audit opinion or investment advice.
+
+**Can it catch real errors without raising false alarms on filings with no known corrections? It catches most planted errors, but it raises too many false alarms.**
+
+| 108 filings with no known corrections | checks-v1 | checks-v2 | checks-v3 (main) |
+|---|---|---|---|
+| Filings flagged | 44 (40.7%) | 30 (27.8%) | 28 (25.9%) |
+| **False alarms by filing** | 37 (34.3%) | 24 (22.2%) | **22 (20.4%, range 14.8% to 25.9%)** |
+| **Wrong individual flags** | 299 of 324 (92.3%) | 88 of 95 (92.6%) | **100 of 108 (92.6%, range 83.6% to 97.4%)** |
+| Real flags: contradict each other / changed with no note found | 0 / 25 | 1 / 6 | 2 / 6 |
+| Planted errors caught, all lines | 1,876 of 2,087 (89.9%) | 1,903 (91.2%) | 1,903 (91.2%) |
+| Planted errors caught, lines the checks are meant to cover | 1,869 of 2,032 (92%) | 1,896 (93.3%) | 1,896 (93.3%) |
+
+- **Much worse than on the tuning filings.** There v3 had false alarms in 0 of 72 filings and 23 of 40 wrong individual flags. The fixes made while tuning fitted those filings better than new ones.
+  The held-out numbers are the ones to quote.
+- **Where v3's wrong flags come from:** 88 of the 100 are from check 5, which compares with last year's filing, and 12 from checks 1 to 4. One company, Purple Innovation, has 32 of them.
+- **v3 also dropped flags that were labelled real:** v1 had 25 and v3 has 8. 18 of the 19 that v3 no longer raises are DigitalOcean's.
+- **The two judgings disagreed on 2 of 339 flags (0.6%).** Those two count as can't tell. All judges are the same AI model, so this doesn't show that the labels are right. The project owner was given
+  10 random flags to check and asked for the scores without reporting labels of their own. Both judges had called all 10 our mistake.
+
+| Other versions | Unchanged filings flagged, before any judging | Planted errors caught, all lines |
+|---|---|---|
+| checks-v3, same errors as DQC | 28 of 108 | 644 of 708 (91%) |
+| DQC, number rules | 43 of 108 | 606 of 708 (85.6%), with some luck: two fair ways of running it caught 39 and 35 of 54 on tuning copies |
+| v3 and DQC number rules together | 54 of 108 | 662 of 708 (93.5%) |
+| AI only | 22 of 28 | 13 of 55 (23.6%) |
+
+DQC's and the AI's flags weren't judged one by one, so they have no false-alarm rate, by filing or by flag.
+
+- **Filings with real corrections:** only 4 of the 34 have an error of the kind the checks test. v3 caught 2 of them (50%, range 6.8% to 93.2%). It flagged a third only through check 5, which isn't a catch,
+  and couldn't read the fourth. Four filings say little either way.
+- **ProShares Trust II and Quest Patent Research couldn't be read** by any version of the checks.
+- **The held-out set is used up.** If the checks change because of these results, they need new filings for a fair test.
