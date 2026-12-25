@@ -87,6 +87,21 @@ def test_rounding_is_not_a_correction_but_a_small_real_change_is():
     assert len(key_changes(f, original)[1]) == 1
 
 
+def test_a_number_that_is_not_a_whole_dollar_is_read_and_compared():
+    original = Row("10-K", "A", "2024-02-20", "2023-12-31", [], True)
+    assets = {"end": "2023-12-31", "form": "10-K"}
+
+    def summary(was, now, *more):
+        entries = [{**assets, "val": was, "accn": "A", "filed": "2024-02-20"}, {**assets, "val": now, "accn": "B", "filed": "2025-02-20"}, *more]
+        return {"facts": {"us-gaap": {"Assets": {"units": {"USD": entries}}}}}
+    assert choose.rounding(summary(1234.56, -21.345)) == {"A": 1, "B": 1}
+    assert key_changes(summary(1234.56, 1235), original) == ({"total assets"}, [])  # the same amount, printed to the dollar
+    assert len(key_changes(summary(1234.56, 1334.56), original)[1]) == 1
+    old = {"end": "2000-12-31", "val": -21.345, "accn": "OLD", "form": "10-K", "filed": "2012-01-31"}  # how it was found
+    assert choose.rounding(summary(5_000_000, 5_000_000, old)) == {"A": 10 ** 6, "B": 10 ** 6, "OLD": 1}
+    assert key_changes(summary(5_000_000, 5_000_000, old), original)[1] == []
+
+
 def test_short_groups_are_filled_by_rule_and_never_twice():
     def co(n, sic, size):
         return NS(cik=n, name=str(n), industry="Health" if sic == 2834 else "Utilities", size=size)

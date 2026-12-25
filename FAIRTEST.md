@@ -38,6 +38,11 @@ The same rules and brief as Phase 3 (`phase3/judge-brief.md`):
 
 ## What is reported
 - **Main result:** false alarms by filing with wrong individual flags right beside it, for v4 and v3, each with a 95% range by company.
+- **Three tables, always together: checks 1 to 4, check 5, and all five checks.** Each one shows v4 and v3, with false alarms by filing, wrong individual flags right beside it, real flags,
+  and planted errors caught, with 95% ranges. v4 changed only check 5, so an average alone could hide where a result comes from.
+  - Each table counts only its own checks' flags. A filing can have a false alarm in both parts, so the two parts don't have to add up to the table for all five.
+  - Errors planted in this year's numbers and errors planted in last year's numbers are shown on separate lines. Only check 5 compares last year's numbers.
+  - "Better" is decided on all five checks together, as written below. The other two tables can't replace a bad result there.
 - The difference between v4 and v3 on the same companies, with its own range.
 - Planted errors caught, all lines and covered lines; real flags found by each version; filings that couldn't be read.
 
@@ -61,6 +66,7 @@ Decided by the project owner on 2026-12-25, before any new filing was downloaded
 
 ## Both tests go in the README
 1. The README reports the first held-out test (checks-v3, 108 filings) and this one (checks-v4, up to 180 filings). The first one comes first, in a table of the same size and with the same rows.
+   Both are also split into checks 1 to 4, check 5, and all five.
 2. For both: false alarms by filing with wrong individual flags right beside it, planted errors caught, the 95% ranges, and the number of filings.
 3. The first test's bad results are stated in words, not only in a table: 22 of 108 filings (20.4%) had a false alarm, and 100 of 108 individual flags (92.6%) were wrong.
 4. The README says why there is a second test: the first one went badly, the year-to-year check was reworked using those same filings, so they couldn't test it fairly any more.
@@ -82,3 +88,16 @@ Decided by the project owner on 2026-12-25, before any new filing was downloaded
 the older ones, so they were made the same. An offline copy of it runs correctly. No rule changed.
 
 **2026-12-25, added at the project owner's request, before they approved the list:** "This is the last test" and "Both tests go in the README". No other rule changed.
+
+**2026-12-25, the first real run of the list picker crashed. No list was picked and no 10-K was downloaded.**
+- **Cause:** Intellinetics reported a net loss of -21.345 for the year 2000, in a 10-K filed in 2012. The program works out how each filing rounds by trying millions, 0.1 million, thousands and
+  whole dollars. None fits a number with decimals, and it had no answer for that. Of the 386 number summaries saved so far, this is the only one with such a key number.
+- **Fix, for every company:** a whole dollar is the finest step, so such a filing counts as rounded to 1 (`rounding()` in `phase3/choose.py`). Intellinetics is treated like any other company:
+  the rules decide whether it is picked.
+- **The original selection still gives `phase3-list-2` exactly.** It was rerun offline with the fixed code, and `companies.csv`, `corrected.csv` and `selection.json` are the same.
+- **checks-v4 is unchanged:** its files equal the tag and match their fingerprint.
+- **Side effect:** `phase3/choose.py` is one of the files fingerprinted for the first held-out run, so its judging and scoring programs now refuse to run on this branch. Its saved results didn't
+  change. To score it again, use commit a697504.
+- Every error is now saved in `data/phase3/fair-list-log.txt`, and a new run adds to that file instead of replacing it.
+
+**2026-12-25, added at the project owner's request, before any new filing was downloaded:** the three tables under "What is reported". The rule for "better" didn't change.

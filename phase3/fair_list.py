@@ -7,10 +7,13 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 import time
+import traceback
 import zipfile
 from collections import Counter
+from datetime import datetime
 
 import requests
 
@@ -21,6 +24,7 @@ from .filing_list import ZIP
 from .related import OWNERSHIP, profile
 
 LIST, SUMMARY, LOG = HERE / "fair-companies.csv", HERE / "fair-selection.json", DATA / "phase3" / "fair-list-log.txt"
+EMAIL = re.compile(r"[\w.+-]+@[\w.-]+")
 USED = ("excluded.csv", "companies.csv", "corrected.csv")
 
 
@@ -129,17 +133,22 @@ def main() -> int:
     if LIST.exists():
         print(f"The list is already picked: {LIST}")
         return 0
-    with open(LOG, "w", encoding="utf-8") as file:
+    with open(LOG, "a", encoding="utf-8") as file:  # added to, never replaced, so an earlier error can still be read
         def log(text=""):
+            text = EMAIL.sub("[email]", text)
             print(text, flush=True)
             print(text, file=file, flush=True)
         started = time.time()
+        log(f"\n==== {datetime.now():%Y-%m-%d %H:%M:%S}")
         try:
             log("Picking companies for the fair test. This gets number summaries, about 1 to 4 MB each. No 10-K is downloaded.")
             facts = summaries(Edgar())
             groups, summary = pick(FilingList(ZIP), lambda c: corrected_later(c, facts), log)
         except (EdgarError, requests.RequestException, zipfile.BadZipFile, OSError) as e:
             log(f"\nPROBLEM: {e}\nNothing was picked. You can run this again; it keeps what it already has.")
+            return 1
+        except Exception:
+            log(f"\nPROBLEM: the program has a mistake in it. Nothing was picked. The details are saved in {LOG}\n\n{traceback.format_exc()}")
             return 1
         found = rows(groups)
         SUMMARY.write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")

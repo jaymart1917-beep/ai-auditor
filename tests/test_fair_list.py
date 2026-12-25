@@ -73,6 +73,22 @@ def test_a_lost_connection_leaves_no_list(monkeypatch, tmp_path):
     assert fair_list.main() == 1 and not (tmp_path / "LIST").exists() and "Nothing was picked" in (tmp_path / "LOG").read_text(encoding="utf-8")
 
 
+def test_any_crash_is_saved_and_added_to_the_log(monkeypatch, tmp_path):
+    for name in ("LIST", "SUMMARY", "LOG"):
+        monkeypatch.setattr(fair_list, name, tmp_path / name)
+    monkeypatch.setattr(fair_list, "FilingList", lambda path: None)
+    monkeypatch.setattr(fair_list, "Edgar", lambda: None)
+    monkeypatch.setattr(fair_list.sys, "argv", ["fair_list"])
+    for words in ("first crash of someone@example.com", "second crash"):
+        def broken(*_, words=words):
+            raise RuntimeError(words)
+        monkeypatch.setattr(fair_list, "pick", broken)
+        assert fair_list.main() == 1
+    text = (tmp_path / "LOG").read_text(encoding="utf-8")
+    assert "RuntimeError: first crash of [email]" in text and "RuntimeError: second crash" in text and "Traceback" in text
+    assert "example.com" not in text and not (tmp_path / "LIST").exists()
+
+
 def test_a_picked_list_is_never_replaced(monkeypatch, tmp_path):
     kept = tmp_path / "list.csv"
     kept.write_text("mine", encoding="utf-8")
