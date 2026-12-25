@@ -1,6 +1,6 @@
 # Fair test of checks-v4
 
-Written on 2026-12-25, before any new company was drawn. Nothing here has been run yet.
+Written on 2026-12-25, before any new company was drawn. The rules above the log were committed before the first rehearsal of the draw.
 These rules follow PHASE3.md. Where this page says nothing, PHASE3.md applies.
 
 ## The question
@@ -55,3 +55,10 @@ errors than v3. If any of these fails, the report says that v4 wasn't shown to b
 - The same as in PHASE3.md section 8: only companies listed today, only 2024 filings, and "no known corrections" doesn't prove a filing is right.
 - Insurance has no small and few mid-size companies left, and Utilities has only one mid-size company, so those groups will be filled with other sizes.
 - Claude wrote the checks and also judges the flags. That is why every flag is published with its quotes and why the project owner gets 10 to check.
+
+## Log
+**2026-12-25, the list picker was built and rehearsed offline.** The rules above weren't changed afterwards.
+- With the files already here, the rules fill all 36 groups: 180 companies (65 large, 58 mid-size, 57 small by their own size), from 3,541 eligible ones that were never used.
+- The rehearsal can't check later corrections for the 180 companies it picked, because their number summaries aren't here yet. The real list will differ.
+- Two companies were skipped for a tie: Zoetis (Pfizer) and Madison Square Garden Entertainment (Townsquare Media).
+- `download-fair-list.cmd` gets the summaries and picks the real list. It downloads no 10-K. A list that has been picked is never replaced.
