@@ -7,7 +7,7 @@ import pytest
 from auditor.checks import CANT, PASS, REVIEW, Result, Term
 from auditor.checks import Test as Comparison  # a name pytest doesn't mistake for a test
 from auditor.xbrl import Context, Fact
-from extra import agree, plain, quarters, rank, trends
+from extra import agree, plain, rank, trends
 from extra.printed import printed
 from extra.run import TITLES, added_checks
 from tests.test_checks import MILLION, at, company, year
@@ -153,21 +153,6 @@ def test_a_sentence_that_counts_the_next_line_too_is_not_a_flag():
     end = "million for the year ended December 31, 2025."
     assert [t.label for t in text(f"Operating expenses were $140 {end}").tests] == [CANT]  # 50 + the 90 above it
     assert [t.label for t in text(f"Operating expenses were $145 {end}").tests] == [REVIEW]
-
-
-# --- check 9 ---
-def quarter(n):
-    ends = [date(2025, 3, 31), date(2025, 6, 30), date(2025, 9, 30), date(2025, 12, 31)]
-    return Context(date(2025, 3 * n - 2, 1), ends[n - 1])
-
-
-def by_quarter(*amounts):
-    return company(extra=[("Revenues", quarter(n), v) for n, v in enumerate(amounts, 1) if v is not None]).report
-
-
-@pytest.mark.parametrize("amounts, label", [((20, 20, 20, 30), PASS), ((20, 20, 20, 40), REVIEW), ((20, 20, 20, None), CANT), ((), CANT)])
-def test_four_stated_quarters_must_add_up_and_a_missing_one_is_never_worked_out(amounts, label):
-    assert quarters.quarterly(by_quarter(*amounts)).label == label
 
 
 # --- check 10 ---

@@ -7,7 +7,7 @@
   --review:#f3a870;--review-bg:#2b2018;--explained:#9cc0f5;--math:#dcc682;--pass:#86cfa0;--cant:#a6b3ad}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{font-size:18px;scroll-behavior:smooth;scroll-padding-top:4rem}
+html{interpolate-size:allow-keywords;font-size:18px;scroll-behavior:smooth;scroll-padding-top:4rem}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
 main{padding:0 1.5rem 4rem}
 h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;line-height:1.2;margin:0;text-wrap:balance}
@@ -24,6 +24,20 @@ a:hover{text-decoration-thickness:2px}
 .screen{max-width:62rem;margin:0 auto;padding-top:2.5rem;animation:arrive .35s ease-out}
 .narrow{max-width:36rem;padding-top:min(18vh,9rem)}
 @keyframes arrive{from{opacity:0;transform:translateY(8px)}}
+.center{text-align:center}
+
+/* a sheet of numbers being read */
+.sheet{display:block;width:6rem;margin:0 auto}
+.working{margin-bottom:1.6rem}
+.page{fill:var(--sheet);stroke:var(--line);stroke-width:2}
+.rows{fill:none;stroke:var(--soft);stroke-width:4;stroke-linecap:round;opacity:.45}
+.scan{fill:var(--accent);opacity:.22;animation:read 3.2s ease-in-out infinite}
+@keyframes read{0%,100%{transform:translateY(0)}50%{transform:translateY(62px)}}
+#opening{animation-delay:.25s;animation-fill-mode:backwards}
+#opening .rows{animation:glow 1.4s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.9}}
+.track{height:.4rem;margin-top:1.4rem;border-radius:1rem;background:var(--line);overflow:hidden}
+#fill{height:100%;width:4%;border-radius:1rem;background:var(--accent);transition:width .6s ease-out}
 
 /* forms */
 label{display:block;font-weight:600;margin:2rem 0 .4rem}
@@ -47,7 +61,7 @@ button:disabled{opacity:.6;cursor:default}
 #lost{margin:0;border-color:var(--review)}
 
 /* loading: each step gets its tick mark when it is really finished */
-#steps{list-style:none;margin:2rem 0;padding:0;border-top:1px solid var(--line)}
+#steps{list-style:none;margin:1.2rem 0;padding:0}
 #steps li{display:flex;gap:.9rem;align-items:flex-start;padding:.85rem 0;border-bottom:1px solid var(--line);color:var(--soft);position:relative;overflow:hidden}
 #steps svg{width:1.5rem;height:1.5rem;flex:none;margin-top:.05rem}
 #steps path{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
@@ -55,14 +69,21 @@ button:disabled{opacity:.6;cursor:default}
 #steps .done,#steps .now{color:var(--ink)}
 #steps .now .step{font-weight:600}
 #steps .note{display:block;font-size:.88rem;color:var(--soft)}
-#steps .now::after{content:"";position:absolute;left:0;bottom:-1px;width:30%;height:2px;background:var(--accent);animation:sweep 1.8s ease-in-out infinite alternate}
-@keyframes sweep{from{left:0}to{left:70%}}
 
 /* report */
 .top{padding-bottom:1.2rem}
 .kicker{margin:0 0 .2rem;color:var(--soft);font-weight:600}
 .links{list-style:none;margin:.4rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}
-.summary{font-size:1.3rem;line-height:1.45;margin:1.6rem 0 .5rem;max-width:46rem}
+.headline{font-size:1.7rem;font-weight:600;line-height:1.25;margin:1.6rem 0 .3rem}
+.headline.review{color:var(--review)}.headline.calm{color:var(--pass)}
+.summary{font-size:1.1rem;margin:0 0 1.2rem;max-width:46rem}
+.tiles{display:flex;flex-wrap:wrap;gap:.7rem;margin:0 0 1rem}
+.tiles div{flex:1 1 9rem;display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:.7rem 1rem;background:var(--sheet);border:1px solid var(--line);border-radius:8px;animation:arrive .45s ease-out backwards}
+.tiles div:nth-child(2){animation-delay:.08s}.tiles div:nth-child(3){animation-delay:.16s}.tiles div:nth-child(4){animation-delay:.24s}.tiles div:nth-child(5){animation-delay:.32s}
+.tiles dt{font-size:.88rem;color:var(--soft)}
+.tiles dd{margin:0;font-size:1.7rem;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.tiles .pass dd{color:var(--pass)}.tiles .review dd{color:var(--review)}.tiles .explained dd{color:var(--explained)}.tiles .math dd{color:var(--math)}.tiles .cant dd{color:var(--cant)}
+.record{border-left:4px solid var(--review);padding:.4rem .9rem;background:var(--review-bg);font-size:.92rem}
 nav ul{list-style:none;margin:0;padding:.7rem 0;display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;border-block:1px solid var(--line);font-size:.92rem}
 #report>section{margin-top:2.8rem}
 #report h3{margin-top:1.6rem}
@@ -75,7 +96,10 @@ nav ul{list-style:none;margin:0;padding:.7rem 0;display:flex;flex-wrap:wrap;gap:
 .label.cant{color:var(--cant);border-style:dotted}
 .when{color:var(--soft);font-weight:400;font-size:.88rem}
 summary{cursor:pointer}
-.flag{background:var(--sheet);border:1px solid var(--line);margin-top:.6rem;border-radius:6px}
+details::details-content{height:0;opacity:0;overflow:clip;transition:height .28s ease-out,opacity .28s ease-out,content-visibility .28s allow-discrete}
+details[open]::details-content{height:auto;opacity:1}
+.flag{background:var(--sheet);border:1px solid var(--line);margin-top:.6rem;border-radius:8px;transition:border-color .15s,box-shadow .15s}
+.flag:hover{box-shadow:0 1px 6px rgb(0 0 0/.1)}
 .flag.review{border-color:var(--review)}
 .flag>summary{padding:.7rem 1rem}
 .flag .name{font-weight:600;margin:0 .3rem}
@@ -118,5 +142,5 @@ thead th{font-weight:600;vertical-align:bottom;font-size:.88rem;color:var(--soft
 .d1{padding-left:1.4rem}.d2{padding-left:2.2rem}.d3{padding-left:3rem}.d4{padding-left:3.8rem}.d5{padding-left:4.6rem}.d6{padding-left:5.4rem}
 footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem}
 @media(max-width:34rem){.field{flex-direction:column}h1{font-size:1.7rem}main{padding-inline:1rem}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#steps .now::after{width:100%}}
-@media(forced-colors:active){#steps .now::after{background:Highlight}.label{border-color:currentColor}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(forced-colors:active){#fill{background:Highlight}.label{border-color:currentColor}}

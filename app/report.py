@@ -14,8 +14,12 @@ from auditor.statements import NAMES, Report, Statement
 SEC = "https://www.sec.gov/"
 MATH = f"{EXPLAINED}: {MATH_ONLY}"
 STYLE = {PASS: "pass", EXPLAINED: "explained", MATH: "math", REVIEW: "review", CANT: "cant"}
+SHOWN = {REVIEW: "Worth a look"}  # what the reader sees. A flag is a place to look, never a verdict
+# From phase3/fair-results.md. Both figures always stand together.
+TRACK_RECORD = ("In the final test, 411 of 437 flags (94%) turned out to be explained, the app's own mistake or unclear, and 45 of 180 filings (25%) had only flags like that. "
+                "An AI judged those flags, and no person checked it.")
 MEANING = {
-    REVIEW: "The numbers don't agree, and the filing gives no reason the checks could confirm.",
+    REVIEW: "These numbers don't line up, and the app found no confirmed reason. That often has an ordinary explanation, so open both numbers and see.",
     EXPLAINED: "The numbers changed or differ, and the filing's own words back up the reason.",
     MATH: "The numbers account for the difference, but no sentence in the filing explains it.",
 }
@@ -28,7 +32,7 @@ ABOUT = {
 }
 LAST_YEAR = "Last year's filing"  # how check 5 names the number it compares with
 MINUS = "\u2212"
-FEW = 5  # more explained items than this start folded away, so the page stays short
+FEW = 5  # longer lists start partly folded, so the page stays short
 
 
 def day(when) -> str:
@@ -79,37 +83,45 @@ def flags(results: list[Result]) -> list[tuple[int, Test]]:
 
 
 
+def tally(results: list[Result]) -> Counter:
+    return Counter(t.shown for r in results for t in r.tests)
+
+
+def headline(results: list[Result]) -> str:
+    count = tally(results)
+    if not sum(count.values()) - count[CANT]:
+        return "Nothing could be checked"
+    return f"{many(count[REVIEW], 'number is', 'numbers are')} worth a look" if count[REVIEW] else "Nothing needs a closer look"
+
+
 def summary(results: list[Result]) -> str:
-    """One plain sentence about the outcome, built only from the checks' labels."""
-    count = Counter(t.shown for r in results for t in r.tests)
+    """The outcome in plain sentences, built only from the checks' labels."""
+    count = tally(results)
     done = sum(count.values()) - count[CANT]
     if not done:
         return "None of the five checks could be made on this filing."
-    clash = sum(t.label == REVIEW for r in results if r.number != 5 for t in r.tests)
-    changed = count[REVIEW] - clash
-    parts = []
-    if clash:
-        parts.append(f"{many(clash, 'comparison')} where the filing's own numbers don't agree")
+    out = [f"The app compared {many(done, 'pair')} of numbers, and {count[PASS]:,} match."]
+    inside = sum(t.label == REVIEW for r in results if r.number != 5 for t in r.tests)
+    changed = count[REVIEW] - inside
+    if inside:
+        out.append(f"{inside:,} {'does' if inside == 1 else 'do'}n't line up inside this filing.")
     if changed:
-        parts.append(f"{many(changed, 'number')} changed since last year's filing with no confirmed reason")
-    rest = [f"{count[PASS]:,} of {many(done, 'comparison')} match"]
-    if count[EXPLAINED]:
-        rest.append(f"{count[EXPLAINED]:,} {'is' if count[EXPLAINED] == 1 else 'are'} explained by the filing")
-    if count[MATH]:
-        rest.append(f"{count[MATH]:,} {'is' if count[MATH] == 1 else 'are'} explained by math only, with no note found")
-    if count[CANT]:
-        rest.append(f"{count[CANT]:,} couldn't be checked")
+        out.append(f"{changed:,} changed since last year's filing with no confirmed reason.")
     blocked = [str(r.number) for r in results if r.label == CANT]
     if blocked:
-        rest.append(f"check{'s' if len(blocked) > 1 else ''} {' and '.join(blocked)} couldn't be completed")
-    tail = rest[0] if len(rest) == 1 else ", ".join(rest[:-1]) + f", and {rest[-1]}"
-    if parts:
-        return f"{many(count[REVIEW], 'inconsistency needs', 'inconsistencies need')} review: {' and '.join(parts)}; {tail}."
-    return f"No inconsistencies need review: {tail}."
+        out.append(f"Check{'s' if len(blocked) > 1 else ''} {' and '.join(blocked)} couldn't be completed.")
+    return " ".join(out)
+
+
+def _tiles(results: list[Result]) -> str:
+    count = tally(results)
+    shown = [(PASS, "Match"), (REVIEW, SHOWN[REVIEW]), (EXPLAINED, "Explained by the filing"), (MATH, "Explained by math only, no note found"), (CANT, "Couldn't check")]
+    return '<dl class="tiles">' + "".join(f'<div class="{STYLE[k]}"><dt>{escape(name)}</dt><dd>{count[k]:,}</dd></div>'
+                                          for k, name in shown if count[k] or k in (PASS, REVIEW)) + "</dl>"
 
 
 def label(shown: str) -> str:
-    return f'<span class="label {STYLE[shown]}">{escape(shown)}</span>'
+    return f'<span class="label {STYLE[shown]}">{escape(SHOWN.get(shown, shown))}</span>'
 
 
 def _source(term, report: Report, last_year: Report | None) -> str | None:
@@ -176,7 +188,7 @@ def match(found: list[tuple[int, Test]], entries: list[dict]) -> list[dict]:
 
 
 def _explanation(test: Test, entry: dict) -> str:
-    out = f"<p>{escape(str(entry.get('explanation') or test.note or 'The numbers do not match.'))}</p>"
+    out = f"<p>{escape(str(entry.get('explanation') or test.note or 'These two numbers are not the same.'))}</p>"
     if entry.get("reason") and str(entry["reason"]) not in str(entry.get("explanation")):
         who = "Possible reason, suggested by the AI and not confirmed" if entry.get("source") == "ai" else "What the checks found"
         out += f'<p class="reason"><strong>{who}:</strong> {escape(str(entry["reason"]))}</p>'
@@ -195,23 +207,25 @@ def _flag(n: int, test: Test, entry: dict, report: Report, last_year: Report | N
     when = f' <span class="when">{day(test.period.end)}</span>' if test.period else ""
     head = f'{label(test.shown)} <span class="name">{escape(test.name)}</span>{when}'
     return (f'<details class="flag {STYLE[test.shown]}"{" open" if opened else ""}><summary>{head}</summary><div class="body">'
-            f'{_pair(test, report, last_year)}{_explanation(test, entry)}<p class="small">Raised by check {n}: {escape(TITLES[n])}</p>'
+            f'{_pair(test, report, last_year)}{_explanation(test, entry)}<p class="small">From check {n}. {ABOUT[n]}</p>'
             "</div></details>")
 
 
 def _flags(results, entries, report, last_year, offer_ai: bool) -> str:
     found = flags(results)
     if not found:
-        return '<section id="flags" tabindex="-1"><h2>What stood out</h2><p>Nothing. Every comparison that could be made matches.</p></section>'
+        return '<section id="flags" tabindex="-1"><h2>What stood out</h2><p>Nothing. Every pair of numbers that could be compared matches.</p></section>'
     out, explained = "", match(found, entries)
     for shown in (REVIEW, EXPLAINED, MATH):
         group = [(n, t, e) for (n, t), e in zip(found, explained) if t.shown == shown]
         if group:
-            opened = shown == REVIEW or len(group) <= 3
-            items = "".join(_flag(n, t, e, report, last_year, opened) for n, t, e in group)
-            if shown != REVIEW and len(group) > FEW:
-                items = f'<details class="all"><summary>See all {len(group)}</summary>{items}</details>'
-            out += f'<h3>{escape(shown)} <span class="count">{len(group)}</span></h3><p class="small">{MEANING[shown]}</p>{items}'
+            items = [_flag(n, t, e, report, last_year, len(group) <= 3 or shown == REVIEW and i == 0) for i, (n, t, e) in enumerate(group)]
+            keep = len(items) if len(items) <= FEW else FEW if shown == REVIEW else 0
+            more = f"See {len(items) - keep} more" if keep else f"See all {len(items)}"
+            rest = f'<details class="all"><summary>{more}</summary>{"".join(items[keep:])}</details>' if items[keep:] else ""
+            record = f'<p class="record">{TRACK_RECORD}</p>' if shown == REVIEW else ""
+            out += (f'<h3>{escape(SHOWN.get(shown, shown))} <span class="count">{len(group)}</span></h3><p class="small">{MEANING[shown]}</p>{record}'
+                    f'{"".join(items[:keep])}{rest}')
     offer = ('<div class="ai"><button type="button" id="ask-ai" class="quiet">Ask the AI on this PC for possible reasons</button>'
              '<p class="small" id="ai-note" role="status">Optional and slow. It can suggest a reason, but it can\'t change a label or a number.</p></div>'
              if offer_ai and found[0][1].label == REVIEW else "")  # the AI is only asked about these
@@ -260,10 +274,11 @@ def _statement(st: Statement, report: Report, review: set[int]) -> str:
             cells += f"<td{mark}>" + (link(report.link(fact), number(row.shown(i), fact.unit, exp), "Open this number in the filing") if fact else "") + "</td>"
         kind = "head" if row.is_heading else "total" if row.is_total else ""
         rows += f'<tr class="{kind}"><th scope="row" class="d{min(row.depth, 6)}">{escape(row.label)}</th>{cells}</tr>'
+    key = " Shaded numbers are worth a look." if any(id(c) in review for row in st.rows for c in row.cells if c) else ""
     view = f" {link(st.sec_view, 'See the SEC’s own version')}" if st.sec_view else ""
-    return (f'<section id="{st.kind}" tabindex="-1"><h2>{NAMES[st.kind]}</h2><p class="small">{unit}.{view}</p><div class="wide" tabindex="0" '
+    return (f'<section id="{st.kind}" tabindex="-1"><h2>{NAMES[st.kind]}</h2><p class="small">{unit}.{view}{key}</p><details class="all"{" open" if key else ""}><summary>See {many(len(st.rows), "line")}</summary><div class="wide" tabindex="0" '
             f'role="region" aria-label="{NAMES[st.kind]}"><table class="statement"><thead><tr><th scope="col">Line</th>{head}</tr></thead>'
-            f"<tbody>{rows}</tbody></table></div></section>")
+            f"<tbody>{rows}</tbody></table></div></details></section>")
 
 
 def page(report: Report, last_year: Report | None, results: list[Result], entries: list[dict] = (), notice: str = "",
@@ -281,8 +296,10 @@ def page(report: Report, last_year: Report | None, results: list[Result], entrie
     return f"""<header class="top"><p class="kicker">{escape(f.ticker)} · {escape(f.form)}</p><h1 tabindex="-1">{escape(f.company)}</h1>
 <p>Year ended {escape(day(f.period))}. Filed {escape(day(f.filed))}.</p>
 <ul class="links"><li>{link(f.doc_url, "Open the 10-K")}</li>{earlier}</ul>
+<p class="headline {"review" if review else "calm"}">{escape(headline(results))}</p>
 <p class="summary">{escape(summary(results))}</p>
-<p class="small">These checks test whether the numbers agree with each other. Numbers that agree can still be wrong.</p>
+{_tiles(results)}
+<p class="small">The app only tests whether numbers agree with each other. Matching numbers don't prove that a filing is right.</p>
 {f'<p class="notice">{escape(notice)}</p>' if notice else ""}</header>
 <nav aria-label="Parts of this report"><ul>{jump}</ul></nav>
 {_flags(results, entries, report, last_year, offer_ai)}

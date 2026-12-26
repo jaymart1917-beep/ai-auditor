@@ -1,5 +1,4 @@
 """The desktop app, driven by real requests to its own server. Real filings come from the ten saved companies. Nothing here goes online."""
-import csv
 import http.client
 import json
 import re
@@ -20,9 +19,9 @@ from test_download import LISTS, filing_list, tenk
 
 from app import __main__ as start
 from app import ai, job as jobs, report as pages, server as servers
-from app.job import MESSAGES, Job, closed_companies, code_for, message
+from app.job import MESSAGES, Job, code_for, message
 from app.server import Server
-from auditor.checks import CANT, PASS
+from auditor.checks import CANT, PASS, REVIEW
 from auditor.download import COMPANIES
 from auditor.edgar import ROOT, Edgar, EdgarError
 
@@ -288,7 +287,8 @@ def test_coca_colas_report():
         page = check_safe(send(s, "/api/report")[1]["html"])
     assert job["step"] == 4 and job["ticker"] == "KO" and "COCA COLA" in job["notes"][0] and job["ai"]["state"] == "off"
     assert "COCA COLA CO" in page.text and "Year ended December 31, 2025" in page.text and "Open the 10-K" in page.text
-    assert "No inconsistencies need review: 199 of 201 comparisons match, 2 are explained by the filing, and 2 couldn't be checked." in page.text
+    assert "Nothing needs a closer look The app compared 201 pairs of numbers, and 199 match." in page.text
+    assert "Match 199 Worth a look 0 Explained by the filing 2 Couldn't check 2" in page.text
     assert "$2,998M" in page.text and "$3,129M" in page.text and "−$131M" in page.text
     assert "revised to conform to the current year presentation" in page.text
     assert not page.bare  # every number in the statements is linked
@@ -322,30 +322,89 @@ def test_math_only_is_shown_apart_from_explained():
     job.run()
     heads = re.findall(r"<h3>([^<]+) <span class=\"count\">(\d+)", job.html)
     assert heads == [("Explained", "24"), ("Explained: Math only, no note found", "1")]
-    assert "24 are explained by the filing, and 1 is explained by math only, with no note found" in job.html
+    assert "Explained by the filing 24 Explained by math only, no note found 1" in Page(job.html).text
 
 
 def test_a_check_that_couldnt_be_made_says_why():
     job = Job("WMT", offline=True)
     job.run()
     fourth, text = job.parts[2][3], Page(job.html).text
-    assert fourth.label == CANT and "check 4 couldn't be completed" in text and "Couldn't check:" in text
+    assert fourth.label == CANT and "Check 4 couldn't be completed" in text and "Couldn't check:" in text
     reasons = {t.note for t in fourth.tests if t.label == CANT} or {fourth.summary}
     assert all(reasons) and all(r in text for r in reasons)
 
 
-def test_a_wrong_number_needs_review_and_comes_first(monkeypatch):
+def test_a_changed_number_is_worth_a_look_and_comes_first(monkeypatch):
     tampered(monkeypatch, wrong_assets)
     with running() as s:
         page = check_safe(html := report_for(s, "KO"))
     text = page.text
-    assert "inconsistencies need review" in text.lower() or "inconsistency needs review" in text.lower()
-    assert "No inconsistencies" not in text
+    assert re.search(r"\d+ numbers? (is|are) worth a look", text) and "Nothing needs a closer look" not in text
     first = re.search(r'<details class="flag (\w+)"( open)?>', html)
     assert first[1] == "review" and first[2]
     assert "$110,056.8M" in text and "$104,816M" in text and "$5,240.8M" in text  # both numbers and the difference
-    assert text.index("Needs review", text.index("What stood out")) < text.index("The numbers changed or differ")
-    assert 'class="n marked"' in html and 'id="ask-ai"' in html
+    assert text.index("Worth a look", text.index("What stood out")) < text.index("The numbers changed or differ")
+    assert 'class="n marked"' in html and "Shaded numbers are worth a look." in text
+
+
+# --- a flag is a place to look, never a verdict ---
+HARSH = re.compile(r"(?i)\b(errors?|fraud\w*|wrong(ly)?|mistak\w*|mistyped|incorrect\w*|misstat\w*|inconsisten\w*|suspicious|needs? review)\b")
+
+
+def own_words(html):
+    """The report without the filing's quoted sentences and line names, and without the one sentence about the app's own mistakes."""
+    return Page(re.sub(r"(?s)<blockquote>.*?</blockquote>|<section id=\"(balance|income|cash_flow|cash)\".*?</section>", "", html).replace(pages.TRACK_RECORD, "")).text
+
+
+@pytest.mark.parametrize("change", [{"Costs": 45}, {"Costs": 200}])
+def test_flags_never_use_harsh_words(change):
+    a = company(**change)
+    results = a.run()
+    html = pages.page(a.report, None, results, jobs.explainer()(a.report, None, results))
+    assert 'class="label review">Worth a look<' in html and not HARSH.search(own_words(html))
+
+
+def test_a_real_flagged_report_never_uses_harsh_words(monkeypatch):
+    tampered(monkeypatch, wrong_assets)
+    with running() as s:
+        html = report_for(s, "KO")
+    assert not HARSH.search(own_words(html)), HARSH.search(own_words(html))
+
+
+def test_flags_come_with_the_final_tests_two_numbers():
+    """How often flags were not real stands right where the flags are, and matches the published results."""
+    results = (ROOT / "phase3" / "fair-results.md").read_text(encoding="utf-8")
+    for n, of in (("411", "437"), ("45", "180")):
+        assert f"{n} of {of}" in results and f"{n} of {of}" in pages.TRACK_RECORD
+    assert "no person checked it" in pages.TRACK_RECORD
+    a = company(Costs=45)
+    assert pages.TRACK_RECORD in pages.page(a.report, None, a.run())
+    a = company()
+    assert pages.TRACK_RECORD not in pages.page(a.report, None, a.run())
+
+
+def test_the_ai_button_is_off(monkeypatch):
+    tampered(monkeypatch, wrong_assets)
+
+    def never():
+        raise AssertionError("the AI was started")
+
+    with running(model=never) as s:
+        html = report_for(s, "KO")
+        send(s, "/api/ai", {})
+        assert send(s, "/api/job")[1]["ai"]["state"] == "off"
+    assert jobs.AI_BUTTON is False and "ask-ai" not in html and "Ask the AI" not in html
+
+
+def test_many_flags_start_partly_folded():
+    a = company(Costs=45)
+    results = a.run()
+    r, t = next((r, t) for r in results for t in r.tests if t.label == REVIEW)
+    r.tests.extend([t] * 9)
+    count = pages.tally(results)[REVIEW]
+    html = pages.page(a.report, None, results).split('id="checks"')[0]
+    assert f"See {count - pages.FEW} more</summary>" in html and html.count('class="flag review"') == count
+    assert html.count('class="flag review" open') == 1
 
 
 def test_text_from_a_filing_cant_run_anything(monkeypatch):
@@ -423,6 +482,7 @@ def labels(html):
 
 
 def test_the_ai_only_runs_when_asked_and_changes_no_label(monkeypatch):
+    monkeypatch.setattr(jobs, "AI_BUTTON", True)
     tampered(monkeypatch, wrong_assets)
     asked = []
 
@@ -453,6 +513,7 @@ def broken(prompt):
 @pytest.mark.parametrize("fake,why", [(no_model, "Another program has a model loaded"), (model(broken), "The AI didn't answer"),
                                       (model(lambda p: 1 / 0), "It stopped (ZeroDivisionError)")])
 def test_without_the_ai_the_report_stays_as_it_was(monkeypatch, fake, why):
+    monkeypatch.setattr(jobs, "AI_BUTTON", True)
     tampered(monkeypatch, wrong_assets)
     with running(model=fake) as s:
         before = report_for(s, "KO")
@@ -544,7 +605,7 @@ def test_only_one_year_available(monkeypatch):
     monkeypatch.setattr(Edgar, "annual_reports", lambda self, ticker, count: real(self, ticker, 1))
     with running() as s:
         page = check_safe(report_for(s, "KO"))
-    assert "Only one 10-K was found for this company" in page.text and "check 5 couldn't be completed" in page.text
+    assert "Only one 10-K was found for this company" in page.text and "Check 5 couldn't be completed" in page.text
 
 
 def test_last_years_10k_without_data(monkeypatch):
@@ -570,28 +631,12 @@ def test_a_mistake_in_the_app_is_said_plainly(monkeypatch):
 
 
 def test_every_message_is_reachable_and_complete():
-    codes = {code for _, code in jobs.SIGNS} | {"bad_ticker", "no_internet", "sec_other", "no_statements", "in_test", "failed"}
+    codes = {code for _, code in jobs.SIGNS} | {"bad_ticker", "no_internet", "sec_other", "no_statements", "failed"}
     assert codes == set(MESSAGES)
     for code in MESSAGES:
         m = message(code, "KO", "ValueError")
         assert m["title"] and m["text"] and "{" not in m["text"]
     assert code_for(EdgarError("something new")) == "sec_other"
-
-
-def test_companies_in_the_accuracy_test_stay_closed(online, monkeypatch, tmp_path):
-    closed = tmp_path / "closed.csv"
-    with open(closed, "w", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerows([["set", "cik"], ["held-out", 1], ["tuning", 2]])
-    monkeypatch.setattr(jobs, "CLOSED_LISTS", [closed])
-    sec = Sec(listed(tenk(2025), ticker="T"))
-    with online(sec) as s:
-        assert finish(s, "T")["error"]["code"] == "in_test"
-    assert sec.asked == [TICKERS]  # not even its list of filings was opened
-
-
-def test_the_real_list_of_closed_companies_is_used():
-    """Only names and groups are read here, never a filing."""
-    assert jobs.CLOSED_LISTS == [ROOT / "phase3" / n for n in ("companies.csv", "corrected.csv")] and len(closed_companies()) == 148
 
 
 # --- the contact email ---
@@ -721,3 +766,19 @@ def test_only_long_explained_lists_start_folded():
         job.run()
         pages_of[ticker] = job.html.split('id="checks"')[0]
     assert pages_of["DUK"].count("<summary>See all 24</summary>") == 1 and "See all" not in pages_of["KO"]
+
+
+# --- the README ---
+def test_the_readme_gives_the_published_results_with_the_warning_beside_them():
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    plain = text.replace(",", "")
+    results = (ROOT / "phase3" / "fair-results.md").read_text(encoding="utf-8")
+    first = (ROOT / "phase3" / "heldout-results.md").read_text(encoding="utf-8")
+    for source, numbers in ((results, ("45 of 180", "411 of 437", "49 of 180", "419 of 445", "22 of 180", "64 of 68", "31 of 180", "347 of 369", "3119 of 3385",
+                                       "161 of 165", "145 of 165", "150 of 165", "44 of 179", "317 of 343")),
+                            (first, ("22 of 108", "100 of 108", "1903 of 2087", "93 of 100", "13 of 55", "22 of 28"))):
+        for n in numbers:
+            assert n in source and n in plain, n
+    tables = [t for t in re.findall(r"(?m)(?:^\|.*\n)+", text) if "False alarms by filing" in t]
+    assert len(tables) == 3 and all("no human check" in t.split("\n")[0] and "Wrong individual flags" in t for t in tables)
+    assert "**checks-v4 was not shown to be better than checks-v3.**" in text

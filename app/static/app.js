@@ -3,7 +3,9 @@
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-const SCREENS = ["contact", "home", "loading", "error", "report"];
+const SCREENS = ["opening", "contact", "home", "loading", "error", "report"];
+const EXAMPLES = 5; // tickers offered on the first screen
+const SLOW = 20; // seconds before the loading screen says it is still working
 const CLOSED = { title: "AI Auditor has closed", text: "Close this window, then open it again.", code: "closed" };
 
 // The secret for this run arrives after the # in the address. It is kept for a reload and removed from view.
@@ -68,6 +70,9 @@ function fail(error) {
 }
 
 function drawSteps(job) {
+  // The bar moves only when a step is really finished.
+  $("fill").style.width = `${Math.max(4, (100 * job.step) / $("steps").children.length)}%`;
+  if (job.seconds >= SLOW) $("slow").hidden = false;
   [...$("steps").children].forEach((li, i) => {
     li.className = i < job.step ? "done" : i === job.step ? "now" : "";
     if (i === job.step) li.setAttribute("aria-current", "step");
@@ -88,6 +93,7 @@ async function check(wanted) {
   const mine = ++run;
   $("loading-title").textContent = `Checking ${ticker}`;
   $("first-time").hidden = state.offline;
+  $("slow").hidden = true;
   drawSteps({ step: 0, notes: [] });
   show("loading");
   try {
@@ -101,6 +107,7 @@ async function check(wanted) {
     if (job.error) throw job.error;
     drawSteps(job);
     const report = await api("/api/report");
+    await wait(500); // long enough to see the last step get its tick
     if (mine !== run) return;
     // This HTML is built by app/report.py, which escapes everything that comes from a filing.
     $("report").innerHTML = report.html;
@@ -165,6 +172,7 @@ $("ticker-form").addEventListener("submit", (e) => { e.preventDefault(); check($
 $("retry").addEventListener("click", () => check(ticker));
 $("back").addEventListener("click", home);
 $("again").addEventListener("click", home);
+$("cancel").addEventListener("click", home);
 $("report").addEventListener("click", (e) => { if (e.target.id === "ask-ai") askAI(); });
 $("contact-form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -187,7 +195,7 @@ $("contact-form").addEventListener("submit", async (e) => {
     return;
   }
   stayOpen();
-  for (const t of state.saved) {
+  for (const t of state.offline ? state.saved : state.saved.slice(0, EXAMPLES)) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "quiet";
@@ -197,6 +205,7 @@ $("contact-form").addEventListener("submit", async (e) => {
     item.append(button);
     $("saved-list").append(item);
   }
+  if (state.offline) $("saved-title").textContent = "Saved on this PC";
   $("saved").hidden = !state.saved.length;
   if (state.needs_contact) show("contact");
   else home();

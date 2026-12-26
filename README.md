@@ -1,93 +1,133 @@
 # AI Auditor
 
-> **Draft.** The held-out results are blank until that test has been run once. Nothing here is final.
-
-AI Auditor checks whether the numbers in a public company's 10-K hold together, and explains in plain English anything that doesn't.
+AI Auditor checks whether the numbers in a public company's yearly report (its 10-K) agree with each other, and points out in plain English the ones that don't.
 It runs on one Windows PC, costs nothing, and links every number to the filing it came from.
 
 **The question it was built to answer:** can it catch real errors without raising false alarms on filings with no known corrections?
 
-It finds *inconsistencies*. It is not an audit opinion or investment advice, and a flag doesn't mean anyone did anything wrong.
+**The answer: no, not yet.** It caught about 92% of the errors planted in this year's numbers, but it raised far too many false alarms. In the final test, 45 of 180 filings (25%) had a false alarm,
+and 411 of 437 individual flags (94.1%) were wrong. An AI judged those flags, and **no person checked it**.
 
-## What it checks
+So a flag means "worth a look" and nothing more. It doesn't mean that anyone did anything wrong. Not an audit opinion or investment advice.
+
+## What it does
+Type a ticker. The app reads the company's newest 10-K and the one before it, runs five checks, and shows a report.
+
 | Check | Question |
 |---|---|
 | 1 | Do assets equal liabilities plus equity, including noncontrolling and temporary equity? |
-| 2 | Do the subtotals add up? |
+| 2 | Do the lines add up to the totals? |
 | 3 | Is net income the same on every statement? |
 | 4 | Does ending cash agree between statements, including restricted cash? |
 | 5 | Do last year's numbers match last year's filing? |
 
-Each result gets one label:
-
-| Label | Meaning |
+| The app shows | Meaning |
 |---|---|
 | Pass | The numbers agree, allowing for rounding |
 | Explained | They differ, and a quote from the filing says why |
 | Explained: Math only, no note found | The numbers account for the difference, but no note was found. Always counted separately |
-| Needs review | They differ and nothing found explains it |
+| Worth a look | They don't line up, and no confirmed reason was found. The test files call this "Needs review" |
 | Couldn't check | Something needed is missing. The reason is given, and nothing is guessed |
 
-**Code does all the math and raises every flag.** The AI (qwen3-8b, running locally) may only explain a flag. It can't add, remove or relabel one, and every
-quote is checked word for word against the filing.
-
-## Results
-
-### Held-out test: the real score
-*Not run yet.* 108 filings with no known corrections, 40 corrected filings and 2,268 planted errors were set aside before any tuning. They are opened once, and
-nothing is changed because of what they show.
-
-### Tuning set: expect these to be too good
-The checks were adjusted while looking at these 72 filings, so the held-out score will probably be lower.
-
-> This sample does not represent the average public company. It takes equal numbers from each industry and size.
-
-| checks-v3 | Result |
-|---|---|
-| Planted errors caught, all lines | 438 of 463 (95%) |
-| Planted errors caught, lines the checks are meant to cover | 431 of 456 (95%) |
-| Filings flagged | 8 of 72 |
-| Flagged filings with no real inconsistency | 0 of 72 |
-| Individual flags that were wrong | 22 of 40 (55%), 20 of them in one filing |
-
-- Of the 8 flagged filings, 3 contain numbers that contradict each other. In the other 5, a prior-year number changed and no note was found, which is weaker evidence.
-- Smaller errors are harder: 86% of 1% errors were caught, against 99% of 20% errors.
-- One planted number at a time is easier to catch than a real mistake, which often changes several numbers that still agree with each other.
-
-### Real corrected filings
-Of the 20 corrected filings in the tuning set, 15 had a real correction. **All 15 were outside what these checks can test:** the wrong numbers still agreed with each
-other. Six of the 15 were flagged anyway, for other reasons, and those don't count as catches.
-
-## Limitations
-- **It can't see a wrong number that is carried through every statement,** and most real corrections look like that.
-- It can't see errors no larger than the rounding in the numbers added up, or a line that no total includes, such as cash paid for interest (check 5 covers those for prior years only).
-- "No known corrections" doesn't prove that a filing is right.
-- Only companies still listed when the sample was drawn are in it, apart from the corrected filings, so failed companies are missing.
-- Subsidiaries that share a filing with their parent aren't checked.
-- Contract wording such as "amended and restated" can be mistaken for a note about restated numbers, which could wrongly mark a flag Explained. This was found after the checks were frozen, so it wasn't changed.
-- The person who wrote the checks (Claude, an AI) also judged the flags. Every judgment is published with its quotes and links so that anyone can disagree.
-
-## What didn't work
-- **The AI as a checker.** On 14 tuning filings, the better of two setups caught 3 of 14 planted errors and raised false alarms on 11 of 14 unchanged filings.
-  That's why it only explains flags and never raises them.
-- **Letting the AI think longer.** It copied sums out digit by digit, doubted itself and ran out of room. With a limit, it hit that limit in all 28 runs.
-- **The first version of the checks.** checks-v1 flagged 30 of 72 filings, and 23 of those had no real inconsistency. General fixes brought that to 0, but 7 of the last 10
-  fixes affected only one filing each, so tuning can't show that they help elsewhere.
-
-## How it was tested
-The full plan, written before the data was downloaded, is in [PHASE3.md](PHASE3.md), with every later change dated. In short:
-- Companies were drawn by a hash, not chosen by hand, and split into tuning and held-out sets before testing.
-- "Caught," "false alarm" and how flags are judged were all defined before the held-out set was opened.
-- The three versions of the checks are frozen by git tag and fingerprint.
-- Error margins are calculated by company, because errors planted in one filing aren't independent.
-- The same filings are used to compare my checks, the free DQC rules, the AI alone, and my checks combined with DQC.
+Code does all the math, raises every flag and writes every explanation. No AI runs in the app.
 
 ## Running it
-*To be written when the app is approved.* It needs Windows and an internet connection for new companies. The SEC asks automated tools for a contact email, which stays in a
-file that git ignores and is sent only to sec.gov.
+You need Windows, Python 3.11 and an internet connection. From this folder, once:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+Then double-click **`AI Auditor.cmd`**. The SEC asks automated tools for a contact email, so the app asks for one the first time. It is saved in `config.local.json`, which git ignores, and is sent only to
+sec.gov. Closing the window closes the app.
+
+To run the tests: `.venv\Scripts\python -m pytest`. Some need saved filings in `data/`, which aren't in git.
+
+## Results
+There were two tests, each run once on filings nobody had looked at. Each took equal numbers of filings from every industry and size.
+
+> These samples do not represent the average public company. Every result describes these filings only.
+
+**The flag numbers in both tests are AI-judged only, with no human check.** Claude, the AI that wrote the checks, also judged every flag, twice. In each test the project owner was given 10 flags to check and
+no labels came back. The two rounds of judging agreed on more than 99% of flags, which shows the AI was consistent, not that it was right. Planted errors were counted by code, so they don't depend on the judging.
+
+- **False alarm by filing:** a filing that was flagged, but has no real flag.
+- **Wrong individual flag:** the pages agree, the filing explains the difference, or it can't be settled.
+- **Planted error:** a number changed on purpose in a copy of the filing, to see whether the checks notice.
+
+Brackets hold the 95% range.
+
+### First test: checks-v3, 108 filings
+It went badly on false alarms: **22 of 108 filings (20.4%) had a false alarm, and 100 of 108 individual flags (92.6%) were wrong.**
+
+| AI-judged only, no human check | All five checks | Checks 1 to 4 | Check 5 |
+|---|---|---|---|
+| False alarms by filing | 22 of 108, 20.4% (14.8 to 25.9%) | 8 of 108, 7.4% (4.6 to 10.2%) | 16 of 108, 14.8% (10.2 to 20.4%) |
+| Wrong individual flags | 100 of 108, 92.6% (83.6 to 97.4%) | 12 of 14, 85.7% (63.6 to 100%) | 88 of 94, 93.6% (85.7 to 97.3%) |
+| Real flags | 8 | 2 | 6 |
+| Errors planted in this year's numbers, caught | 1,903 of 2,087, 91.2% (88.8 to 93.4%) | 1,903 of 2,087, 91.2% (88.8 to 93.4%) | 0 of 2,087, not its job |
+| Errors planted in last year's numbers, caught | 93 of 100, 93% (88.6 to 97%) | 89 of 100, 89% (83.5 to 94.1%) | 89 of 100, 89% (83.8 to 93.9%) |
+
+### Final test: checks-v4, 180 filings
+There was a second test because the first went badly. Check 5 was reworked using those same 108 filings, so they couldn't test it fairly any more. This one used 180 new filings, and its rules were
+written down first. It was also agreed to be the last test, whatever it scored.
+
+**45 of 180 filings (25%) had a false alarm, and 411 of 437 individual flags (94.1%) were wrong.**
+
+| AI-judged only, no human check | All five checks | Checks 1 to 4 | Check 5 |
+|---|---|---|---|
+| False alarms by filing | 45 of 180, 25% (19.4 to 30.6%) | 22 of 180, 12.2% (8.3 to 16.7%) | 31 of 180, 17.2% (12.8 to 22.2%) |
+| Wrong individual flags | 411 of 437, 94.1% (86.5 to 97.8%) | 64 of 68, 94.1% (84.3 to 100%) | 347 of 369, 94% (84.1 to 98.2%) |
+| Real flags | 26 | 4 | 22 |
+| Errors planted in this year's numbers, caught | 3,119 of 3,385, 92.1% (90.2 to 93.9%) | 3,119 of 3,385, 92.1% (90.2 to 93.9%) | 6 of 3,385, not its job |
+| Errors planted in last year's numbers, caught | 161 of 165, 97.6% (95.6 to 99.4%) | 145 of 165, 87.9% (83.5 to 92%) | 150 of 165, 90.9% (86.8 to 94.6%) |
+
+**checks-v4 was not shown to be better than checks-v3.** Both ran on the same 180 filings:
+
+| All five checks. AI-judged only, no human check | checks-v4 | checks-v3 |
+|---|---|---|
+| False alarms by filing | 45 of 180, 25% (19.4 to 30.6%) | 49 of 180, 27.2% (21.7 to 32.8%) |
+| Wrong individual flags | 411 of 437, 94.1% (86.5 to 97.8%) | 419 of 445, 94.2% (87.1 to 97.8%) |
+| Errors planted in this year's numbers, caught | 3,119 of 3,385, 92.1% (90.2 to 93.9%) | the same |
+
+The difference in false alarms by filing is 2.2 percentage points, but its range runs from 5 points lower to 0.6 points higher, so it could be nothing. The rule for "better" was set before the test. The app uses checks-v4.
+
+- **The practice score was too hopeful.** On the 108 filings it was improved with, checks-v4 had false alarms on 12 of 108 (11.1%), with 36 of 44 individual flags wrong (81.8%). New filings gave 25% and 94.1%.
+- **A few filings cause most of the wrong flags.** Five companies account for 258 of the 411, and EchoStar alone for 94. Without EchoStar: 44 of 179 filings (24.6%) and 317 of 343 flags (92.4%).
+- **Many wrong flags have a reason in the filing that the app missed,** such as a merger, a new accounting rule or a corrected earlier year. In others the app added up or matched the wrong lines.
+
+Everything is published: [final results](phase3/fair-results.md) and [every label with its reason](phase3/fair-flag-labels.csv), [first test's results](phase3/heldout-results.md) and
+[its flags with quotes](phase3/heldout-flags.md).
+
+## Limits
+- **Expect false alarms.** Most flags in both tests were judged wrong.
+- **No person has checked the flag numbers.** The AI that judged the flags also wrote the checks.
+- **It can't see a wrong number that is carried through every statement.** Real corrections often look like that. Of the 4 corrected filings in the first test that the checks could test, they caught 2.
+- **Planted errors are easier than real ones.** They change one number. A real mistake often changes several that still agree.
+- It can't see errors no larger than the rounding, or a line that no total includes.
+- "No known corrections" doesn't prove that a filing is right, so a flag judged wrong might be real, or the other way round.
+- **Who was tested:** only companies still listed today, and only 10-Ks filed in 2024. The final test has no small insurers, only 1 of its 5 mid-size utilities is really mid-size, and it includes two funds.
+- EchoStar has the same controlling owner as CONX, a company used while making the checks.
+- Subsidiaries that share a filing with their parent aren't checked. Neither are foreign companies and funds that don't file a 10-K.
+- A contract that is "amended and restated" can be mistaken for a note about restated numbers, which could wrongly mark something Explained.
+
+## What didn't work
+- **The AI as a checker.** In the first test it flagged 22 of 28 unchanged filings and caught 13 of 55 planted errors.
+- **The AI as an explainer.** For 22 flags that did have a reason, it found the right one 4 times. Its button is off, and its code stays switched off in `app/job.py`.
+- **Comparing four quarters with the year.** Only 8 of 82 filings printed what it needs, so it was dropped.
+- **Checking the notes and sentences against the statements.** It found no real inconsistency in 82 filings, so it isn't in the app. The code is in `extra/`.
+
+## How it was tested
+- The plans were written before the filings were opened, with every later change dated: [PHASE3.md](PHASE3.md) for the first test and [FAIRTEST.md](FAIRTEST.md) for the final one.
+- Companies were drawn by code from fixed rules, not chosen by hand.
+- The versions of the checks are frozen by git tag (`checks-v1` to `checks-v4`) and fingerprint.
+- Ranges are worked out by company, because the errors planted in one filing aren't independent.
+
+**To score the first test again:** check out the tag `first-heldout-scoring` (commit a697504) and run `python -m phase3.heldout_score`. **To score the final test again:** run `python -m phase3.fair_score`. It
+rewrites the results files without the "AI-judged only" notices, which were added by hand. Both need the saved filings and results in `data/`, which aren't in git.
 
 ## Credits
 - Filings: SEC EDGAR.
-- [Arelle](https://arelle.org) and Xule (Apache 2.0).
-- [DQC rules](https://xbrl.us/dqc) by XBRL US, under their own terms and run unmodified.
-- The AI model is Qwen3-8B, run in LM Studio.
+- [Arelle](https://arelle.org) and Xule (Apache 2.0), and the [DQC rules](https://xbrl.us/dqc) by XBRL US, under their own terms and run unmodified. Used in the tests, not in the app.
+- The AI in the experiments was Qwen3-8B, run in LM Studio.

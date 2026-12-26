@@ -190,7 +190,7 @@ class Handler(BaseHTTPRequestHandler):
             except Problem:
                 needs = True
         return {"offline": self.server.offline, "needs_contact": needs, "contact_message": message("contact"),
-                "saved": COMPANIES if self.server.offline else []}
+                "saved": COMPANIES}
 
     def stay_open(self) -> None:
         """The page keeps this one request open. When it ends, the window is gone."""

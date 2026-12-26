@@ -1,7 +1,6 @@
 """One report, step by step. Every failure ends in a message a person can act on."""
 from __future__ import annotations
 
-import csv
 import importlib.util
 import re
 import secrets
@@ -13,15 +12,14 @@ import requests
 
 from auditor.checks import Auditor
 from auditor.download import COMPANIES
-from auditor.edgar import CONFIG, ROOT, Edgar, EdgarError, load_contact
+from auditor.edgar import CONFIG, Edgar, EdgarError, load_contact
 from auditor.statements import load
 
 from . import ai, report as pages
 
 STEPS = ("Finding the 10-K", "Reading the statements", "Running the five checks", "Writing the explanation")
 TICKER = re.compile(r"[A-Z0-9][A-Z0-9.\-]{0,9}")
-# Companies kept for the accuracy test stay closed until that test has been run. Empty this list afterwards.
-CLOSED_LISTS = [ROOT / "phase3" / "companies.csv", ROOT / "phase3" / "corrected.csv"]
+AI_BUTTON = False  # off: in the trial, most reasons the AI suggested had nothing to do with the number. Code writes the explanations
 
 MESSAGES = {
     "bad_ticker": ("That isn't a ticker", "Type the short code a stock trades under, such as KO or BRK-B."),
@@ -35,7 +33,6 @@ MESSAGES = {
     "no_statements": ("This 10-K can't be read", "None of the three statements were found in its machine-readable data."),
     "contact": ("A contact email is needed", "The SEC asks automated tools for one."),
     "not_saved": ("Not saved on this PC", "This is offline mode. It has only these companies: " + ", ".join(COMPANIES) + "."),
-    "in_test": ("Not available yet", "{ticker} is part of the accuracy test, and opening it before the test is finished would spoil the result."),
     "failed": ("The report couldn't be made", "Something in this app went wrong ({kind}). Nothing was guessed or left out quietly: there is no report."),
 }
 SIGNS = (("No SEC-registered company", "unknown_ticker"), ("No 10-K found", "no_10k"), ("refused the request", "sec_busy"),
@@ -72,15 +69,6 @@ def contact(config: Path) -> str:
         return load_contact(config)
     except (EdgarError, ValueError, AttributeError):  # missing, empty or damaged: ask for it again
         raise Problem("contact") from None
-
-
-def closed_companies() -> set[int]:
-    found = set()
-    for path in CLOSED_LISTS:
-        if path.exists():
-            with open(path, encoding="utf-8") as f:
-                found |= {int(r["cik"]) for r in csv.DictReader(f) if r["set"] == "held-out"}
-    return found
 
 
 def explainer():
@@ -147,7 +135,7 @@ class Job:
     def _make(self) -> None:
         if not TICKER.fullmatch(self.ticker):
             raise Problem("bad_ticker")
-        if self.offline and self.ticker not in COMPANIES:  # the saved files also hold filings nobody should open
+        if self.offline and self.ticker not in COMPANIES:
             raise Problem("not_saved")
         edgar = self._edgar()
         try:
@@ -156,8 +144,6 @@ class Job:
             edgar.db.close()
 
     def _read(self, edgar: Edgar) -> None:
-        if not self.offline and edgar.company_cik(self.ticker) in closed_companies():
-            raise Problem("in_test")
         filings = edgar.annual_reports(self.ticker, 2)
         self._next(f"{filings[0].company}, year ended {pages.day(filings[0].period)}")
         report, last_year, notice = load(edgar, filings[0]), None, ""
@@ -195,11 +181,11 @@ class Job:
 
     def _write(self, entries: list[dict], problem: str = "") -> None:
         self.html = pages.page(*self.parts, entries, " ".join(filter(None, (self.notice, problem))),
-                               offer_ai=has_explainer(), offline=self.offline)
+                               offer_ai=AI_BUTTON and has_explainer(), offline=self.offline)
 
-    # --- the optional AI, only when the reader asks for it ---
+    # --- the optional AI: only while AI_BUTTON is on, and only when the reader asks for it ---
     def start_ai(self) -> None:
-        if self.html and self.ai["state"] in ("off", "problem"):
+        if AI_BUTTON and self.html and self.ai["state"] in ("off", "problem"):
             self.ai = {"state": "running", "done": 0, "total": 0, "problem": ""}
             threading.Thread(target=self.run_ai, daemon=True).start()
 

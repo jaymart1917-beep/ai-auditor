@@ -11,14 +11,14 @@ from auditor.statements import NAMES, Report, Row, Statement
 from auditor.xbrl import Context, Fact
 
 MEANING = {
-    1: "What a company owns must equal what it owes plus what belongs to its owners. When the two sides differ, a number may be mistyped, left out, "
-       "or marked wrongly in the company's data.",
-    2: "A total should equal the lines that make it up. When it doesn't, the total or one of its lines may be mistyped or left out, "
-       "or a plus or minus sign may be reversed in the company's data.",
-    3: "Both statements should show the same profit or loss for the same period. One of the two may be mistyped, or they may measure slightly different things.",
-    4: "The cash a company ends the year with should agree everywhere it is printed. A number may be mistyped, or one of them may count cash the other "
+    1: "What a company owns must equal what it owes plus what belongs to its owners. When the two sides differ, a line may be left out, "
+       "or a number may be stored differently in the company's data.",
+    2: "A total should equal the lines that make it up. When it doesn't, a line may be left out or counted twice, "
+       "or a plus or minus sign may be stored the other way round in the company's data.",
+    3: "Both statements should show the same profit or loss for the same period. When they differ, they may measure slightly different things.",
+    4: "The cash a company ends the year with should agree everywhere it is printed. When it doesn't, one of them may count cash the other "
        "leaves out, such as money set aside for a special purpose.",
-    5: "Companies sometimes change an earlier year's number, for example to move amounts between lines or to fix a mistake. They normally say so in a note.",
+    5: "Companies sometimes change an earlier year's number, for example to move amounts between lines or to follow a new accounting rule. They normally say so in a note.",
 }
 UNITS = {1000: ", in thousands", 10**6: ", in millions", 10**9: ", in billions"}
 UNSURE = "This tool can't tell which number is right."
@@ -158,7 +158,7 @@ class Writer:
                     cause = "a plus or minus sign is reversed" if times == 2 else "a line is left out or counted twice"
                     return f"The gap is exactly {why} {self.name(self.line(self.report, hit[0])[1])}. That can happen when {cause}."
         elif one_digit_apart(t.printed.fact.value, t.parts[0].fact.value):
-            return "The two numbers differ in a single digit, which can happen with a typing mistake."
+            return "The two numbers differ in a single digit, so compare them closely on both pages."
         return ""
 
     def finding(self) -> str:

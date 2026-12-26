@@ -14,6 +14,11 @@
 <p id="lost" class="notice" role="alert" hidden>AI Auditor has closed. To check another company, open it again.</p>
 <main>
 
+<section class="screen narrow" id="opening">
+  <svg class="sheet" viewBox="0 0 96 112" aria-hidden="true"><rect class="page" x="6" y="4" width="84" height="104" rx="7"/><path class="rows" d="M20 28h34M20 46h26M20 64h34M20 82h26M66 28h10M66 46h10M66 64h10M66 82h10"/></svg>
+  <p class="center">Opening AI Auditor</p>
+</section>
+
 <section class="screen narrow" id="contact" hidden>
   <h1 tabindex="-1">One thing first</h1>
   <p>The SEC asks automated tools for a contact email. Yours is saved only on this PC and sent only to sec.gov.</p>
@@ -26,18 +31,22 @@
 
 <section class="screen narrow" id="home" hidden>
   <h1 tabindex="-1">Do the numbers agree?</h1>
-  <p>Enter a ticker. AI Auditor reads the company's newest 10-K and runs five checks on its three financial statements.</p>
+  <p>Type a company's ticker. AI Auditor reads its newest yearly report (the 10-K) and checks whether the numbers in it agree with each other.</p>
   <form id="ticker-form" novalidate>
     <label for="ticker">Company ticker</label>
     <div class="field"><input id="ticker" type="text" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="ticker-hint"><button type="submit">Check the 10-K</button></div>
     <p id="ticker-hint" class="small">For example, KO for Coca-Cola.</p>
   </form>
-  <div id="saved" hidden><h2>Saved on this PC</h2><ul id="saved-list"></ul></div>
+  <div id="saved" hidden><h2 id="saved-title">Or try one of these</h2><ul id="saved-list"></ul></div>
   <p class="small foot">Not an audit opinion or investment advice.</p>
 </section>
 
 <section class="screen narrow" id="loading" hidden>
+  <div class="working" aria-hidden="true">
+    <svg class="sheet reading" viewBox="0 0 96 112"><rect class="page" x="6" y="4" width="84" height="104" rx="7"/><path class="rows" d="M20 28h34M20 46h26M20 64h34M20 82h26M66 28h10M66 46h10M66 64h10M66 82h10"/><rect class="scan" x="12" y="14" width="72" height="18" rx="4"/></svg>
+  </div>
   <h1 tabindex="-1" id="loading-title">Checking</h1>
+  <div class="track" aria-hidden="true"><div id="fill"></div></div>
   <ol id="steps">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 5L19 6"/></svg><div><span class="step">Finding the 10-K</span><span class="note"></span></div></li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 5L19 6"/></svg><div><span class="step">Reading the statements</span><span class="note"></span></div></li>
@@ -45,6 +54,8 @@
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 5L19 6"/></svg><div><span class="step">Writing the explanation</span><span class="note"></span></div></li>
   </ol>
   <p class="small" id="first-time">The first time takes longer, because the filing is downloaded from the SEC and saved on this PC.</p>
+  <p class="small" id="slow" hidden>Still working. Large filings can take a minute or two.</p>
+  <button type="button" id="cancel" class="quiet">Cancel</button>
   <p class="unseen" id="spoken" role="status"></p>
 </section>
 
