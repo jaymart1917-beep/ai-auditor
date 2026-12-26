@@ -85,6 +85,8 @@ Decided by the project owner on 2026-12-25, before any new filing was downloaded
 ## Known weak points
 - The same as in PHASE3.md section 8: only companies listed today, only 2024 filings, and "no known corrections" doesn't prove a filing is right.
 - **No small insurers.** All 5 places in that group went to large companies, so the result says nothing about small insurers. Only 1 of the 5 mid-size utilities is really mid-size.
+- **Two funds are included:** Grayscale Litecoin Trust and Teucrium Commodity Trust. They aren't ordinary companies.
+- **EchoStar has the same controlling owner as CONX,** a company used while making the checks. The results are shown with it and without it.
 - Claude wrote the checks and also judges the flags. That is why every flag is published with its quotes and why the project owner gets 10 to check.
 
 ## Log
@@ -141,3 +143,9 @@ their own 10 flags (both labels saved, the disagreements next to the score, 2 or
 - **Mistake found and fixed in the rehearsal:** a save that failed left half a label file, which could then never be replaced. Files are now saved whole or not at all.
 - The steps: `download-fair-filings.cmd`, then `phase3.fair approve` and `run`, then `phase3.fair_judge` (sheet, two rounds, combine, ten, owner), then `phase3.fair_score`. Each one refuses to start before the
   one it needs is finished and committed, and the run stops if any program, list or frozen version changes after the go-ahead.
+
+**2026-12-26, the filings are downloaded, and no check has been run on them.** 358 of 360 came through without a problem. No company is replaced.
+- **Vestis, the 10-K for the year before:** it has no machine-readable data. Check 5 will be Couldn't check for Vestis. Checks 1 to 4 aren't affected.
+- **Lemonade, this year's 10-K:** a temporary SEC server error on one page. The download can be run again for it.
+
+**2026-12-26, at the project owner's request, before the run:** two more limits (the two funds, and EchoStar), and all three tables are also shown without EchoStar.

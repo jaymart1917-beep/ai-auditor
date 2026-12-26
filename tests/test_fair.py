@@ -242,3 +242,23 @@ def test_the_rehearsal_gives_the_first_tests_locked_results():
         old, mine = heldout.read(heldout.OUT / fair.OLD / f"{a}.json"), heldout.read(fair.PRACTICE.out / fair.OLD / f"{a}.json")
         assert mine["results"] == old["results"]
         assert [(x["fact_id"], x["kind"], x["outcomes"][ALL]["result"]) for x in mine["plants"]] == [(x["fact_id"], x["kind"], x["result"]) for x in old["plants"]]
+
+
+def test_every_table_is_also_shown_without_echostar(monkeypatch, tmp_path):
+    p = fair.Place("fair test", tmp_path / "m.json", tmp_path / "list.csv", tmp_path / "out", tmp_path)
+    names = {"A": "EchoStar CORP", "B": "Bee", "C": "Sea", "D": "Dee"}
+    p.list.write_text("accession,company,industry,size,filled_group\n" + "".join(f"{a},{n},x,Large,Large\n" for a, n in names.items()), encoding="utf-8")
+    rows = {v: {a: row(a, *([flag(5, "Sales")] if a in "AB" else [])) for a in names} for v in fair.VERSIONS}
+    for a in names:
+        heldout.save(p.out / "plants" / f"{a}.json", drawn(a))
+    monkeypatch.setattr(fair_judge, "ready", lambda p: "seal")
+    monkeypatch.setattr(fair_judge, "committed", lambda *a: None)
+    monkeypatch.setattr(fair_judge, "rows", lambda p: rows)
+    monkeypatch.setattr(fair_score, "owners_check", lambda p: ({}, "disagreed on 0 of 2", 0))
+    fair_judge.save(p.file("flag-labels.csv"), fair_judge.old.LABEL_COLUMNS[:-2], [])
+    found = {s.title: s for s in fair_score.report(p)}
+    for title in ("All five checks", "Checks 1 to 4", "Check 5"):
+        assert next(r for r in found[title].rows if r[0] == "False alarms by filing")[1].split(" (")[0].endswith("of 4")
+        assert next(r for r in found[f"{title}, without EchoStar"].rows if r[0] == "False alarms by filing")[1].split(" (")[0].endswith("of 3")
+    limits = " ".join(found["Limits"].before)
+    assert all(w in limits for w in ("small insurers", "Two funds", "EchoStar"))

@@ -20,6 +20,8 @@ OLD, MAIN = fair.OLD, fair.MAIN
 SHOWN = (MAIN, OLD)
 ALLOWED = 0.01  # checks-v4 may catch at most 1 percentage point fewer planted errors
 LIMITS = ["No small insurers: the 5 places for them went to large companies, so this says nothing about small insurers. Only 1 of the 5 mid-size utilities is really mid-size.",
+          "Two funds are included, Grayscale Litecoin Trust and Teucrium Commodity Trust. They aren't ordinary companies.",
+          "EchoStar has the same controlling owner as CONX, a company used while making the checks. Every table is also shown without it.",
           "Only companies listed today and only 10-Ks filed in 2024. \"No known corrections\" doesn't prove a filing is right.",
           "Claude wrote the checks and also judged the flags, and both rounds were done by the same AI model.",
           "Planted errors change one number. Real mistakes often change several that still agree with each other."]
@@ -176,10 +178,13 @@ def report(p: fair.Place) -> list[Section]:
         rest = {a for a, c in companies.items() if not c["company"].startswith("EchoStar")}
         if len(rest) < len(companies):
             fewer = Resampler({a: companies[a]["group"] for a in rest})
-            s = table(ALL, {v: {a: r for a, r in rows[v].items() if a in rest} for v in rows}, {a: d for a, d in drawn.items() if a in rest}, label_of, fewer,
-                      " (UNRELIABLE)" if unreliable else "", check)
-            s.title, s.after = f"{title}All five checks, without EchoStar", ["EchoStar has the same controlling owner as CONX, a company used while making the checks."]
-            out.append(s)
+            some, plan = {v: {a: r for a, r in rows[v].items() if a in rest} for v in rows}, {a: d for a, d in drawn.items() if a in rest}
+            for g in fair.GROUPS:
+                s = table(g, some, plan, label_of, fewer, " (UNRELIABLE)" if unreliable else "", check)
+                s.title = f"{title}{s.title}, without EchoStar"
+                out.append(s)
+            d = differences(ALL, some, plan, label_of, fewer)["false alarms by filing"]
+            out[-1].after.append(f"Without EchoStar, v4's false alarms by filing minus v3's, all five checks: {points(d.value)} percentage points ({d.range(points)}).")
         out += [by(what, rows, companies, label_of) for what in ("size", "industry")]
         for s in out[-2:]:
             s.title = title + s.title
