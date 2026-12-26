@@ -154,3 +154,9 @@ their own 10 flags (both labels saved, the disagreements next to the score, 2 or
 
 **2026-12-26, the project owner approved the single run,** with everything exactly as frozen. If it crashes, it is resumed and logged. The owner gets their 10 flags after the judging, and no judges' label, score or
 total before their own labels are saved.
+
+**2026-12-26, the single run and both rounds of judging are finished.** The project owner couldn't judge their 10 flags, so that check is recorded as not done. No labels were filled in, and no agreement is counted.
+**No person checked the judges' labels, so the flag numbers are AI-judged only.** That was saved before any score was counted.
+
+**2026-12-26, the results** are in `phase3/fair-results.md` and `.txt`, both labelled as AI-judged only. By the rule set beforehand, checks-v4 was not shown to be better than checks-v3. This was the last test. The notice
+in those two files was added by hand below the headings after scoring, and no number was changed. Running the scoring program again writes them without it.
