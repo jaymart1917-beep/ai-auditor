@@ -149,3 +149,8 @@ their own 10 flags (both labels saved, the disagreements next to the score, 2 or
 - **Lemonade, this year's 10-K:** a temporary SEC server error on one page. The download can be run again for it.
 
 **2026-12-26, at the project owner's request, before the run:** two more limits (the two funds, and EchoStar), and all three tables are also shown without EchoStar.
+
+**2026-12-26, the download was run again and Lemonade's 10-K is complete.** 359 of 360 filings are here. Only Vestis's 10-K for the year before is missing, so check 5 is Couldn't check for Vestis.
+
+**2026-12-26, the project owner approved the single run,** with everything exactly as frozen. If it crashes, it is resumed and logged. The owner gets their 10 flags after the judging, and no judges' label, score or
+total before their own labels are saved.
