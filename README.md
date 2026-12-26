@@ -109,7 +109,10 @@ Everything is published: [final results](phase3/fair-results.md) and [every labe
 - "No known corrections" doesn't prove that a filing is right, so a flag judged wrong might be real, or the other way round.
 - **Who was tested:** only companies still listed today, and only 10-Ks filed in 2024. The final test has no small insurers, only 1 of its 5 mid-size utilities is really mid-size, and it includes two funds.
 - EchoStar has the same controlling owner as CONX, a company used while making the checks.
-- Subsidiaries that share a filing with their parent aren't checked. Neither are foreign companies and funds that don't file a 10-K.
+- **When a parent and its subsidiaries share one 10-K, expect wrong flags.** This is common for utilities. The checks can mix the subsidiary's numbers with the parent's, or expect the subsidiaries to add up to the parent. At NextEra Energy it took a subsidiary's change in cash for the parent's, and at PPL it treated three subsidiaries as if they were the whole company. The subsidiaries' own statements aren't checked.
+- **It can miss "redeemable noncontrolling interests"** (a stake that sits between what a company owes and what its owners have), and then flag a balance sheet that does balance. NextEra Energy's 2024 balance sheet is an example.
+- When a filing prints a number exactly in a table and rounded in a sentence, the checks sometimes use the rounded one, which makes that comparison looser. The report shows the exact one in its tables.
+- Foreign companies and funds that don't file a 10-K can't be checked.
 - A contract that is "amended and restated" can be mistaken for a note about restated numbers, which could wrongly mark something Explained.
 
 ## What didn't work

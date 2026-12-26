@@ -17,7 +17,7 @@ from auditor.statements import load
 
 from . import ai, report as pages
 
-STEPS = ("Finding the 10-K", "Reading the statements", "Running the five checks", "Writing the explanation")
+STEPS = ("Find the report", "Read the numbers", "Compare them", "Write it up")
 TICKER = re.compile(r"[A-Z0-9][A-Z0-9.\-]{0,9}")
 AI_BUTTON = False  # off: in the trial, most reasons the AI suggested had nothing to do with the number. Code writes the explanations
 

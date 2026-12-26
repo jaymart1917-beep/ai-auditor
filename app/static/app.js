@@ -3,7 +3,7 @@
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-const SCREENS = ["opening", "contact", "home", "loading", "error", "report"];
+const SCREENS = ["contact", "home", "loading", "error", "report"];
 const EXAMPLES = 5; // tickers offered on the first screen
 const SLOW = 20; // seconds before the loading screen says it is still working
 const CLOSED = { title: "AI Auditor has closed", text: "Close this window, then open it again.", code: "closed" };
@@ -69,16 +69,15 @@ function fail(error) {
   show("error");
 }
 
+// Only classes change here, and every row has a fixed height, so nothing on the screen moves.
 function drawSteps(job) {
-  // The bar moves only when a step is really finished.
-  $("fill").style.width = `${Math.max(4, (100 * job.step) / $("steps").children.length)}%`;
-  if (job.seconds >= SLOW) $("slow").hidden = false;
   [...$("steps").children].forEach((li, i) => {
-    li.className = i < job.step ? "done" : i === job.step ? "now" : "";
-    if (i === job.step) li.setAttribute("aria-current", "step");
+    const look = i < job.step ? "done" : i === job.step ? "now" : "";
+    if (li.className !== look) li.className = look;
+    if (look === "now") li.setAttribute("aria-current", "step");
     else li.removeAttribute("aria-current");
-    li.querySelector(".note").textContent = job.notes[i] || "";
   });
+  $("slow").classList.toggle("on", job.seconds >= SLOW);
   const now = $("steps").children[job.step];
   const said = now ? now.querySelector(".step").textContent : "Finished";
   if ($("spoken").textContent !== said) $("spoken").textContent = said;
@@ -92,9 +91,7 @@ async function check(wanted) {
   }
   const mine = ++run;
   $("loading-title").textContent = `Checking ${ticker}`;
-  $("first-time").hidden = state.offline;
-  $("slow").hidden = true;
-  drawSteps({ step: 0, notes: [] });
+  drawSteps({ step: 0, seconds: 0 });
   show("loading");
   try {
     let job = await api("/api/report", { ticker });
@@ -107,7 +104,6 @@ async function check(wanted) {
     if (job.error) throw job.error;
     drawSteps(job);
     const report = await api("/api/report");
-    await wait(500); // long enough to see the last step get its tick
     if (mine !== run) return;
     // This HTML is built by app/report.py, which escapes everything that comes from a filing.
     $("report").innerHTML = report.html;

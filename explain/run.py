@@ -25,7 +25,7 @@ def explain_report(report: Report, last_year: Report | None, results: list[Resul
         writer = Writer(report, last_year, number, test, filings.has)
         quotes = [{"text": q.text, "url": q.url} for q in test.evidence if filings.has(q.text)] if test.label == EXPLAINED else []
         entry = {"check": number, "test": test.name, "period": str(test.period.end) if test.period else None, "label": test.shown,
-                 "explanation": f"{writer.finding()} {writer.meaning(bool(quotes))}", "reason": None, "quotes": quotes, "source": "code", "problem": ""}
+                 "finding": (finding := writer.finding()), "meaning": (meaning := writer.meaning(bool(quotes))), "explanation": f"{finding} {meaning}", "reason": None, "quotes": quotes, "source": "code", "problem": ""}
         if test.label == EXPLAINED:
             entry["reason"] = test.note or None
         elif ask and failed >= GIVE_UP:

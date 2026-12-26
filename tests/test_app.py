@@ -11,6 +11,7 @@ from dataclasses import replace
 from decimal import Decimal as D
 from functools import partial
 from html.parser import HTMLParser
+from types import SimpleNamespace
 
 import pytest
 import requests
@@ -24,6 +25,8 @@ from app.server import Server
 from auditor.checks import CANT, PASS, REVIEW
 from auditor.download import COMPANIES
 from auditor.edgar import ROOT, Edgar, EdgarError
+from auditor.statements import Row
+from auditor.xbrl import Fact
 
 EMAIL = "someone@example.com"
 TICKERS = "https://www.sec.gov/files/company_tickers.json"
@@ -251,7 +254,7 @@ def test_the_page_loads_nothing_from_outside():
     assert set(re.findall(r'(?:src|href)="([^"]+)"', html)) == {"/icon.svg", "/app.css", "/app.js"}
     assert not re.search(r"https?://|@import|url\(", css + js)
     assert not re.search(r"(?i)<script>|<style|\sstyle=|\son\w+=", html)  # the security policy would block them
-    assert "prefers-reduced-motion" in css and "prefers-color-scheme:dark" in css
+    assert "prefers-reduced-motion" in css
     wanted = set(re.findall(r'\$\("([\w-]+)"\)', js)) - {"flags", "ask-ai", "ai-note"}  # these three are in the report
     assert wanted <= set(re.findall(r'id="([\w-]+)"', html))
 
@@ -263,7 +266,7 @@ def test_the_loading_steps_on_the_page_are_the_real_ones():
 
 def test_text_and_background_colors_have_enough_contrast():
     css = (servers.STATIC / "app.css").read_text(encoding="utf-8")
-    light, dark = (dict(re.findall(r"--([\w-]+):(#\w+)", part)) for part in re.findall(r":root\{(.*?)\}", css, re.S)[:2])
+    c = dict(re.findall(r"--([\w-]+):(#\w+)", re.search(r":root\{(.*?)\}", css, re.S)[1]))
 
     def bright(c):
         c = c if len(c) == 7 else "#" + "".join(x * 2 for x in c[1:])
@@ -274,10 +277,19 @@ def test_text_and_background_colors_have_enough_contrast():
         a, b = sorted((bright(a), bright(b)), reverse=True)
         return (a + 0.05) / (b + 0.05)
 
-    for c in (light, dark):
-        for text in ("ink", "soft", "accent", "review", "explained", "math", "pass", "cant"):
-            assert min(contrast(c[text], c["bg"]), contrast(c[text], c["sheet"])) >= 4.5, text
-        assert contrast(c["on-accent"], c["accent"]) >= 4.5 and contrast(c["review"], c["review-bg"]) >= 4.5
+    for text in ("ink", "soft", "accent", "review"):
+        assert min(contrast(c[text], c["bg"]), contrast(c[text], c["sheet"])) >= 4.5, text
+    assert contrast(c["on-accent"], c["accent"]) >= 4.5 and contrast(c["review"], c["review-bg"]) >= 4.5
+
+
+def test_nothing_on_the_loading_screen_can_move():
+    """One turning ring, rows of a fixed height, and no text that arrives later and pushes the rest."""
+    css, html = ((servers.STATIC / n).read_text(encoding="utf-8") for n in ("app.css", "index.html"))
+    loading = html[html.index('id="loading"'):html.index('id="error"')]
+    assert loading.count('class="ring"') == 1 and 'class="note"' not in loading and "hidden>" not in loading.split("\n", 1)[1]
+    part = css[css.index("/* loading"):css.index("/* report */")]
+    assert re.findall(r"@keyframes (\w+)", part) == ["turn"] and part.count("infinite") == 1
+    assert re.search(r"#steps li\{[^}]*height:", part) and re.search(r"#slow\{height:", part) and "scrollbar-gutter:stable" in css
 
 
 # --- reports from real saved filings ---
@@ -286,10 +298,10 @@ def test_coca_colas_report():
         job = finish(s, " ko ")
         page = check_safe(send(s, "/api/report")[1]["html"])
     assert job["step"] == 4 and job["ticker"] == "KO" and "COCA COLA" in job["notes"][0] and job["ai"]["state"] == "off"
-    assert "COCA COLA CO" in page.text and "Year ended December 31, 2025" in page.text and "Open the 10-K" in page.text
-    assert "Nothing needs a closer look The app compared 201 pairs of numbers, and 199 match." in page.text
-    assert "Match 199 Worth a look 0 Explained by the filing 2 Couldn't check 2" in page.text
-    assert "$2,998M" in page.text and "$3,129M" in page.text and "−$131M" in page.text
+    assert "COCA COLA CO" in page.text and "for the year ended December 31, 2025" in page.text and "Open the report" in page.text
+    assert "Nothing stands out: the 201 numbers we checked agree or are explained." in page.text
+    assert "Explained in the report 2" in page.text and "2 not checked" in page.text
+    assert "$2,998 million" in page.text and "$3,129 million" in page.text and "−$131 million" in page.text
     assert "revised to conform to the current year presentation" in page.text
     assert not page.bare  # every number in the statements is linked
 
@@ -302,9 +314,9 @@ def test_every_saved_company(ticker):
     page = check_safe(job.html)
     report, last_year, results = job.parts
     assert not page.bare
-    order = ["What stood out", "The five checks", "Balance sheet", "Income statement", "Cash flow statement"]
-    assert re.findall(r"<h2>([^<]+)</h2>", job.html) == order
-    assert [r.number for r in results] == [1, 2, 3, 4, 5] and all(pages.TITLES[n] in page.text for n in range(1, 6))
+    assert re.findall(r"<h2>([^<]+)</h2>", job.html)[-2:] == ["What we checked", "The numbers"]
+    assert all(name in page.text for name in ("Balance sheet", "Income statement", "Cash flow statement"))
+    assert [r.number for r in results] == [1, 2, 3, 4, 5] and all(pages.QUESTIONS[n] in page.text for n in range(1, 6))
     shown = [t.shown for _, t in pages.flags(results)]
     assert job.html.count('<details class="flag') == len(shown)
     for r in results:
@@ -320,16 +332,15 @@ def test_every_saved_company(ticker):
 def test_math_only_is_shown_apart_from_explained():
     job = Job("DUK", offline=True)
     job.run()
-    heads = re.findall(r"<h3>([^<]+) <span class=\"count\">(\d+)", job.html)
-    assert heads == [("Explained", "24"), ("Explained: Math only, no note found", "1")]
-    assert "Explained by the filing 24 Explained by math only, no note found 1" in Page(job.html).text
+    heads = re.findall(r"<summary>([^<]+) <span class=\"count\">(\d+)", job.html)
+    assert heads == [("Explained in the report", "24"), ("Explained by math only, no note found", "1")]
 
 
 def test_a_check_that_couldnt_be_made_says_why():
     job = Job("WMT", offline=True)
     job.run()
     fourth, text = job.parts[2][3], Page(job.html).text
-    assert fourth.label == CANT and "Check 4 couldn't be completed" in text and "Couldn't check:" in text
+    assert fourth.label == CANT and "at year end agree? Couldn’t check" in text and "Couldn't check:" in text
     reasons = {t.note for t in fourth.tests if t.label == CANT} or {fourth.summary}
     assert all(reasons) and all(r in text for r in reasons)
 
@@ -339,11 +350,10 @@ def test_a_changed_number_is_worth_a_look_and_comes_first(monkeypatch):
     with running() as s:
         page = check_safe(html := report_for(s, "KO"))
     text = page.text
-    assert re.search(r"\d+ numbers? (is|are) worth a look", text) and "Nothing needs a closer look" not in text
-    first = re.search(r'<details class="flag (\w+)"( open)?>', html)
-    assert first[1] == "review" and first[2]
-    assert "$110,056.8M" in text and "$104,816M" in text and "$5,240.8M" in text  # both numbers and the difference
-    assert text.index("Worth a look", text.index("What stood out")) < text.index("The numbers changed or differ")
+    assert re.search(r"\d+ of the \d+ numbers we checked (is|are) worth a look\.", text) and "Nothing stands out" not in text
+    assert re.search(r'<details class="flag (\w+)">', html)[1] == "review"
+    assert "$110,056.8 million" in text and "$104,816 million" in text and "$5,240.8 million" in text  # both numbers and the difference
+    assert text.index("worth a look.") < text.index("Worth a look") < text.index("Explained in the report")
     assert 'class="n marked"' in html and "Shaded numbers are worth a look." in text
 
 
@@ -353,7 +363,7 @@ HARSH = re.compile(r"(?i)\b(errors?|fraud\w*|wrong(ly)?|mistak\w*|mistyped|incor
 
 def own_words(html):
     """The report without the filing's quoted sentences and line names, and without the one sentence about the app's own mistakes."""
-    return Page(re.sub(r"(?s)<blockquote>.*?</blockquote>|<section id=\"(balance|income|cash_flow|cash)\".*?</section>", "", html).replace(pages.TRACK_RECORD, "")).text
+    return Page(re.sub(r"(?s)<blockquote>.*?</blockquote>|<section id=\"numbers\".*?</section>", "", html).replace(pages.TRACK_RECORD, "")).text
 
 
 @pytest.mark.parametrize("change", [{"Costs": 45}, {"Costs": 200}])
@@ -403,8 +413,8 @@ def test_many_flags_start_partly_folded():
     r.tests.extend([t] * 9)
     count = pages.tally(results)[REVIEW]
     html = pages.page(a.report, None, results).split('id="checks"')[0]
-    assert f"See {count - pages.FEW} more</summary>" in html and html.count('class="flag review"') == count
-    assert html.count('class="flag review" open') == 1
+    assert f"Show {count - pages.FEW} more</summary>" in html and html.count('class="flag review"') == count
+    assert " open" not in html  # details start folded away
 
 
 def test_text_from_a_filing_cant_run_anything(monkeypatch):
@@ -457,7 +467,7 @@ def test_the_report_works_without_the_explanation_code(monkeypatch, explain):
     monkeypatch.setattr(jobs, "explainer", lambda: explain)
     job = Job("KO", offline=True)
     job.run()
-    assert job.error is None and "$2,998M" in job.html and "Amounts moved between lines" in job.html
+    assert job.error is None and "$2,998 million" in job.html and "Amounts moved between lines" in job.html
     assert ("explanation writer stopped (ZeroDivisionError)" in job.html) == (explain is not None)
 
 
@@ -605,7 +615,7 @@ def test_only_one_year_available(monkeypatch):
     monkeypatch.setattr(Edgar, "annual_reports", lambda self, ticker, count: real(self, ticker, 1))
     with running() as s:
         page = check_safe(report_for(s, "KO"))
-    assert "Only one 10-K was found for this company" in page.text and "Check 5 couldn't be completed" in page.text
+    assert "Only one 10-K was found for this company" in page.text and "match last year's report? Couldn’t check" in page.text
 
 
 def test_last_years_10k_without_data(monkeypatch):
@@ -759,13 +769,43 @@ def test_a_data_tag_is_shown_as_words():
         assert pages.plain(name) == name
 
 
-def test_only_long_explained_lists_start_folded():
-    pages_of = {}
-    for ticker in ("DUK", "KO"):
-        job = Job(ticker, offline=True)
-        job.run()
-        pages_of[ticker] = job.html.split('id="checks"')[0]
-    assert pages_of["DUK"].count("<summary>See all 24</summary>") == 1 and "See all" not in pages_of["KO"]
+def test_units_come_from_the_page_not_from_the_rounding():
+    """A page in millions with one decimal, and share counts in thousands, look exactly like the page."""
+    def statement(*facts):
+        rows = [Row(f.concept, 0, f.concept, [f]) for f in facts]
+        body = b"".join(f'<ix:nonFraction id="{f.fact_id}">{t}</ix:nonFraction>'.encode() for f, t in zip(facts, texts))
+        package = SimpleNamespace(documents={"a.htm": body}, facts={(f.concept, f.context): [f] for f in facts})
+        return SimpleNamespace(kind="income", rows=rows), SimpleNamespace(package=package)
+
+    year = object()
+    texts = ("4,241.9", "743.0", "532,885")
+    st, report = statement(Fact("a", year, D(4241900000), "-5", "USD", "f1"), Fact("b", year, D(743000000), "-5", "USD", "f2"), Fact("c", year, D(532885000), "-3", "shares", "f3"))
+    zeros = pages.units(st, report)
+    assert zeros == {"USD": 6, "shares": 3}
+    assert pages.number(D(-4241900000), "USD", zeros) == "−$4,241.9" and pages.number(D(532885000), "shares", zeros) == "532,885"
+    assert pages.units_text(st, zeros) == "Dollars in millions. Share counts in thousands"
+
+
+def test_the_table_shows_the_exact_number_not_a_rounded_one_from_a_sentence():
+    year = object()
+    rough, fine, other = Fact("a", year, D(-5300000), "-5", "USD", "f1"), Fact("a", year, D(-5279717), "0", "USD", "f2"), Fact("a", year, D(-9000000), "0", "USD", "f3")
+    report = SimpleNamespace(package=SimpleNamespace(facts={("a", year): [rough, fine]}))
+    assert pages.exact(report, rough) is fine and pages.exact(report, fine) is fine
+    report.package.facts[("a", year)] = [rough, other]  # a different amount is never swapped in
+    assert pages.exact(report, rough) is rough
+
+
+def test_a_report_covering_several_companies_says_so():
+    a = company(Costs=45)
+    assert pages.SHARED not in pages.page(a.report, None, a.run())
+    a.report.statements[0].rows[0].dims = (("dei_LegalEntityAxis", "x_SubsidiaryMember"),)
+    assert pages.shared(a.report)
+
+
+def test_amounts_keep_every_digit():
+    for value, shown in (("1405033000", "$1,405.033 million"), ("131000000", "$131 million"), ("5240800", "$5,240,800"), ("34478", "$34,478"), ("1234567891", "$1,234,567,891"),
+                         ("0", "$0"), ("-1172687", "−$1,172,687")):
+        assert pages.amount(D(value), "USD") == shown
 
 
 # --- the README ---
