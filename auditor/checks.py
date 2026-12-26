@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field, replace
 from decimal import Decimal
+from functools import lru_cache
 from itertools import product
 
 from . import passages
@@ -533,6 +534,11 @@ class Auditor:
             return st.kind == "cashflow" and now.context.start is None and any(r.concept == old_row.concept and r.cells[i] and r.cells[i].value == now.value
                        and r.cells[i].context.end == now.context.end for r in st.rows)
 
+        def elsewhere(old_row, row):
+            was = old_row.cells[j].value
+            return bool(was) and any(r is not row and r.cells[i] and abs(r.cells[i].value) == abs(was) and words(r.label) == words(old_row.label)
+                                     and len(r.dims) == len(old_row.dims) for r in st.rows)
+
         for row in st.rows:
             now = row.cells[i]
             if now is None:
@@ -540,6 +546,8 @@ class Auditor:
             name = f"{NAMES[st.kind]}: {row.label}"
             by_tag, by_label = (lambda r: (r.concept, r.dims)), (lambda r: (words(r.label), len(r.dims)))
             twin, flip = None, Decimal(1)
+            agrees = [r for r in alike(before.rows, row, by_label) if r.cells[j] and now.value and id(r) not in matched
+                      and r.cells[j].unit == now.unit and r.cells[j].value == now.value]
             for key in (by_tag, by_label):  # a company may change a line's tag but keep its wording
                 here = alike(st.rows, row, key)
                 there = [r for r in alike(before.rows, row, key) if r.cells[j] and r.cells[j].unit == now.unit]
@@ -551,6 +559,11 @@ class Auditor:
                                      and r.cells[j].unit == now.unit and (r.concept == row.concept or repeated(r, now))
                                      and (r.cells[j].context.start, r.cells[j].context.end)
                                      == (now.context.start, now.context.end)), twin)
+                        if twin.cells[j].value != now.value and agrees:
+                            twin = agrees[0]  # the wording and the amount agree, only the tag moved to another line
+                        elif by_label(twin) != by_label(row) and abs(twin.cells[j].value) != abs(now.value) and elsewhere(twin, row):
+                            twin = None  # last year's line is still here, on another row, with its wording and amount
+                            continue
                     if key is by_label and (id(twin) in matched or any(
                             r is not row and by_tag(r) == by_tag(twin) and r.cells[i] and same_amount(r.cells[i], twin.cells[j])
                             and not same_amount(now, twin.cells[j]) for r in st.rows)):
@@ -596,11 +609,13 @@ class Auditor:
         """The same figure in different units: last year's tag left out its thousands, or this year's filing is the
         first to round to thousands, where totals can shift by a unit or two to keep adding up."""
         now, was = test.printed.fact, test.parts[0].fact
-        if test.label != REVIEW or now.unit != "USD" or not was.value:
+        if test.label != REVIEW or now.unit not in ("USD", "shares") or not was.value or not now.value:
             return
-        if abs(now.value / was.value) in (1000, 1_000_000):
+        if abs(now.value / was.value) in (1000, 1_000_000) or abs(was.value / now.value) in (1000, 1_000_000):
             test.label = EXPLAINED
-            test.note = "The printed digits are the same; last year's data left out the thousands or millions"
+            test.note = f"The printed digits are the same; {'last' if abs(now.value) > abs(was.value) else 'this'} year's data left out the thousands or millions"
+        elif now.unit != "USD":
+            return
         elif rounding(now) >= 500 and rounding(was) < 1 and abs(test.difference) <= rounding(now) * 4:
             test.label, test.note = PASS, "Within rounding: this year's filing is the first to round this figure"
         elif same_amount(now, was):
@@ -658,7 +673,8 @@ class Auditor:
         quotes = None
         for t in changed:
             concept, dims = t.printed.fact.concept, t.printed.fact.context.dims
-            if dims and st.find(concept, st.columns.index(replace(t.period, dims=()))) is not None:
+            whole = replace(t.period, dims=())
+            if dims and whole in st.columns and st.find(concept, st.columns.index(whole)) is not None:
                 continue  # part of a line that is printed in full, so no total depends on it
             uses = [x for x, parts in rules.items() if x == concept or concept in dict(parts)]
             t.in_step = bool(uses) and all(balanced(x) or balanced_in_full(x) for x in uses)
@@ -675,7 +691,7 @@ class Auditor:
                 continue
             if quotes is None:
                 sale = any(re.search(r"HeldForSale|DisposalGroup", c) for c in moves if moves[c])
-                quotes = passages.reasons(self.report, held_for_sale=sale)
+                quotes = passages.reasons(self.report, sale)
             t.evidence = passages.rank(quotes, t.printed.label)[:2]
             t.note = ("Total assets rose or fell by exactly as much as total liabilities; equity is unchanged"
                       if grossed and way[-1] in both else
@@ -689,11 +705,14 @@ class Auditor:
                 t.note += ", but the filing gives no reason"
 
     def _absorbed(self, t, st, before, moves, fresh, rules) -> None:
-        """Without a company rule to test, a line that changed by exactly the amount of a dropped or new line."""
-        if any(t.printed.fact.concept in dict(parts) for parts in rules.values()):
-            return
-        other = next((c for c in fresh if moves.get(c) and abs(moves[c]) == abs(t.difference)
-                      and abs(t.difference) > rounding(t.printed.fact) * 20), None)
+        """A line that changed by exactly the amount of a dropped or new line, when no total explains it."""
+        half = max(rounding(t.printed.fact), Decimal("0.5"))
+        dollar = Decimal(half < 1)  # printed to the dollar: each figure is rounded by itself, so a difference can be one off
+        own = {t.printed.fact.concept, t.parts[0].fact.concept}
+        # With a company rule that uses the line, the rule should have shown it, so only a long number is no coincidence.
+        digits = 200 if any(t.printed.fact.concept in dict(parts) for parts in rules.values()) else 20
+        other = next((c for c in sorted(fresh - own) if moves.get(c) and abs(abs(moves[c]) - abs(t.difference)) <= dollar
+                      and abs(t.difference) > half * digits), None)
         if other:
             label = before.label(other) if any(r.concept == other for r in before.rows) else st.label(other)
             t.label, t.note = EXPLAINED, f"Changed by exactly the amount of a line that was added or dropped: {label}"
@@ -706,12 +725,12 @@ class Auditor:
             for test in self.subtotals().tests:
                 if test.printed and test.label in (PASS, REVIEW):
                     for term in [test.printed, *test.parts]:
-                        key = (test.name.split(":")[0], term.fact.concept, term.fact.context.dims, term.fact.context.end)
+                        key = (test.name.split(":")[0], term.fact.concept, term.fact.context.dims, term.fact.context.end, term.fact.value)
                         self._sums[key] = self._sums.get(key, True) and test.label == PASS
             for test in self.cash().tests:  # opening cash + change = closing cash also shows that a line fits
                 if test.label == PASS and test.name.startswith("Opening cash"):
                     for term in [test.printed, *test.parts]:
-                        self._sums.setdefault((NAMES["cashflow"], term.fact.concept, (), term.fact.context.end), True)
+                        self._sums.setdefault((NAMES["cashflow"], term.fact.concept, (), term.fact.context.end, term.fact.value), True)
         return self._sums
 
     def _disclosed(self, st: Statement, column: Context, tests: list[Test], earlier: list[Test]) -> None:
@@ -722,22 +741,40 @@ class Auditor:
         if not changed:
             return
         moved = {(t.printed.fact.concept, t.period.end) for x in (earlier, tests) for t in x if t.printed and t.parts
-                 and t.difference and t.label != PASS and t.period and t.printed.fact.concept in NET_INCOME}
-        quotes = passages.restatements(self.report, st.kind, not any(end == column.end for _, end in moved))
+                 and t.difference and t.label != PASS and t.period and t.printed.fact.concept in {*NET_INCOME, *EQUITY}}
+        same_income = not any(end == column.end for _, end in moved)
+        quotes = passages.restatements(self.report, st.kind, same_income)
+        general = passages.reasons(self.report) if same_income and not quotes else []  # names no statement, so the amounts must do more
         if self._last is None:
             self._last = Auditor(self.last_year)
         for t in changed:
-            now, was = ((NAMES[st.kind], x.fact.concept, x.fact.context.dims, column.end) for x in (t.printed, t.parts[0]))
+            now, was = ((NAMES[st.kind], x.fact.concept, x.fact.context.dims, column.end, x.fact.value) for x in (t.printed, t.parts[0]))
             if quotes and (t.in_step or (self._adds_up().get(now) and self._last._adds_up().get(was))):
                 t.label, t.evidence = EXPLAINED, passages.rank(quotes, t.printed.label)[:2]
                 t.note = "The filing says it changed its earlier figures, and the changed figures add up"
+            elif general and t.in_step:
+                t.label, t.evidence = EXPLAINED, passages.rank(general, t.printed.label)[:2]
+                t.note = "The filing says it rearranged earlier figures; this line and its total changed by amounts that agree"
         whole = {t.printed.fact.concept for t in tests if t.label == EXPLAINED and t.evidence and not t.printed.fact.context.dims}
         for t in changed:
             if t.label == REVIEW and t.printed.fact.context.dims and t.printed.fact.concept in whole:
                 t.label, t.note = CANT, "Part of a line the filing says it changed, with no sum to confirm the part's new figure"
+        if st.kind == "cashflow":
+            self._follows_change_in_cash(tests)
         if st.kind == "income":
             self._follows_net_income(tests)
             self._per_share(tests)
+
+    def _follows_change_in_cash(self, tests: list[Test]) -> None:
+        """Closing cash that moved by exactly as much as the change in cash, whose own change is explained. Opening cash must
+        be unchanged, so the year still adds up."""
+        moved = [t for t in tests if t.printed and t.parts and t.label == EXPLAINED and t.evidence and t.difference
+                 and "PeriodIncrease" in t.printed.fact.concept and t.period.start]
+        for change, t in product(moved, tests):
+            if t.label == REVIEW and t.parts and "Cash" in t.printed.fact.concept and (t.period.start, t.period.end) == (None, change.period.end):
+                if t.difference == change.difference and self._adds_up().get((NAMES["cashflow"], t.printed.fact.concept, (), t.period.end, t.printed.fact.value)):
+                    t.label, t.evidence = EXPLAINED, change.evidence
+                    t.note = "Changed by exactly as much as the year's change in cash, whose change is explained"
 
     def _follows_net_income(self, tests: list[Test]) -> None:
         """Per-share or per-class income that changed in exact proportion to an explained change in net income."""
@@ -763,6 +800,37 @@ class Auditor:
                     t.label, t.evidence = EXPLAINED, source.evidence
                     t.note = "Moved between continuing and discontinued operations; the two still add to the same total"
 
+    def _stock_dividend(self, changed: list[Test]) -> None:
+        """A dividend paid in shares raises every earlier share count and lowers every earlier per-share figure by one rate.
+        The filing has to say so, and the rate has to be the one it states or the one its own share counts changed by."""
+        quotes = passages.stock_dividend(self.report)[:2]
+        open_tests = [t for t in changed if t.label == REVIEW and t.parts[0].fact.value and t.printed.fact.value]
+        if not quotes or not open_tests:
+            return
+        stated = {1 + Decimal(p) / 100 for p in passages.stock_dividend_rates(self.report)}
+        for t in open_tests:
+            now, was = t.printed.fact, t.parts[0].fact
+            if now.unit not in ("shares", "USD/shares"):
+                continue
+            counts = {now_shares / was_shares for now_shares, was_shares in self._share_counts(t.period)}
+            for rate in stated | {c for c in counts if 1 < c < 2}:
+                if now.unit == "shares":
+                    fits = rate in stated and abs(was.value * rate - now.value) <= now.value / 1000
+                else:
+                    cent = Decimal("0.005")
+                    fits = abs(was.value / rate - now.value) <= cent + cent / rate
+                if fits:
+                    t.label, t.evidence = EXPLAINED, quotes
+                    t.note = f"Restated for stock dividends, which raised the number of shares by {(rate - 1) * 100:.2f}%"
+                    break
+
+    def _share_counts(self, period: Context) -> list[tuple[Decimal, Decimal]]:
+        """Weighted average shares for one year: as this filing has them and as last year's filing did."""
+        old = self.last_year.package.facts
+        return [(best_fact(found).value, best_fact(old[key]).value) for key, found in self.facts.items()
+                if key[1] == replace(period, dims=()) and re.search(r"WeightedAverageNumberOf\w*Shares\w*Outstanding", key[0])
+                and key in old and best_fact(old[key]).value > 0]
+
     def _stock_split(self, changed: list[Test]) -> None:
         changed = [t for t in changed if t.parts]
         if not changed:
@@ -783,6 +851,7 @@ class Auditor:
                     if t.label == REVIEW and abs(was.value * grew - now.value) <= allowed:
                         shown = f"{r.normalize():f}-for-1" if kind == "stock split" else f"1-for-{r.normalize():f}"
                         t.label, t.note, t.evidence, done = EXPLAINED, f"Restated for a {shown} {kind}", quotes, True
+        self._stock_dividend(changed)
         # A split also moves money between par value and paid-in capital, leaving equity unchanged.
         for t in changed:
             if done and quotes and t.label == REVIEW and "is unchanged" in t.note and re.search(
@@ -814,6 +883,7 @@ def in_brackets(report: Report, fact: Fact) -> bool | None:
     return None
 
 
+@lru_cache(maxsize=None)
 def words(label: str) -> str:
     return re.sub(r"\W+", " ", re.sub(r"\d", "", label)).strip().lower()
 

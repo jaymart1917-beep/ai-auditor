@@ -494,7 +494,8 @@ def test_last_years_number_comes_from_last_years_filing():
     assert alone["both_found"] == "no"
 
 
-@pytest.mark.parametrize("text", ["reclassified", "restated", "revised", "corrected", "recast", "conform", "adopted", "accounting standard", "discontinued", "immaterial", "rounding"])
+@pytest.mark.parametrize("text", ["reclassified", "restated", "revised", "corrected", "recast", "conform", "adopted", "accounting standard", "discontinued", "immaterial", "rounding", "restatement", "correction",
+                                  "material weakness", "misstatement", "an error"])
 def test_every_word_of_the_rule_is_searched(text):
     assert judge.WORDS.search(f"It was {text} here")
 
@@ -505,13 +506,64 @@ def test_notes_are_searched_for_the_line_the_numbers_and_the_difference():
     assert not any(pattern.search(t) for t in ("1,300,000", "300,000,000", "3.00", "totals of assets"))
 
 
-def test_labels_are_written_once_and_filled_in_only_when_a_number_is_missing(tmp_path):
-    sheet = [dict.fromkeys(judge.COLUMNS, "") | {"id": "1", "both_found": "yes"}, dict.fromkeys(judge.COLUMNS, "") | {"id": "2", "both_found": "no"}]
-    judge.write(sheet, [], tmp_path)
-    with open(tmp_path / judge.LABELS.name, encoding="utf-8") as f:
-        assert [r["label"] for r in csv.DictReader(f)] == ["", "can't tell"]
+def rows_in(path):
+    with open(path, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def test_two_empty_rounds_are_written_once_and_filled_in_only_when_a_number_is_missing(tmp_path):
+    sheet = [dict.fromkeys(judge.COLUMNS, "") | {"id": str(n), "company": f"C{n % 4}", "both_found": "no" if n == 2 else "yes"} for n in range(12)]
+    judge.write(sheet, [], tmp_path, "seed")
+    one, two = rows_in(tmp_path / judge.FIRST.name), rows_in(tmp_path / judge.SECOND.name)
+    assert [r["label"] for r in one] == ["can't tell" if n == 2 else "" for n in range(12)]
+    assert sorted(r["id"] for r in two) == sorted(r["id"] for r in one) and [r["id"] for r in two] != [r["id"] for r in one]
+    assert "label_1" not in two[0]  # nothing about the first round is in the second file
     with pytest.raises(SystemExit, match="never overwritten"):
         judge.write(sheet, [], tmp_path)
+
+
+def rounds(*pairs):
+    sheet = [dict.fromkeys(judge.COLUMNS, "") | {"id": str(n)} for n in range(len(pairs))]
+    made = [[{"id": str(n), "label": p[k], "reason": f"r{k}"} for n, p in enumerate(pairs)] for k in (0, 1)]
+    return sheet, *made
+
+
+def test_two_labels_that_disagree_are_cant_tell():
+    rows = judge.combined(*rounds(("real", "real"), ("real", "our mistake"), ("our mistake", "our mistake"), ("can't tell", "real")))
+    assert [r["label"] for r in rows] == ["real", "can't tell", "our mistake", "can't tell"]
+    assert (rows[1]["label_1"], rows[1]["label_2"], rows[1]["reason_2"]) == ("real", "our mistake", "r1")
+    rows[2]["reason_1"] = judge.NOT_FOUND
+    text = judge.agreement(rows)
+    assert "disagreed on 2 of 3 flags (66.7%)" in text and "1 real then our mistake" in text and "1 more were can't tell from the start" in text
+
+
+@pytest.mark.parametrize("spoil", ["empty", "unknown", "missing", "twice"])
+def test_unfinished_rounds_are_refused(spoil):
+    sheet, one, two = rounds(("real", "real"), ("real", "real"))
+    if spoil in ("empty", "unknown"):
+        two[1]["label"] = {"empty": "", "unknown": "fine"}[spoil]
+    else:
+        two = two[:1] if spoil == "missing" else [*two, two[0]]
+    with pytest.raises(SystemExit, match="REFUSED"):
+        judge.combined(sheet, one, two)
+
+
+def test_the_ten_are_drawn_by_the_fingerprint_and_from_the_main_version_first():
+    sheet = [{"id": str(n)} for n in range(40)]
+    main = {str(n) for n in range(20)}
+    picked = [r["id"] for r in judge.ten(sheet, main, "a")]
+    assert len(set(picked)) == 10 and set(picked) <= main and picked == [r["id"] for r in judge.ten(sheet[::-1], main, "a")]
+    assert picked != [r["id"] for r in judge.ten(sheet, main, "b")]
+    assert {"1", "2"} < {r["id"] for r in judge.ten(sheet, {"1", "2"}, "a")}
+
+
+def test_wrong_flags_are_always_beside_the_rate_by_filing():
+    run = made_up(checks=dict.fromkeys(score.CHECKS, {A: flag()}))
+    sampler = score.Resampler({a: c["group"] for a, c in run.companies.items()})
+    rows = [r[0] for r in score.judged_sections(run, lambda f: "our mistake", sampler, "")[0].rows]
+    assert rows.index("Wrong individual flags") == rows.index("False alarms by filing") + 1
+    header = score.count_section(run, score.by_checks(run, score.MAIN), "industry", lambda f: "our mistake").header
+    assert header.index("Wrong individual flags") == header.index("False alarms by filing") + 1
 
 
 def test_filing_text_is_escaped_on_the_public_page():

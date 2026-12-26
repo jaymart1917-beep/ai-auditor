@@ -615,9 +615,10 @@ def count_section(run: Run, main: Version, by: str, label_of) -> Section:
         row = [name, len(mine), sum(main.filings[a] == FLAGGED for a in mine)]
         if label_of:
             found = [f for f in flag_list(run.checks[MAIN]) if f["accession"] in mine]
-            row.append(len({f["accession"] for f in found} - {f["accession"] for f in found if label_of(f) == REAL}))
+            row += [len({f["accession"] for f in found} - {f["accession"] for f in found if label_of(f) == REAL}),
+                    f"{sum(label_of(f) != REAL for f in found)} of {len(found)}"]
         rows.append([*row, f"{c['caught']} of {c['planted']}", c["couldnt_check"], f"{p['caught']} of {p['planted']}"])
-    return Section(f"{MAIN} by {by}, counts only", [by.capitalize(), "Filings", "Flagged", *(["False alarms after judging"] if label_of else []),
+    return Section(f"{MAIN} by {by}, counts only", [by.capitalize(), "Filings", "Flagged", *(["False alarms by filing", "Wrong individual flags"] if label_of else []),
                                                     "Planted errors caught", "Couldn't check", "Prior year 5% caught"], rows)
 
 
@@ -704,19 +705,23 @@ def judged_sections(run: Run, label_of, sampler: Resampler, first_labels: str) -
 
     def line(name, show):
         return [name, *(show(s[v]) for v in CHECKS)]
+
+    def by_filing(x):
+        return f"{x['false_filings']} of {x['filings']} ({percent(x['by_filing'].value)})"
+
+    def by_flag(x):
+        return f"{x['false_flags']} of {x['flags']} ({percent(x['by_flag'].value)})" if x["flags"] else "0 of 0"
     rows = [line("Flagged filings", lambda x: f"{x['flagged']} of {x['filings']}"),
-            line("With numbers that contradict each other", lambda x: x["contradict_filings"]),
-            line("Only changed with no note found", lambda x: x["changed_only_filings"]),
-            line("False alarms by filing", lambda x: f"{x['false_filings']} ({percent(x['by_filing'].value)})"),
-            line("  95% range", lambda x: x["by_filing"].range()),
-            line("Filings with at least one false flag", lambda x: x["filings_with_a_false_flag"]),
             line("Individual flags", lambda x: x["flags"]),
-            line("Real: contradict each other", lambda x: x["contradict_flags"]),
-            line("Real: changed with no note found", lambda x: x["changed_flags"]),
-            line("False alarms by flag", lambda x: f"{x['false_flags']} ({percent(x['by_flag'].value)})" if x["flags"] else 0),
-            line("  95% range", lambda x: x["by_flag"].range()),
-            line("  of them can't tell", lambda x: x["cant_tell_flags"]), line("  of them without a label", lambda x: x["unlabelled"]),
-            line("False flags per 1,000 comparisons", lambda x: f"{x['per_1000'].value:.1f}"),
+            line("False alarms by filing", by_filing), line("Wrong individual flags", by_flag),
+            line("  95% range, by filing", lambda x: x["by_filing"].range()), line("  95% range, individual flags", lambda x: x["by_flag"].range()),
+            line("Filings with numbers that contradict each other", lambda x: x["contradict_filings"]),
+            line("Filings with only changed numbers and no note found", lambda x: x["changed_only_filings"]),
+            line("Filings with at least one wrong flag", lambda x: x["filings_with_a_false_flag"]),
+            line("Real flags: contradict each other", lambda x: x["contradict_flags"]),
+            line("Real flags: changed with no note found", lambda x: x["changed_flags"]),
+            line("Wrong flags: can't tell", lambda x: x["cant_tell_flags"]), line("Wrong flags: without a label", lambda x: x["unlabelled"]),
+            line("Wrong flags per 1,000 comparisons", lambda x: f"{x['per_1000'].value:.1f}"),
             line("  95% range", lambda x: x["per_1000"].range("{:.1f}".format))]
     return [Section("False alarms after judging", ["", *CHECKS], rows, [WARNING],
                     ["Numbers that contradict each other are the stronger evidence. A changed number with no note found may have a good reason that isn't stated.",
@@ -741,12 +746,13 @@ def main(words: list[str]) -> int:
     from . import heldout, heldout_files, heldout_judge
     whole = sealed(heldout.OUT, HERE / heldout.FINGERPRINT)
     same_checks()
+    heldout.same_since_start()
     run = held_out(heldout.OUT, heldout.companies("held-out"), heldout_files.HeldOutOnly())
     label_of, note = None, ""
     if heldout_judge.LABELS.exists():
         labels = final_labels(heldout_judge.SHEET, heldout_judge.LABELS)
         changed = [k for k, v in labels.items() if v["owner"] and v["owner"] != v["first"]]
-        note = f"The project owner changed {len(changed)} of {len(labels)} labels. Both labels are in {heldout_judge.LABELS.name}."
+        note = heldout_judge.agreement(rows_of(heldout_judge.LABELS)) + f" The project owner changed {len(changed)} of {len(labels)} labels. All labels are in {heldout_judge.LABELS.name}."
         if not labels or any(v["owner"] or v["first"] != CANT_TELL and v["first"] for v in labels.values()):  # code fills in some can't tells by itself
             def label_of(f):
                 return labels.get(flag_id(f), {"final": ""})["final"]

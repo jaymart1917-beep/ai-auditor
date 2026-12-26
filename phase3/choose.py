@@ -145,12 +145,13 @@ def notices(c: Company, after: str) -> list[Row]:
 
 def rounding(facts: dict) -> dict[str, int]:
     """How each filing rounds its dollars (to 1, thousands, 0.1 million or millions), judged from all its key numbers together.
-    The SEC's summaries don't state it, and one number alone, such as exactly 3,000,000, would mislead."""
+    The SEC's summaries don't state it, and one number alone, such as exactly 3,000,000, would mislead.
+    A dollar is the finest step, so a filing with a number that isn't a whole dollar, such as -21.345, counts as rounded to 1."""
     gaap, values = facts.get("facts", {}).get("us-gaap", {}), {}
     for concept in (c for names in KEY_NUMBERS.values() for c in names):
         for e in gaap.get(concept, {}).get("units", {}).get("USD", []):
             values.setdefault(e["accn"], set()).add(e["val"])
-    return {accn: next(u for u in (10 ** 6, 10 ** 5, 10 ** 3, 1) if all(v % u == 0 for v in vals))
+    return {accn: next((u for u in (10 ** 6, 10 ** 5, 10 ** 3) if all(v % u == 0 for v in vals)), 1)
             for accn, vals in values.items()}
 
 

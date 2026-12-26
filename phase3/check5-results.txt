@@ -1,0 +1,25 @@
+These filings are practice material, so none of this is a fair score.
+
+tuning
+  v3           check 5 alone    false alarms by filing 0 of 72 (0.0%)     wrong individual flags 22 of 35 (62.9%)     real flags  13, not judged yet 0
+  v3           all five checks  false alarms by filing 0 of 72 (0.0%)     wrong individual flags 23 of 40 (57.5%)     real flags  17, not judged yet 0
+  v4-draft     check 5 alone    false alarms by filing 0 of 72 (0.0%)     wrong individual flags 1 of 14 (7.1%)       real flags  13, not judged yet 0
+  v4-draft     all five checks  false alarms by filing 0 of 72 (0.0%)     wrong individual flags 2 of 19 (10.5%)      real flags  17, not judged yet 0
+  v3           planted, one per filing  caught 58 of 60 (96.7%)     missed 2, couldn't check 0, crashed 0, wrongly explained 0
+  v3           planted, extra           caught 656 of 802 (81.8%)   missed 146, couldn't check 0, crashed 0, wrongly explained 6
+  v4-draft     planted, one per filing  caught 59 of 60 (98.3%)     missed 1, couldn't check 0, crashed 0, wrongly explained 0
+  v4-draft     planted, extra           caught 661 of 802 (82.4%)   missed 139, couldn't check 2, crashed 0, wrongly explained 5
+held-out, now practice
+  v3           check 5 alone    false alarms by filing 16 of 108 (14.8%)  wrong individual flags 88 of 94 (93.6%)     real flags   6, not judged yet 0
+  v3           all five checks  false alarms by filing 22 of 108 (20.4%)  wrong individual flags 100 of 108 (92.6%)   real flags   8, not judged yet 0
+  v4-draft     check 5 alone    false alarms by filing 5 of 108 (4.6%)    wrong individual flags 24 of 30 (80.0%)     real flags   6, not judged yet 2
+  v4-draft     all five checks  false alarms by filing 12 of 108 (11.1%)  wrong individual flags 36 of 44 (81.8%)     real flags   8, not judged yet 2
+  v3           planted, one per filing  caught 85 of 90 (94.4%)     missed 5, couldn't check 0, crashed 0, wrongly explained 3
+  v3           planted, extra           caught 1013 of 1243 (81.5%) missed 229, couldn't check 0, crashed 1, wrongly explained 14
+  v4-draft     planted, one per filing  caught 86 of 90 (95.6%)     missed 4, couldn't check 0, crashed 0, wrongly explained 2
+  v4-draft     planted, extra           caught 1024 of 1243 (82.4%) missed 218, couldn't check 1, crashed 0, wrongly explained 9
+
+No longer raised by v4-draft: 85 our mistake in 17 companies, 2 can't tell in 1 companies
+  new flag, not judged: Authentic Holdings, Inc., Cash flow statement: Net cash provided by financing activities, 2022-12-31: 1002727, difference -2148
+  new flag, not judged: Authentic Holdings, Inc., Cash flow statement: Net cash used in operating activities, 2022-12-31: -998705, difference 2148
+  raised again (our mistake): Riley Exploration Permian, Inc., Cash flow statement: Prepaid expenses and other current assets, 2022-12-31

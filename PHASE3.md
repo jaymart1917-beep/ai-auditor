@@ -449,21 +449,23 @@ Tuning set, judged flag by flag with these rules (`phase3/flags-tuning-each.csv`
 | Only changed with no note found | 5 | 5 | 5 |
 | **False alarms by filing** | 23 (32%) | 3 (4%) | 0 (0%) |
 | Individual flags | 300 | 50 | 40 |
-| Contradict / changed with no note | 3 / 14 | 4 / 14 | 4 / 14 |
-| **False alarms by flag** | 283 (94%) | 32 (64%) | 22 (55%) |
-| False flags per 1,000 comparisons | 22.6 | 2.6 | 1.8 |
+| Contradict / changed with no note | 3 / 13 | 4 / 13 | 4 / 13 |
+| **False alarms by flag** | 284 (95%) | 33 (66%) | 23 (57%) |
+| False flags per 1,000 comparisons | 22.7 | 2.6 | 1.8 |
 
+- **Third correction, 2026-12-24: CareView's deferred installation costs are our mistake too,** so the table above now has one more. Last year's line "Other assets 54,474" was split into
+  38,080 and the 16,393 added here. Two subagents who judged the tuning flags blind both found it. They agreed with each other on all 40 flags, and with my labels on the other 39.
 - **Second correction, 2026-12-24: 16 of AltEnergy's flags are our mistake, not real.** The table above is corrected. It first said 273 (91%), 22 (44%) and 6 (15%) false by flag.
   The filing says errors in its warrant liabilities "led to the restatement" of its 2022 10-K, which explains the 951,000 behind all 16. I had written "No restatement note",
   because I searched for "restated" and not "restatement". The AI's trial found the sentence. False alarms by filing don't change: AltEnergy also has lines that contradict each other.
   The other five companies with unexplained changes were searched again with a wider list of words, and nothing else was found. The held-out judging sheet already looks for
   "restatement". The frozen checks can't see this sentence, because they skip any that mention a material weakness. That stays as it is and is a known limit.
-- **Correction:** I had reported one remaining mistake in v3, in Lakeland. Judged flag by flag there were 6 of 40, in 3 filings: Lakeland 1, CareView 1 and AltEnergy 4 (now 20, see above).
+- **Correction:** I had reported one remaining mistake in v3, in Lakeland. Judged flag by flag there were 6 of 40, in 3 filings: Lakeland 1, CareView 1 (now 2) and AltEnergy 4 (now 20, see above).
   They are lines that were split or renamed, plus Lakeland's reversed sign. The checks stay as they are.
 - Only v3's 40 flags were judged one by one here. A v1 or v2 flag counts as real only if the same comparison was judged real in v3, so theirs may be slightly too high.
   In the held-out run all three versions' flags are judged.
 - Contradictions: Lakeland, Basanite and AltEnergy. Only changed: Solitron, CareView, PAMT, Consolidated Water and VitaNova. Two of the changed numbers also
-  disagree with the filing's own notes: PAMT's business purchase (65,797 against 64,317 thousand) and CareView's installation costs (51,833 against 35,440).
+  disagree with the filing's own notes: PAMT's business purchase (65,797 against 64,317 thousand) and CareView's installation costs (51,833 against 35,440, since corrected).
 
 ### Frozen versions
 - **checks-v3 is the main version. checks-v1 and checks-v2 are scored beside it in the same held-out run.** All results for "my checks" and "combined" use v3.
@@ -566,3 +568,74 @@ that day) when part of it no longer fit on the graphics card. The prompt, the 3,
 - **Time for the held-out run:** planted copies about 3.2 hours (756 at 15.4 seconds), DQC on the 108 unchanged and 40 corrected filings about 2 to 3 hours, the AI 2.4 to 7.9 hours
   depending on the model's speed that day, and the checks some minutes. About 8 to 14 hours, with a pause from 8:30 to 9:30 AM.
 - Two findings that differ only in moved punctuation now count as the same one.
+
+**2026-12-24, the project owner approved the single held-out run, with these rules added before it started.** No held-out filing had been opened by any check.
+
+- **Downloads:** eHealth's and BioRestorative's year-before filings arrived on the second try. Nothing was replaced. Unusual Machines has no 10-K for the year before,
+  so its check 5 is Couldn't check. The download log's three problems are tuning filings without machine-readable data, known since tuning.
+- **Nothing changes once it starts:** the checks, the prompt, the judging and the scoring are all in the run's fingerprint. The run, the judging sheet and the scores refuse if one of them changed.
+- **Crashes:** the run continues from its saved filings. Every start, pause, crash and end is written to `phase3/heldout-events.txt` (`phase3/heldout_watch.py`).
+- **Wider search for a reason:** restatement, revised, reclassified, correction, material weakness, misstatement and error are now all searched for in both filings before a flag can be real.
+- **Every flag is judged twice.** The second judging is by separate copies of Claude that get the sheet, the quotes and the rules, but not the first labels, in another order. They are the
+  same model as the first judge, so agreement shows that the rules were applied steadily, not that the labels are right.
+- **If the two disagree, the flag is can't tell,** which counts as a false alarm. How often they disagree is reported.
+- **10 random flags go to the project owner with their links before any score is counted or shown.** They are drawn by the results' own fingerprint from checks-v3's flags,
+  and from the other versions only if v3 has fewer than 10.
+- **Wrong individual flags stand beside the false alarms by filing wherever either one appears.**
+
+**Log of the held-out run, 2026-12-24.** Written while it was running, before any flag had been judged or any score counted.
+
+- **Two filings can't be read by the checks:** ProShares Trust II and Quest Patent Research, both from the corrected set. All three versions stopped with "IndexError: list index out of range".
+  The run went on with the other filings. Nothing is fixed or replaced, because the checks are frozen. Both count as "couldn't run", never as "not flagged", and are named in the results.
+- **The judges' instructions came after the start.** The run began at 7:46 AM. `phase3/judge-brief.md` was first committed at about 7:51 (48ce7b7), and its section "Unclear cases" at about 7:55 (83b457b),
+  after a trial on tuning flags. By then the first version of the checks had saved held-out results, but nobody had looked at them. The file isn't in the run's fingerprint. The rules above and the
+  scoring code were locked before the start and haven't changed.
+- **Planned pause:** 8:30 to 9:32 AM for the forecaster. The run continued by itself from its saved filings.
+- **AI answers were seen early:** while checking progress, Claude saw the AI-only version's results for the first 12 filings in the run's log. They aren't flags to judge, and nothing was changed or counted.
+- **The section "Unclear cases" stays.** The project owner was told that it was written after the start and left the choice to Claude. Claude kept it, because it comes only from tuning flags and settles
+  cases that both rounds of trial judges found unclear. Both rounds of held-out judging get `phase3/judge-brief.md` as committed in 83b457b, and it doesn't change again.
+- **2026-12-24, 2:39 PM: the PC was turned off for the day** during the AI step, with 26 of 28 AI filings saved. The run was resumed on 2026-12-25 from the saved filings, after checking that the locked
+  files and the AI engine were the same. The filing in progress continues from its last saved part. Checking on the run showed Claude more of the AI-only version's results, again without counting them.
+- **2026-12-25, 7:02 AM: the run finished** with every step complete, and its fingerprint was committed (edc7ef7) before the judging sheet was made.
+- **Judging:** 341 flags from the three versions together. Code marked 2 as can't tell, because a number isn't on a page. 32 subagents judged the other 339, 16 in each round, all with the same text.
+  Neither round saw the other's labels. One judge in the first round cut long search hits for ONE Gas at 380 characters, so the ends of a few went unread. Each round was committed before the two were combined.
+- **Claude has seen the judges' own reports,** which count labels by company. No score was counted before the project owner got the 10 random flags in `phase3/heldout-check-10.md`.
+
+## Held-out results, 2026-12-25
+
+The full tables are in `phase3/heldout-results.md`, and every flag with its quotes and both labels is in `phase3/heldout-flags.md`. The sample takes equal numbers from each industry and size, so it
+doesn't represent the average public company. Not an audit opinion or investment advice.
+
+**Can it catch real errors without raising false alarms on filings with no known corrections? It catches most planted errors, but it raises too many false alarms.**
+
+| 108 filings with no known corrections | checks-v1 | checks-v2 | checks-v3 (main) |
+|---|---|---|---|
+| Filings flagged | 44 (40.7%) | 30 (27.8%) | 28 (25.9%) |
+| **False alarms by filing** | 37 (34.3%) | 24 (22.2%) | **22 (20.4%, range 14.8% to 25.9%)** |
+| **Wrong individual flags** | 299 of 324 (92.3%) | 88 of 95 (92.6%) | **100 of 108 (92.6%, range 83.6% to 97.4%)** |
+| Real flags: contradict each other / changed with no note found | 0 / 25 | 1 / 6 | 2 / 6 |
+| Planted errors caught, all lines | 1,876 of 2,087 (89.9%) | 1,903 (91.2%) | 1,903 (91.2%) |
+| Planted errors caught, lines the checks are meant to cover | 1,869 of 2,032 (92%) | 1,896 (93.3%) | 1,896 (93.3%) |
+
+- **Much worse than on the tuning filings.** There v3 had false alarms in 0 of 72 filings and 23 of 40 wrong individual flags. The fixes made while tuning fitted those filings better than new ones.
+  The held-out numbers are the ones to quote.
+- **Where v3's wrong flags come from:** 88 of the 100 are from check 5, which compares with last year's filing, and 12 from checks 1 to 4. One company, Purple Innovation, has 32 of them.
+- **v3 also dropped flags that were labelled real:** v1 had 25 and v3 has 8. 18 of the 19 that v3 no longer raises are DigitalOcean's.
+- **The two judgings disagreed on 2 of 339 flags (0.6%).** Those two count as can't tell. All judges are the same AI model, so this doesn't show that the labels are right. The project owner was given
+  10 random flags to check and asked for the scores without reporting labels of their own. Both judges had called all 10 our mistake.
+
+| Other versions | Unchanged filings flagged, before any judging | Planted errors caught, all lines |
+|---|---|---|
+| checks-v3, same errors as DQC | 28 of 108 | 644 of 708 (91%) |
+| DQC, number rules | 43 of 108 | 606 of 708 (85.6%), with some luck: two fair ways of running it caught 39 and 35 of 54 on tuning copies |
+| v3 and DQC number rules together | 54 of 108 | 662 of 708 (93.5%) |
+| AI only | 22 of 28 | 13 of 55 (23.6%) |
+
+DQC's and the AI's flags weren't judged one by one, so they have no false-alarm rate, by filing or by flag.
+
+- **Filings with real corrections:** only 4 count as a real correction of the kind the checks test. v3 caught 2 of them (50%, range 6.8% to 93.2%). It flagged a third only through check 5, which isn't a catch,
+  and couldn't read the fourth. Four filings say little either way.
+- **ProShares Trust II and Quest Patent Research couldn't be read** by any version of the checks.
+- **The held-out set is used up.** If the checks change because of these results, they need new filings for a fair test.
+
+**2026-12-25: the project owner approved Phase 3** with these results. The checks stay as they are in checks-v3 until the owner decides what comes next.

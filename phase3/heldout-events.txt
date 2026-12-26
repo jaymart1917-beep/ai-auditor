@@ -1,0 +1,4 @@
+2026-12-24 07:46:24  Starting or continuing. Saved so far: 0 bytes
+2026-12-24 14:39:22  Stopped with code 1: 2/8 Riley Exploration Permian, Inc.: unchanged: C7, 0.5%: Missed, 1%: Missed / 3/8 CORVEL CORP: unchanged: C10, 5%: Missed, 20%: Missed / 4/8 APPLIED MATERIALS INC /DE: unchanged: B12, swapped digits: Missed, wrong sign: Missed / 5/8 DYNEX CAPITAL INC: unchanged: B25, wrong year: Missed, 0.5%: Couldn't check / 6/8 CHEGG, INC: unchanged: C22, 1%: Missed, 5%: Missed / STOPPED in ai. Finished filings are saved. Start `run` again to continue
+2026-12-25 00:36:30  Starting or continuing. Saved so far: 7,212,902 bytes
+2026-12-25 07:02:41  The run is finished. heldout-fingerprint.json has to be committed before any flag is judged

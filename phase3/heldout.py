@@ -82,7 +82,7 @@ HOURS = 96  # the longest a step may take, with its pauses
 DQC_YEARS = (2023, 2024, 2025, 2026)  # every edition the rules have, because a corrected filing can be newer than 2024
 PAUSED = 75  # a step's exit code when it stopped for the forecast
 # Everything the run uses. A test checks that no phase3 module is left out.
-CODE = ("__init__", "ai", "ai_heldout", "ai_retry", "choose", "dqc_tune", "draw", "filing_list", "filings", "frozen", "groups", "heldout", "heldout_files", "heldout_steps",
+CODE = ("__init__", "ai", "ai_heldout", "ai_retry", "choose", "dqc_score", "dqc_tune", "draw", "false_alarms", "filing_list", "filings", "frozen", "groups", "heldout", "heldout_files", "heldout_judge", "heldout_score", "heldout_steps", "heldout_watch",
         "plant", "tune", "turns")
 LISTS = ("ai-heldout.csv", "ai-setup.json", "companies.csv", "corrected.csv", "dqc-number-rules.csv", "frozen.json", "labels.csv")
 
@@ -199,6 +199,14 @@ def begin(records: Path, out: Path, filings: dict[str, list[str]], engine, dry: 
     save(run, record)
     print(f"Started at commit {record['commit'][:7]}", flush=True)
     return record
+
+
+def same_since_start(records: Path = HERE) -> None:
+    """The judging and the scoring were locked with everything else when the run started."""
+    if not (records / STARTED).exists():
+        raise SystemExit("REFUSED: the held-out run hasn't been started")
+    if changed := differences(read(records / STARTED)["fingerprints"], fingerprints()):
+        raise SystemExit("REFUSED: changed since the run started: " + ", ".join(changed))
 
 
 def expected(record: dict, step: str) -> list[str]:

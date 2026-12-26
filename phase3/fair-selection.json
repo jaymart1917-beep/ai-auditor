@@ -1,0 +1,34 @@
+{
+ "drawn": {
+  "already used or excluded": 268,
+  "no 10-K with inline XBRL filed in the 2024 window": 462,
+  "no size on file": 655,
+  "not an operating company, or no industry code": 2901,
+  "eligible": 3541,
+  "no 10-K for the year before": 98
+ },
+ "compared": {
+  "a key number was reported differently later": 137,
+  "picked": 180,
+  "tied to a company already used or picked": 3,
+  "net income or total assets can't be compared": 12,
+  "8-K Item 4.02 filed later": 11
+ },
+ "tied": [
+  "Zoetis Inc. is skipped: a filing in common with PFIZER INC",
+  "Madison Square Garden Entertainment Corp. is skipped: a filing in common with Townsquare Media, Inc.",
+  "BLOOMIA HOLDINGS, INC. is skipped: a filing in common with AIR T INC"
+ ],
+ "notes": [
+  "Utilities, Accelerated: filled with Stabilis Solutions, Inc. (size Small)",
+  "Utilities, Accelerated: filled with GridAI Power Corp. (size Small)",
+  "Utilities, Accelerated: filled with PPL Corp (size Large)",
+  "Utilities, Accelerated: filled with NextDecade Corp (size Large)",
+  "Insurance, Small: filled with SAFETY INSURANCE GROUP INC (size Large)",
+  "Insurance, Small: filled with Essent Group Ltd. (size Large)",
+  "Insurance, Small: filled with LINCOLN NATIONAL CORP (size Large)",
+  "Insurance, Small: filled with MARSH & MCLENNAN COMPANIES, INC. (size Large)",
+  "Insurance, Small: filled with Kinsale Capital Group, Inc. (size Large)"
+ ],
+ "companies": 180
+}
