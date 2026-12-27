@@ -22,6 +22,8 @@ from app import __main__ as start
 from app import ai, job as jobs, report as pages, server as servers
 from app.job import MESSAGES, Job, code_for, message
 from app.server import Server
+from app.store import Store
+from app import glance
 from auditor.checks import CANT, PASS, REVIEW
 from auditor.download import COMPANIES
 from auditor.edgar import ROOT, Edgar, EdgarError
@@ -117,8 +119,8 @@ class Page(HTMLParser):
 def check_safe(html):
     page = Page(html)
     assert page.tags <= {"header", "p", "h1", "h2", "h3", "ul", "ol", "li", "a", "nav", "section", "details", "summary", "div", "span", "dl", "dt",
-                         "dd", "blockquote", "table", "thead", "tbody", "tr", "th", "td", "strong", "br", "footer", "button"}
-    assert page.attrs <= {"class", "tabindex", "href", "target", "rel", "title", "id", "aria-label", "role", "scope", "open", "type"}
+                         "dd", "blockquote", "table", "thead", "tbody", "tr", "th", "td", "strong", "br", "footer", "button", "input"}
+    assert page.attrs <= {"class", "tabindex", "href", "target", "rel", "title", "id", "aria-label", "role", "scope", "open", "type", "aria-hidden", "data-grow", "data-tall", "placeholder", "hidden"}
     assert page.links and all(u.startswith(("https://www.sec.gov/", "#")) for u in page.links)
     assert not re.search(r"(?i)fraud|\bclean\b", page.text)
     assert "Not an audit opinion or investment advice." in page.text
@@ -266,7 +268,8 @@ def test_the_loading_steps_on_the_page_are_the_real_ones():
 
 def test_text_and_background_colors_have_enough_contrast():
     css = (servers.STATIC / "app.css").read_text(encoding="utf-8")
-    c = dict(re.findall(r"--([\w-]+):(#\w+)", re.search(r":root\{(.*?)\}", css, re.S)[1]))
+    dark, light = (dict(re.findall(r"--([\w-]+):(#\w+)", part)) for part in re.findall(r"(?m)^:root(?:\[data-theme=light\])?\{(.*?)\}", css, re.S))
+    assert set(dark) == set(light)
 
     def bright(c):
         c = c if len(c) == 7 else "#" + "".join(x * 2 for x in c[1:])
@@ -277,9 +280,11 @@ def test_text_and_background_colors_have_enough_contrast():
         a, b = sorted((bright(a), bright(b)), reverse=True)
         return (a + 0.05) / (b + 0.05)
 
-    for text in ("ink", "soft", "accent", "review"):
-        assert min(contrast(c[text], c["bg"]), contrast(c[text], c["sheet"])) >= 4.5, text
-    assert contrast(c["on-accent"], c["accent"]) >= 4.5 and contrast(c["review"], c["review-bg"]) >= 4.5
+    for c in (dark, light):
+        for text in ("ink", "soft", "accent", "review"):
+            assert min(contrast(c[text], c[back]) for back in ("bg", "sheet", "raised")) >= 4.5, text
+        assert min(contrast(c["on-accent"], c["accent"]), contrast(c["on-accent"], c["hover"]), contrast(c["review"], c["review-bg"])) >= 4.5
+        assert bright(c["bg"]) < 0.85 and bright(c["sheet"]) < 0.95  # never a bright white screen
 
 
 def test_nothing_on_the_loading_screen_can_move():
@@ -327,6 +332,98 @@ def test_every_saved_company(ticker):
     documents = b"".join([*report.package.documents.values(), *last_year.package.documents.values()])
     for url in dict.fromkeys(u.split("#")[1] for u in printed if ":~:" not in u):
         assert f'id="{url}"'.encode() in documents  # each link lands on a real number
+
+
+def test_the_bar_and_counts_match_the_checks():
+    job = Job("DUK", offline=True)
+    job.run()
+    count = pages.tally(job.parts[2])
+    top = job.html.split("</header>")[0]
+    shown = {name: int(n.replace(",", "")) for name, n in re.findall(r"<dt>([^<]+)</dt><dd>([\d,]+)</dd>", top)}
+    assert shown == {"Match": count[PASS], "Explained": 24, "Explained by math only": 1, "Worth a look": 0}
+    assert count[CANT] == 0  # an outcome that never happened is left out
+    assert sum(map(int, re.findall(r'data-grow="(\d+)"', top))) == sum(count.values())
+
+
+def test_key_figures_are_the_filings_own_and_linked():
+    job = Job("KO", offline=True)
+    job.run()
+    report = job.parts[0]
+    for f in glance.figures(report):
+        assert any(cell is f.facts[0] for st in report.statements for row in st.rows for cell in row.cells)
+        assert [x.context.end.year for x in f.facts] == sorted({x.context.end.year for x in f.facts}, reverse=True)
+    part = job.html[job.html.index('id="glance"'):job.html.index('id="checks"')]
+    assert part.count('class="big"><a href="https://www.sec.gov/') == part.count('class="big"') == 4
+
+
+@pytest.mark.parametrize("values,text", [((110, 100), "Up 10.0% from the year before"), ((90, 100), "Down 10.0% from the year before"), ((100, 100), "About the same as the year before"),
+                                         ((5, -5), "−$5 the year before"), ((-5, 5), "$5 the year before"), ((5, 0), "$0 the year before"), ((5,), "")])
+def test_change_from_the_year_before(values, text):
+    assert glance.change([D(v) for v in values]) == text
+
+
+def test_rounded_amounts():
+    assert [glance.short(D(v)) for v in ("47123456789", "-2600000", "999999", "1300000000000")] == ["$47.1 billion", "−$2.6 million", "$999,999", "$1.3 trillion"]
+
+
+# --- finding a company, recent checks and the theme ---
+LISTED = [("AAPL", "Apple Inc."), ("F", "FORD MOTOR CO"), ("BRK-B", "BERKSHIRE HATHAWAY INC"), ("BRK-A", "BERKSHIRE HATHAWAY INC"), ("JPM", "JPMORGAN CHASE & CO"),
+          ("APLE", "Apple Hospitality REIT"), ("FORD", "Forward Industries"), ("MCD", "MCDONALDS CORP")]
+
+
+@pytest.mark.parametrize("text,first", [("apple", "AAPL"), ("aple", "APLE"), ("ford", "FORD"), ("ford motor", "F"), ("brk.a", "BRK-A"), ("berkshire", "BRK-B"),
+                                        ("jp morgan", "JPM"), ("McDonald's", "MCD"), ("chase", "JPM")])
+def test_a_company_is_found_by_name_or_ticker(text, first):
+    assert jobs.search(LISTED, text)[0]["ticker"] == first
+
+
+def test_search_leaves_out_repeats_and_nonsense():
+    assert len(jobs.search(LISTED, "berkshire")) == 1 and jobs.search(LISTED, "zzz") == jobs.search(LISTED, "  ") == jobs.search(LISTED, "<>") == []
+
+
+def test_search_offers_only_saved_companies_offline():
+    with running() as s:
+        assert [c["ticker"] for c in send(s, "/api/search?q=coca%20cola")[1]["found"]] == ["KO"]
+        assert send(s, "/api/search?q=tesla")[1]["found"] == [] and send(s, "/api/search")[1]["found"] == []
+        assert send(s, "/api/search?q=ko", token="wrong")[0] == 403
+
+
+def test_search_without_the_list_just_finds_nothing(online):
+    with online(Sec(error=requests.ConnectionError())) as s:
+        assert send(s, "/api/search?q=apple")[1]["found"] == []
+    online.config.unlink()
+    with online(sec := Sec(), saved=False) as s:
+        assert send(s, "/api/search?q=apple")[1]["found"] == [] and not sec.asked
+
+
+def test_theme_and_recent_checks_are_remembered(tmp_path):
+    file = tmp_path / "x" / "app.json"
+    with running(store=file) as s:
+        assert 'data-theme="dark"' in send(s, "/")[1]
+        assert send(s, "/api/theme", {"theme": "light"})[0] == 200 and send(s, "/api/theme", {"theme": '"><script>'})[0] == 400
+        finish(s, "KO")
+        finish(s, "NOPE")
+    with running(store=file) as s:
+        assert 'data-theme="light"' in send(s, "/")[1]
+        assert send(s, "/api/state")[1]["recent"] == [{"ticker": "KO", "company": "COCA COLA CO", "period": "December 31, 2025", "result": "Nothing stands out", "look": False}]
+        send(s, "/api/forget", {})
+        assert send(s, "/api/state")[1]["recent"] == []
+    assert "@" not in file.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("text", ["", "[]", "{", '{"theme": 5, "recent": [1]}', '{"recent": 3}'])
+def test_a_damaged_memory_file_is_ignored(tmp_path, text):
+    file = tmp_path / "app.json"
+    file.write_text(text, encoding="utf-8")
+    store = Store(file)
+    assert store.theme == "dark" and store.recent == []
+
+
+def test_only_the_newest_companies_are_kept():
+    store = Store()
+    for n in range(12):
+        store.add({"ticker": f"T{n % 10}"})
+    assert [r["ticker"] for r in store.recent] == ["T1", "T0", "T9", "T8", "T7", "T6"]
 
 
 def test_math_only_is_shown_apart_from_explained():

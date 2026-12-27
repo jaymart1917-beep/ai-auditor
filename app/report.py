@@ -13,6 +13,8 @@ from auditor.statements import NAMES, Report, Statement
 from auditor.xbrl import Fact, precision
 from explain.words import digits, printed_text
 
+from . import glance
+
 SEC = "https://www.sec.gov/"
 MATH = f"{EXPLAINED}: {MATH_ONLY}"
 STYLE = {PASS: "pass", EXPLAINED: "explained", MATH: "math", REVIEW: "review", CANT: "cant"}
@@ -41,6 +43,16 @@ ABOUT = {
 }
 SIMPLE = {1: "What it owns and what it owes", 4: "Cash at year end"}  # plainer titles for flags from these checks
 STATEMENTS = {"balance": "What the company owns and owes", "income": "What it earned and spent", "cashflow": "Cash that came in and went out"}
+WORDS = (
+    ("10-K", "The report a public company must file with the SEC, its regulator, every year."),
+    ("Balance sheet", "What the company owns and owes on one day."),
+    ("Assets", "What the company owns, such as cash, buildings and money that customers owe it."),
+    ("Liabilities", "What the company owes, such as loans and unpaid bills."),
+    ("Equity", "What is left for the owners after the debts."),
+    ("Net income", "The profit or loss after all costs and taxes."),
+    ("Cash flow", "Cash that came in and went out during the year. It isn\u2019t the same as profit."),
+    ("Ticker", "The short code a company\u2019s stock trades under, such as KO."),
+)
 LAST_YEAR = "Last year's filing"  # how check 5 names the number it compares with
 MINUS = "\u2212"
 FEW = 5  # longer lists start partly folded, so the page stays short
@@ -141,7 +153,6 @@ def flags(results: list[Result]) -> list[tuple[int, Test]]:
     return sorted(found, key=lambda x: order.index(x[1].shown))
 
 
-
 def tally(results: list[Result]) -> Counter:
     return Counter(t.shown for r in results for t in r.tests)
 
@@ -155,6 +166,30 @@ def summary(results: list[Result]) -> str:
     if look:
         return f"{look:,} of the {many(done, 'number')} we checked {'is' if look == 1 else 'are'} worth a look."
     return f"Nothing stands out: the {many(done, 'number')} we checked {'agrees or is' if done == 1 else 'agree or are'} explained."
+
+
+def _meter(results: list[Result]) -> str:
+    """The outcomes as a bar and a count for each. Math only is always counted apart."""
+    count = tally(results)
+    parts = [(PASS, "Match"), (EXPLAINED, "Explained"), (MATH, "Explained by math only"), (REVIEW, "Worth a look"), (CANT, "Couldn\u2019t check")]
+    parts = [(STYLE[k], name, count[k]) for k, name in parts if count[k] or k in (PASS, REVIEW)]
+    bar = "".join(f'<span class="{style}" data-grow="{n}"></span>' for style, _, n in parts if n)
+    return (f'<div class="meter" aria-hidden="true">{bar}</div><dl class="counts">'
+            + "".join(f'<div class="{style}"><dt>{name}</dt><dd>{n:,}</dd></div>' for style, name, n in parts) + "</dl>")
+
+
+def _glance(report: Report) -> str:
+    cards = ""
+    for f in glance.figures(report):
+        f.facts = [exact(report, x) for x in f.facts]
+        bars = ""
+        if len(f.facts) > 1 and min(f.values) >= 0 < max(f.values):
+            bars = '<div class="bars" aria-hidden="true">' + "".join(
+                f'<span><span class="bar" data-tall="{round(100 * x.value / max(f.values))}"></span>{x.context.end.year}</span>' for x in reversed(f.facts)) + "</div>"
+        cards += (f'<div class="card"><p class="what">{f.name}</p><p class="big">{link(report.link(f.facts[0]), glance.short(f.facts[0].value), "Open this number in the filing")}</p>'
+                  f'<p class="small">{glance.change(f.values)}</p>{bars}<p class="small line">In the report: {escape(plain(f.line))}</p></div>')
+    return (f'<section id="glance" tabindex="-1"><h2>The company at a glance</h2><p class="small">Rounded. The exact numbers are in the statements below.</p>'
+            f'<div class="cards">{cards}</div></section>') if cards else ""
 
 
 def label(shown: str) -> str:
@@ -355,7 +390,8 @@ def _statement(st: Statement, report: Report, review: set[int]) -> str:
     key = " Shaded numbers are worth a look." if any(id(c) in review for row in st.rows for c in row.cells if c) else ""
     view = f" {link(st.sec_view, 'See the SEC’s own version')}" if st.sec_view else ""
     return (f'<details class="fold" id="{st.kind}"><summary>{NAMES[st.kind]}<span class="outcome">{STATEMENTS[st.kind]}</span></summary><div class="inside">'
-            f'<p class="small">{units_text(st, zeros)}. Click any blue number to see it in the report.{key}{view}</p><div class="wide" tabindex="0" role="region" aria-label="{NAMES[st.kind]}">'
+            f'<p class="small">{units_text(st, zeros)}. Click any blue number to see it in the report.{key}{view}</p><input class="find" type="search" placeholder="Find a line, such as cash" aria-label="Find a line in the {NAMES[st.kind].lower()}">'
+            f'<p class="small none" hidden>No line has that in its name.</p><div class="wide" tabindex="0" role="region" aria-label="{NAMES[st.kind]}">'
             f'<table class="statement"><thead><tr><th scope="col"><span class="unseen">Line</span></th>{head}</tr></thead><tbody>{rows}</tbody></table></div></div></details>')
 
 
@@ -372,10 +408,13 @@ def page(report: Report, last_year: Report | None, results: list[Result], entrie
     return f"""<header class="top"><h1 tabindex="-1">{escape(f.company)}</h1>
 <p class="small">Yearly report ({escape(f.form)}) for the year ended {escape(day(f.period))}</p>
 <p class="summary">{escape(summary(results))}</p>
+{_meter(results)}
 <ul class="links"><li>{link(f.doc_url, "Open the report")}</li>{earlier}</ul>
 {f'<p class="notice">{escape(notice)}</p>' if notice else ""}</header>
 {_flags(results, entries, report, last_year, offer_ai)}
+{_glance(report)}
 {_checks(results, report, last_year)}
 <section id="numbers" tabindex="-1"><h2>The numbers</h2>{"".join(_statement(s, report, review) for s in report.statements)}</section>
+<section id="words" tabindex="-1"><details class="fold"><summary>What do these words mean?</summary><dl class="inside words">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in WORDS)}</dl></details></section>
 <footer class="small"><p>We only test whether numbers agree with each other. That doesn\u2019t prove a report is right, and a flag doesn\u2019t prove a problem.</p>
 <p>Not an audit opinion or investment advice.</p></footer>"""

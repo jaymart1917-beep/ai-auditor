@@ -43,7 +43,8 @@ def main(args: list[str] | None = None) -> int:
     choice = ap.parse_args(args)
     try:
         from .server import Server  # here, so that a missing package is reported too
-        server = Server(offline=choice.offline)
+        from auditor.edgar import DATA
+        server = Server(offline=choice.offline, store=DATA / "app.json")
     except ImportError as e:
         tell(f"AI Auditor couldn't start, because a part it needs is missing ({e.name}).")
         return 1

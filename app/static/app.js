@@ -20,7 +20,7 @@ if (location.hash.startsWith("#t=")) {
 
 let run = 0; // goes up with every new request, so answers to an older one are ignored
 let ticker = "";
-let state = { offline: false, needs_contact: false, saved: [] };
+let state = { offline: false, needs_contact: false, saved: [], recent: [] };
 
 async function api(path, body) {
   const options = { headers: { "X-Token": token } };
@@ -42,7 +42,10 @@ async function api(path, body) {
 
 function show(name) {
   for (const s of SCREENS) $(s).hidden = s !== name;
-  $("bar").hidden = name !== "report";
+  const report = name === "report";
+  $("again").hidden = $("jump").hidden = $("print").hidden = !report;
+  for (const b of $("jump").children) b.hidden = !report || !$(b.dataset.go)?.childElementCount;
+  closeFound();
   scrollTo({ top: 0, behavior: "instant" });
   const target = name === "home" ? $("ticker") : name === "contact" ? $("email") : $(name).querySelector("h1");
   if (target) target.focus({ preventScroll: true });
@@ -53,6 +56,68 @@ function home() {
   document.title = "AI Auditor";
   show("home");
   $("ticker").select();
+  api("/api/state").then((fresh) => { state = fresh; drawRecent(); }).catch(() => {});
+}
+
+function drawRecent() {
+  $("recent-list").replaceChildren(...state.recent.map((r) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "quiet";
+    for (const [name, text] of [["name", r.company], ["when", `${r.ticker}, year ended ${r.period}`], [r.look ? "result look" : "result", r.result]]) {
+      const part = document.createElement("span");
+      part.className = name;
+      part.textContent = text;
+      button.append(part);
+    }
+    button.addEventListener("click", () => check(r.ticker));
+    const item = document.createElement("li");
+    item.append(button);
+    return item;
+  }));
+  $("recent").hidden = !state.recent.length;
+}
+
+// --- finding a company by name ---
+let found = [];
+let picked = -1; // the highlighted row, which is what Enter checks
+let search = 0;
+
+function closeFound() {
+  search++;
+  $("found").hidden = true;
+  $("ticker").setAttribute("aria-expanded", "false");
+  $("ticker").removeAttribute("aria-activedescendant");
+}
+
+function pick(i) {
+  picked = i;
+  [...$("found").children].forEach((li, n) => li.setAttribute("aria-selected", String(n === i)));
+  if (i >= 0) $("ticker").setAttribute("aria-activedescendant", `found-${i}`);
+}
+
+async function lookUp() {
+  const mine = ++search;
+  const text = $("ticker").value.trim();
+  const reply = text ? await api(`/api/search?q=${encodeURIComponent(text)}`).catch(() => ({ found: [] })) : { found: [] };
+  if (mine !== search) return false;
+  found = reply.found;
+  $("found").replaceChildren(...found.map((c, i) => {
+    const li = document.createElement("li");
+    li.id = `found-${i}`;
+    li.setAttribute("role", "option");
+    const code = document.createElement("strong");
+    code.textContent = c.ticker;
+    const name = document.createElement("span");
+    name.textContent = c.company;
+    li.append(code, name);
+    li.addEventListener("pointerdown", (e) => { e.preventDefault(); check(c.ticker); });
+    return li;
+  }));
+  $("found").hidden = !found.length;
+  $("ticker").setAttribute("aria-expanded", String(found.length > 0));
+  pick(found.length ? 0 : -1);
+  return true;
 }
 
 function fail(error) {
@@ -107,11 +172,35 @@ async function check(wanted) {
     if (mine !== run) return;
     // This HTML is built by app/report.py, which escapes everything that comes from a filing.
     $("report").innerHTML = report.html;
+    drawBars();
     document.title = `${ticker} - AI Auditor`;
     show("report");
   } catch (error) {
     if (mine === run) fail(error);
   }
+}
+
+// The security policy blocks sizes written in the HTML, so they are set here.
+function drawBars() {
+  for (const e of $("report").querySelectorAll("[data-grow]")) e.style.flexGrow = e.dataset.grow;
+  for (const e of $("report").querySelectorAll("[data-tall]")) e.style.height = `${e.dataset.tall * 0.035}rem`;
+}
+
+// Shows only the lines of a statement with the typed text in their name.
+function findLine(box) {
+  const text = box.value.trim().toLowerCase();
+  const part = box.closest(".inside");
+  let any = false;
+  for (const row of part.querySelectorAll("tbody tr")) {
+    row.hidden = Boolean(text) && !(row.querySelector("td a") && row.cells[0].textContent.toLowerCase().includes(text));
+    any ||= !row.hidden;
+  }
+  part.querySelector(".none").hidden = any;
+}
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $("theme").textContent = theme === "dark" ? "Light mode" : "Dark mode";
 }
 
 async function askAI() {
@@ -164,7 +253,47 @@ async function stayOpen() {
   $("lost").hidden = false;
 }
 
-$("ticker-form").addEventListener("submit", (e) => { e.preventDefault(); check($("ticker").value); });
+$("ticker-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = $("ticker").value;
+  if ($("found").hidden && !(await lookUp())) return; // Enter came before the list did
+  check(found[picked]?.ticker || text);
+});
+let typing;
+$("ticker").addEventListener("input", () => { clearTimeout(typing); closeFound(); typing = setTimeout(lookUp, 120); });
+$("ticker").addEventListener("blur", () => { clearTimeout(typing); closeFound(); });
+$("ticker").addEventListener("keydown", (e) => {
+  if ($("found").hidden) return;
+  if (e.key === "Escape") closeFound();
+  if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+  e.preventDefault();
+  pick((picked + (e.key === "ArrowDown" ? 1 : -1) + found.length) % found.length);
+});
+$("forget").addEventListener("click", async () => {
+  try {
+    await api("/api/forget", {});
+    state.recent = [];
+    drawRecent();
+    $("ticker").focus();
+  } catch (error) { fail(error); }
+});
+$("theme").addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(theme);
+  api("/api/theme", { theme }).catch(() => {});
+});
+$("print").addEventListener("click", () => print());
+$("jump").addEventListener("click", (e) => {
+  const part = e.target.dataset.go && $(e.target.dataset.go);
+  if (!part) return;
+  part.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+  part.focus({ preventScroll: true });
+});
+// On paper, every flag is open.
+let shut = [];
+addEventListener("beforeprint", () => { shut = [...$("report").querySelectorAll("#flags details:not([open])")]; for (const d of shut) d.open = true; });
+addEventListener("afterprint", () => { for (const d of shut) d.open = false; });
+$("report").addEventListener("input", (e) => { if (e.target.classList.contains("find")) findLine(e.target); });
 $("retry").addEventListener("click", () => check(ticker));
 $("back").addEventListener("click", home);
 $("again").addEventListener("click", home);
@@ -184,6 +313,7 @@ $("contact-form").addEventListener("submit", async (e) => {
 });
 
 (async function start() {
+  setTheme(document.documentElement.dataset.theme);
   try {
     state = await api("/api/state");
   } catch (error) {
@@ -201,6 +331,7 @@ $("contact-form").addEventListener("submit", async (e) => {
     item.append(button);
     $("saved-list").append(item);
   }
+  drawRecent();
   if (state.offline) $("saved-title").textContent = "Saved on this PC";
   $("saved").hidden = !state.saved.length;
   if (state.needs_contact) show("contact");

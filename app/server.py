@@ -11,13 +11,14 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from auditor.download import COMPANIES
 from auditor.edgar import CONFIG, save_contact
 
 from . import ai
-from .job import Job, Problem, contact, message
+from .job import Job, Problem, company_list, contact, message, search
+from .store import Store
 
 STATIC = Path(__file__).parent / "static"
 FILES = {"/": ("index.html", "text/html"), "/app.css": ("app.css", "text/css"), "/app.js": ("app.js", "text/javascript"),
@@ -35,7 +36,8 @@ class Server(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = False  # on Windows, reuse would let another program take over the port
 
-    def __init__(self, offline: bool = False, config: Path = CONFIG, session=None, model=ai.model):
+    def __init__(self, offline: bool = False, config: Path = CONFIG, session=None, model=ai.model, store: Path | None = None):
+        self.store, self.companies = Store(store), []
         self.offline, self.config, self.session, self.model = offline, config, session, model
         self.token = secrets.token_urlsafe(32)
         self.job: Job | None = None
@@ -91,11 +93,20 @@ class Server(ThreadingHTTPServer):
 
         threading.Thread(target=watch, daemon=True).start()
 
+    def find(self, text: str) -> list[dict]:
+        """Companies whose name or ticker fits. Without the SEC's list there are no suggestions, and typing a ticker still works."""
+        try:
+            with Job.turn:
+                self.companies = self.companies or company_list(self.config, self.offline, self.session)
+            return search(self.companies, text)
+        except Exception:
+            return []
+
     def new_job(self, ticker: str) -> Job:
         with self.lock:
             if self.job:
                 self.job.stopped = True
-            self.job = Job(ticker, self.config, self.offline, self.session, self.model)
+            self.job = Job(ticker, self.config, self.offline, self.session, self.model, self.store.add)
         return self.job.start()
 
 
@@ -136,12 +147,18 @@ class Handler(BaseHTTPRequestHandler):
             return self.refuse(403, "It didn't come from this app.")
         if path in FILES:
             name, kind = FILES[path]
-            return self.reply(200, (STATIC / name).read_bytes(), kind)
+            data = (STATIC / name).read_bytes()
+            if name == "index.html":  # the right colors from the first moment, without a flash
+                data = data.replace(b'data-theme="dark"', f'data-theme="{self.server.store.theme}"'.encode())
+            return self.reply(200, data, kind)
         if not self.has_token():
             return self.refuse(403, "The app's token is missing or wrong.")
         job = self.server.job
         if path == "/api/state":
             return self.reply(200, self.state())
+        if path == "/api/search":
+            text = parse_qs(urlsplit(self.path).query).get("q", [""])[0]
+            return self.reply(200, {"found": self.server.find(text[:60])})
         if path == "/api/window":
             return self.stay_open()
         if path == "/api/job" and job:
@@ -166,6 +183,13 @@ class Handler(BaseHTTPRequestHandler):
             if email.isascii() and save_contact(email, self.server.config):  # the SEC's request header takes plain letters only
                 return self.reply(200, {"saved": True})
             return self.refuse(400, "That doesn't look like an email address. Try again.")
+        if path == "/api/theme":
+            if self.server.store.set_theme(body.get("theme")):
+                return self.reply(200, {"saved": True})
+            return self.refuse(400, "There's no such theme.")
+        if path == "/api/forget":
+            self.server.store.clear()
+            return self.reply(200, {"recent": []})
         if path == "/api/ai" and self.server.job:
             self.server.job.start_ai()
             return self.reply(200, self.server.job.status())
@@ -190,7 +214,7 @@ class Handler(BaseHTTPRequestHandler):
             except Problem:
                 needs = True
         return {"offline": self.server.offline, "needs_contact": needs, "contact_message": message("contact"),
-                "saved": COMPANIES}
+                "saved": COMPANIES, "recent": self.server.store.recent}
 
     def stay_open(self) -> None:
         """The page keeps this one request open. When it ends, the window is gone."""

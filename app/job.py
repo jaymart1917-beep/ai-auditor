@@ -12,7 +12,7 @@ import requests
 
 from auditor.checks import Auditor
 from auditor.download import COMPANIES
-from auditor.edgar import CONFIG, Edgar, EdgarError, load_contact
+from auditor.edgar import CONFIG, DAY, Edgar, EdgarError, load_contact
 from auditor.statements import load
 
 from . import ai, report as pages
@@ -22,7 +22,7 @@ TICKER = re.compile(r"[A-Z0-9][A-Z0-9.\-]{0,9}")
 AI_BUTTON = False  # off: in the trial, most reasons the AI suggested had nothing to do with the number. Code writes the explanations
 
 MESSAGES = {
-    "bad_ticker": ("That isn't a ticker", "Type the short code a stock trades under, such as KO or BRK-B."),
+    "bad_ticker": ("We couldn't find that company", "Type a company's name and pick it from the list, or type its ticker, such as KO or BRK-B."),
     "unknown_ticker": ("Ticker not found", "The SEC's list has no company with the ticker {ticker}. Check the spelling and try again."),
     "no_internet": ("Couldn't reach the SEC", "Check your internet connection, then try again."),
     "sec_busy": ("The SEC is limiting requests", "Wait 10 minutes, then try again."),
@@ -87,17 +87,51 @@ def has_explainer() -> bool:
         return False
 
 
+def company_list(config: Path = CONFIG, offline: bool = False, session=None) -> list[tuple[str, str]]:
+    """Every ticker and company name in the SEC's list, which starts with the largest. The copy on this PC is used for a week."""
+    edgar = Edgar(offline=True) if offline else Edgar(contact(config), session=session)
+    try:
+        listed = [(str(c["ticker"]), str(c.get("title", ""))) for c in edgar.json("https://www.sec.gov/files/company_tickers.json", 7 * DAY).values()]
+    finally:
+        edgar.db.close()
+    return [c for c in listed if c[0] in COMPANIES] if offline else listed
+
+
+def search(listed: list[tuple[str, str]], text: str, most: int = 6) -> list[dict]:
+    """The exact ticker first, then names and tickers that start with the text, then names with a word that does."""
+    def simple(s):
+        return " ".join(re.findall(r"[a-z0-9]+", s.lower().replace("'", "").replace(".", "")))
+
+    code, name = text.strip().upper().replace(".", "-"), simple(text)
+    if not name:
+        return []
+    ranked = []
+    for place, (ticker, company) in enumerate(listed):
+        title = simple(company)
+        rank = 0 if ticker == code else 1 if f"{title} ".startswith(f"{name} ") else 2 if title.replace(" ", "").startswith(name.replace(" ", "")) or ticker.startswith(code) else 3 if f" {name}" in title else None
+        if rank is not None:
+            ranked.append((rank, place, ticker, company))
+    seen, out = set(), []
+    for rank, _, ticker, company in sorted(ranked):
+        if rank and company in seen:  # other share classes of a company already listed
+            continue
+        seen.add(company)
+        out.append({"ticker": ticker, "company": company, "exact": rank == 0})
+    return out[:most]
+
+
 class Job:
     """Runs in its own thread. The page asks for `status()` while it works, then for the finished report."""
     turn = threading.Lock()  # one at a time, so two reports never double the request rate the SEC sees
 
-    def __init__(self, ticker: str, config: Path = CONFIG, offline: bool = False, session=None, model=ai.model):
+    def __init__(self, ticker: str, config: Path = CONFIG, offline: bool = False, session=None, model=ai.model, done=None):
         self.id = secrets.token_hex(8)
         self.ticker = ticker.strip().upper()
         self.config, self.offline, self.session, self.model = config, offline, session, model
         self.step, self.notes, self.started, self.seconds = 0, [""] * len(STEPS), time.monotonic(), None
         self.error: dict | None = None
         self.stopped = False
+        self.done = done  # called with a short line about the finished report
         self.html = ""
         self.ai = {"state": "off", "done": 0, "total": 0, "problem": ""}
 
@@ -172,6 +206,10 @@ class Job:
                 problem = f"The explanation writer stopped ({type(e).__name__}), so the checks' own notes are shown."
         self._write(entries, problem)
         self.step = len(STEPS)
+        if self.done:
+            look = pages.tally(results)[pages.REVIEW]
+            self.done({"ticker": self.ticker, "company": report.filing.company, "period": pages.day(report.filing.period),
+                       "result": f"{look} worth a look" if look else "Nothing stands out", "look": bool(look)})
 
     def _next(self, note: str) -> None:
         if self.stopped:

@@ -10,8 +10,15 @@ and 411 of 437 individual flags (94.1%) were wrong. An AI judged those flags, an
 
 So a flag means "worth a look" and nothing more. It doesn't mean that anyone did anything wrong. Not an audit opinion or investment advice.
 
+![A report for NextEra Energy: a one-sentence summary, a bar of outcomes, and the first flags](docs/report.jpg)
+
+## Why it exists
+A 10-K holds hundreds of numbers, and many are printed more than once or add up to others. When two that should agree don't, it can be a rounding choice, a changed rule or a real mistake. Checking by hand
+takes hours. This project set out to do that step automatically, show the evidence for each finding, and measure honestly how often it is right. The measuring turned out to be the most useful part: it showed
+that an automatic checker can look convincing and still raise mostly false alarms.
+
 ## What it does
-Type a ticker. The app reads the company's newest 10-K and the one before it, runs five checks, and shows a report.
+Type a company's name or ticker. The app reads its newest 10-K and the one before it, runs five checks, and shows a report.
 
 | Check | Question |
 |---|---|
@@ -29,10 +36,21 @@ Type a ticker. The app reads the company's newest 10-K and the one before it, ru
 | Worth a look | They don't line up, and no confirmed reason was found. The test files call this "Needs review" |
 | Couldn't check | Something needed is missing. The reason is given, and nothing is guessed |
 
+The report also has:
+- **A summary in one sentence**, with a bar and a count of every outcome.
+- **The flags in plain words**, each with both numbers, the difference, and links that open the exact spot in the filing.
+- **The company at a glance:** sales, profit, cash and total assets, next to earlier years. These are for context and play no part in the checks.
+- **The three full statements**, with a box to find a line, and a list of what the words mean.
+- **Print or save as PDF.**
+
+The app also has a dark and a light mode, and lists the companies you checked last. The theme and that list are saved in `data/app.json` on your PC and go nowhere else.
+
+![The first screen: search by company name or ticker, recent checks, and what the app checks](docs/home.jpg)
+
 Code does all the math, raises every flag and writes every explanation. No AI runs in the app.
 
 ## Running it
-You need Windows, Python 3.11 and an internet connection. From this folder, once:
+You need Windows, Python 3.11 and an internet connection. Download or clone this repository. Then, in its folder, once:
 
 ```powershell
 python -m venv .venv
@@ -42,7 +60,16 @@ python -m venv .venv
 Then double-click **`AI Auditor.cmd`**. The SEC asks automated tools for a contact email, so the app asks for one the first time. It is saved in `config.local.json`, which git ignores, and is sent only to
 sec.gov. Closing the window closes the app.
 
-To run the tests: `.venv\Scripts\python -m pytest`. Some need saved filings in `data/`, which aren't in git.
+To run the tests: `.venv\Scripts\python -m pytest`. Many need saved filings in `data/`, which aren't in git, so they fail on a fresh copy.
+
+| Folder | What is in it |
+|---|---|
+| `app/` | The window, the report and the small local server |
+| `auditor/` | Downloading from the SEC, reading the filings, and the five checks |
+| `explain/` | The code that writes each explanation, and the switched-off AI |
+| `phase3/` | Both tests: the companies, planted errors, judge labels and results |
+| `extra/` | An experiment that didn't make it into the app |
+| `tests/` | Automatic tests |
 
 ## Results
 There were two tests, each run once on filings nobody had looked at. Each took equal numbers of filings from every industry and size.
