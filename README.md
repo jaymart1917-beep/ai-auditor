@@ -161,3 +161,6 @@ rewrites the results files without the "AI-judged only" notices, which were adde
 - Filings: SEC EDGAR.
 - [Arelle](https://arelle.org) and Xule (Apache 2.0), and the [DQC rules](https://xbrl.us/dqc) by XBRL US, under their own terms and run unmodified. Used in the tests, not in the app.
 - The AI in the experiments was Qwen3-8B, run in LM Studio.
+
+## License
+[MIT](LICENSE). Text quoted from the filings belongs to the companies that filed it.
