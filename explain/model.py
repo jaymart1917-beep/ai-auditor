@@ -1,4 +1,7 @@
-"""The local model in LM Studio, for explanations. It takes turns with the daily forecast by the rules in phase3/turns.py.
+"""The local model in LM Studio, for explanations. It never runs beside another program's model.
+
+phase3/turns.py still checks for the deleted AI Forecaster, so its check() and model() aren't used here. That file stays as it is,
+because it is part of the finished tests' fingerprints.
 
     with local_model() as ask:
         explain_report(report, last_year, results, ask)
@@ -20,7 +23,6 @@ SCHEMA = {"type": "json_schema", "json_schema": {"name": "reason", "strict": Tru
 
 def quick(name: str, prompt: str) -> str:
     """One short answer without the thinking mode, which hit its limit in every Phase 3 run."""
-    turns.check()  # before every call, because the forecast may have started since the last one
     r = requests.post(URL, timeout=300, json={
         "model": name, "temperature": 0, "seed": 1, "max_tokens": ANSWER, "response_format": SCHEMA,
         "messages": [{"role": "user", "content": prompt + " /no_think"}]})
@@ -30,6 +32,8 @@ def quick(name: str, prompt: str) -> str:
 
 @contextmanager
 def local_model():
-    """Loads our own copy of the model, and unloads only that copy afterwards. Raises turns.Yield if the PC is needed elsewhere."""
-    with turns.model() as name:
+    """Loads our own copy of the model, and unloads only that copy afterwards. Raises turns.Yield if another program has a model loaded."""
+    if turns.loaded():
+        raise turns.Yield("Another program has a model loaded")
+    with turns.server(), contextmanager(turns._model)() as name:
         yield lambda prompt: quick(name, prompt)

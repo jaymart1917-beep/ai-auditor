@@ -1,7 +1,7 @@
 """The AI on this PC, for optional explanations. It only runs when the reader asks for it.
 
 The model is held by a small helper program. If the app's window is closed halfway, the helper sees that and still unloads the
-model. explain.model loads it, and takes turns with the daily forecast.
+model. explain.model loads it, unless another program already has a model loaded.
 """
 from __future__ import annotations
 

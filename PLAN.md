@@ -165,4 +165,5 @@ The test data is public at `github.com/SiluPanda/finverification-bench`.
 - Python does all the math. Missing data is never guessed.
 - Every number links to its source filing.
 - Say "inconsistency," never "fraud." Not an audit opinion or investment advice.
-- Never run the model at the same time as `C:\Scripts\ai-forecaster` (daily, 9:00 AM).
+- Never run the model while another program has one loaded. (AI Forecaster, which this used to wait for, was deleted on December 27, 2026.
+  The finished tests in `phase3` still check for it and won't start a new run. They stay unchanged to keep their fingerprints valid.)

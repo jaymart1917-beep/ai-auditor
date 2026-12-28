@@ -109,6 +109,6 @@ def main(model=local_model) -> int:
 
 if __name__ == "__main__":
     try:
-        sys.exit(turns.until_done(main))
+        sys.exit(main())
     except turns.Yield as e:
         sys.exit(f"Stopped: {e}")

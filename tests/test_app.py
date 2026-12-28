@@ -632,7 +632,7 @@ def test_without_the_ai_the_report_stays_as_it_was(monkeypatch, fake, why):
 HELPER = """import json, sys
 print(json.dumps({"ready": True}), flush=True)
 for line in sys.stdin:
-    print(json.dumps({"answer": json.loads(line)[::-1]} if "stop" not in line else {"problem": "The forecaster is running"}), flush=True)
+    print(json.dumps({"answer": json.loads(line)[::-1]} if "stop" not in line else {"problem": "Another program has a model loaded"}), flush=True)
 open(sys.argv[1], "w").write("unloaded")
 """
 
@@ -641,7 +641,7 @@ def test_the_ai_helper_program_answers_and_always_cleans_up(tmp_path):
     """A pretend helper: the real one would load the model."""
     script, mark = tmp_path / "helper.py", tmp_path / "mark"
     script.write_text(HELPER, encoding="utf-8")
-    with pytest.raises(ai.Unavailable, match="The forecaster is running"):
+    with pytest.raises(ai.Unavailable, match="Another program has a model loaded"):
         with ai.model([sys.executable, str(script), str(mark)]) as ask:
             assert ask("caf\u00e9\nx") == "x\n\u00e9fac"
             ask("stop")

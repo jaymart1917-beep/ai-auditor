@@ -319,21 +319,30 @@ def test_the_model_is_asked_quickly_and_only_when_the_pc_is_free(monkeypatch):
         def raise_for_status(self): pass
         def json(self): return {"choices": [{"message": {"content": "{}"}}]}
 
-    @contextmanager
-    def loaded():
+    def ours():
         yield "our-copy"
-    monkeypatch.setattr(turns, "model", loaded)
-    monkeypatch.setattr(turns, "check", lambda: None)
+    monkeypatch.setattr(turns, "_model", ours)
+    monkeypatch.setattr(turns, "loaded", lambda: [])
+    monkeypatch.setattr(turns, "server_on", lambda: True)
+    monkeypatch.setattr(turns, "_run", lambda *a, **k: pytest.fail("the deleted forecaster's schedule may not be read"))
     monkeypatch.setattr(model.requests, "post", lambda url, **k: sent.append(k["json"]) or Reply())
     with model.local_model() as ask:
         assert ask("hello") == "{}"
         assert sent[0]["model"] == "our-copy" and sent[0]["messages"][0]["content"] == "hello /no_think" and sent[0]["max_tokens"] <= 400
 
-        def busy():
-            raise turns.Yield("The forecaster is running or about to start")
-        monkeypatch.setattr(turns, "check", busy)
+        def busy(url, **k):
+            raise turns.Yield("Another program needs the PC")
+        monkeypatch.setattr(model.requests, "post", busy)
         e = items(ask)[0]
-    assert len(sent) == 1 and "forecaster is running" in e["problem"] and e["source"] == "code"
+    assert len(sent) == 1 and "Another program needs the PC" in e["problem"] and e["source"] == "code"
+
+
+def test_another_programs_model_is_never_touched(monkeypatch):
+    monkeypatch.setattr(turns, "loaded", lambda: [{"identifier": "qwen/qwen3-8b"}])
+    monkeypatch.setattr(turns, "lms", lambda *a, **k: pytest.fail("nothing may be loaded or unloaded"))
+    with pytest.raises(turns.Yield, match="Another program has a model loaded"):
+        with model.local_model():
+            pass
 
 
 def test_the_trial_continues_where_it_stopped(monkeypatch, tmp_path):
